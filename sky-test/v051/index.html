@@ -5,7 +5,22 @@
 <title>觀天問命 · 05.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e8e6df;color:#192e43;font:15px/1.6 system-ui,sans-serif}main{background:#fffaf1;max-width:500px;min-height:100vh;margin:auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:normal 26px serif;letter-spacing:4px;margin:0}small,label{font-size:12px;letter-spacing:1px}small{color:#975036}p{margin:10px 0;font-size:14px}section{height:clamp(235px,38vh,410px);position:relative;background:linear-gradient(#334f6c,#998d97 54%,#efab79 85%,#383f53);border-radius:16px;overflow:hidden;color:white;text-align:center}video,canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}#scale{position:absolute;top:0;width:100%;background:linear-gradient(#102b47a6,transparent);padding:14px 0 28px;letter-spacing:2px}#scale:after{content:"";display:block;width:64%;height:10px;margin:7px auto;background:repeating-linear-gradient(90deg,#fffc 0 1px,transparent 1px 10px)}#middle{position:absolute;top:47%;width:100%;text-shadow:0 1px 6px #243040}#hint{position:absolute;bottom:12px;width:100%;padding:5px;background:#13273e99;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dcd5cb;margin:14px 0}.grid div{background:#fffaf1;padding:9px}b{display:block;font:normal 21px/1.6 Georgia,serif}label{color:#596875}button{border:1px solid #bdb6a9;background:transparent;border-radius:30px;min-height:46px;font:inherit;padding:8px 13px;color:inherit;cursor:pointer;flex:1}button:disabled{opacity:.42}#start,#snap{background:#1c344a;color:white;border:0}#start{width:100%;margin-top:12px}details{margin-top:16px;border-top:1px solid #dcd5cb;padding:12px 0}pre{white-space:pre-wrap;font:13px/1.7 system-ui}summary{cursor:pointer}#msg{color:#965137}footer{font-size:12px;color:#646e73;margin-top:15px}
-article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}#question,select{font:inherit;padding:12px;border:1px solid #d6cdbd;border-radius:12px;background:white;width:100%;margin:16px 0 4px;color:inherit}#asked{overflow-wrap:anywhere;text-align:center}article{background:#f5ecde;padding:20px}h2,h3,blockquote{font-family:serif;font-weight:400}h2{font-size:32px;letter-spacing:5px;margin:6px}h3{font-size:17px;color:#88452f;margin:22px 0 6px}blockquote{margin:14px 0;padding-left:14px;border-left:2px solid #b75b35;line-height:2}a{color:#7e472b;font-size:13px}.lines{width:86px;margin:14px auto}.lines div{display:flex;gap:10px;height:6px;margin:5px 0}.lines i{flex:1;background:#1b3647}.moving i{background:#bd552d}.pair{display:flex;text-align:center;justify-content:space-around;margin:24px 0 12px}.pair b{font-size:17px}.pair .lines{width:56px}.pair .lines div{height:4px;margin:3px 0}summary{cursor:pointer}#entry{padding:12px}#entry .lines{margin:12px 0}#dusk{margin:20px 0 12px;border-radius:18px;text-align:center;padding:65px 0 40px;color:#fff;background:radial-gradient(circle at 50% 85%,#ffda97,transparent 28%),linear-gradient(#27465f,#887f89,#e69e77)}#dusk span{font-size:42px}#dusk h2{font-size:25px;letter-spacing:3px;text-shadow:0 1px 6px #725451}#question{font:16px/1.7 system-ui;resize:vertical;height:115px;box-sizing:border-box}#next,#again{background:#1c344a;color:white;width:100%}#back{border:0}#prompt{overflow-wrap:anywhere}#warn,#mode{color:#984828}#hint{font-size:15px;padding:9px}#snap{flex:2}footer{margin-top:24px}#finish article{margin-bottom:16px}</style>
+article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}#question,select{font:inherit;padding:12px;border:1px solid #d6cdbd;border-radius:12px;background:white;width:100%;margin:16px 0 4px;color:inherit}#asked{overflow-wrap:anywhere;text-align:center}article{background:#f5ecde;padding:20px}h2,h3,blockquote{font-family:serif;font-weight:400}h2{font-size:32px;letter-spacing:5px;margin:6px}h3{font-size:17px;color:#88452f;margin:22px 0 6px}blockquote{margin:14px 0;padding-left:14px;border-left:2px solid #b75b35;line-height:2}a{color:#7e472b;font-size:13px}.lines{width:86px;margin:14px auto}.lines div{display:flex;gap:10px;height:6px;margin:5px 0}.lines i{flex:1;background:#1b3647}.moving i{background:#bd552d}.pair{display:flex;text-align:center;justify-content:space-around;margin:24px 0 12px}.pair b{font-size:17px}.pair .lines{width:56px}.pair .lines div{height:4px;margin:3px 0}summary{cursor:pointer}#entry{padding:12px}#entry .lines{margin:12px 0}#dusk{margin:20px 0 12px;border-radius:18px;text-align:center;padding:65px 0 40px;color:#fff;background:radial-gradient(circle at 50% 85%,#ffda97,transparent 28%),linear-gradient(#27465f,#887f89,#e69e77)}#dusk span{font-size:42px}#dusk h2{font-size:25px;letter-spacing:3px;text-shadow:0 1px 6px #725451}#question{font:16px/1.7 system-ui;resize:vertical;height:115px;box-sizing:border-box}#next,#again{background:#1c344a;color:white;width:100%}#back{border:0}#prompt{overflow-wrap:anywhere}#warn,#mode{color:#984828}#hint{font-size:15px;padding:9px}#snap{flex:2}footer{margin-top:24px}#finish article{margin-bottom:16px}#memory{position:relative;margin:18px 0 0;overflow:hidden;border-radius:18px;background:#23394c}
+#skyPrint{display:block;height:auto;width:100%;position:static;object-fit:contain;max-height:46svh}
+#waiting{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(#152b4270,#13263dc9);color:#fffaf0}
+#memory.wait #skyPrint{height:68vh;height:68svh;max-height:none;object-fit:cover;filter:blur(5px);transform:scale(1.05)}
+#waiting h2{font-size:25px;letter-spacing:5px;margin:32px 0 12px}
+#waiting p{margin:0;letter-spacing:2px}
+#orbit{position:relative;margin:auto;width:114px;height:114px;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;font:38px serif}
+#orbit:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed #fff7}
+#orbit:after{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle at 50% 4px,#ffe4a8 3px,transparent 4px);animation:turn 2.4s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#skip{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);border:0;color:#fff;font-size:13px}
+#mode{text-align:center;font-size:13px;letter-spacing:1px}#asked{font:19px/1.7 serif;margin:0 0 20px;padding-bottom:15px;border-bottom:1px solid #d9c7b4}
+#finish:not([hidden]){animation:enter .45s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#orbit:after,#finish:not([hidden]){animation:none}}
+</style>
 <main>
 <header><h1>觀天問命</h1><small id="phase">01　問心</small></header>
 <div id="intro"><div id="dusk"><span>☼</span><h2>此刻，想問什麼？</h2></div>
@@ -27,7 +42,9 @@ article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo
 <p>② 平視約 0°，往天空抬高時仰角應增加。50° 以上羅盤偏差可能變大，約 75° 起暫停顯示方位。</p>
 <p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。缺少必要資料時快門會鎖定。</p>
 <p>權限遭拒請檢查瀏覽器網站設定，再重新啟動。若只有相對角度，請換系統瀏覽器。遠離磁吸配件，避免偏差。iOS 羅盤為直向近似值，未校正真北。</p></details>
-</div><div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><h3>起卦依據</h3><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></article><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></div><footer>問題只供自己回看，不加入運算。白話提示依卦象預寫，非逐爻翻譯或預測。顏色門檻為自訂實驗規則，非 AI 辨識。依後天端法以鏡頭方向代入方位，合數除六取餘，整除取六。僅供體驗。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
+</div><figure id="memory" hidden><canvas id="skyPrint" role="img" aria-label="本次觀天照片"></canvas>
+<div id="waiting" hidden><div id="orbit" aria-hidden="true">☼</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
+<div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><h3>起卦依據</h3><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></article><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></div><footer>問題只供自己回看，不加入運算。白話提示依卦象預寫，非逐爻翻譯或預測。顏色門檻為自訂實驗規則，非 AI 辨識。依後天端法以鏡頭方向代入方位，合數除六取餘，整除取六。僅供體驗。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),v=$('v'),pic=$('pic');
@@ -87,9 +104,24 @@ function gate(p,ready){
  if(prevClass!==a.label){streak=0;prevClass=a.label}
  return ''
 }
+let revealTimer;
+function reveal(){
+ clearTimeout(revealTimer);
+ if(!frozen||$('waiting').hidden)return;
+ page(4)
+}
+$('skip').onclick=reveal;
+function beginReading(sample){
+ const image=$('skyPrint');
+ image.width=pic.width;image.height=pic.height;
+ image.getContext('2d').drawImage(pic,0,0);
+ image.setAttribute('aria-label',sample?'示範晚霞插畫':'本次拍攝的天空');
+ page(3);revealTimer=setTimeout(reveal,2400)
+}
 function page(n){
- $('intro').hidden=n!==1;$('camera').hidden=n!==2;$('finish').hidden=n!==3;
- $('phase').textContent=['','01　問心','02　觀天','03　解卦'][n];window.scrollTo(0,0)
+ $('memory').hidden=n<3;$('waiting').hidden=n!==3;$('memory').className=n===3?'wait':'';
+ $('intro').hidden=n!==1;$('camera').hidden=n!==2;$('finish').hidden=n!==4;
+ $('phase').textContent=['','01　問心','02　觀天','03　觀象','04　解卦'][n];window.scrollTo(0,0)
 }
 $('next').onclick=()=>{if(!$('question').value.trim()){$('warn').textContent='先寫下一件你想問的事。';$('question').focus();return}
  $('warn').textContent='';$('prompt').textContent=$('question').value.trim();page(2)};
@@ -117,10 +149,11 @@ function draw(){
  $('snap').textContent=streak>=3?'拍攝取象':'快門已鎖定';
  $('hint').textContent=reason;
  $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['觀天問命 0.5.1　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ report=['觀天問命 0.5.2　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
  $('log').textContent=report;
 }
 function stop(){
+ clearTimeout(revealTimer);$('skyPrint').width=0;$('memory').hidden=$('waiting').hidden=true;
  $('result').hidden=true;$('demo').hidden=false;++id;live=frozen=false;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;
  last=null;absAt=0;historyA=[];validCam=false;cam=sensor='未啟動';
  pic.hidden=true;pic.width=0;$('snap').textContent='拍攝取象';$('clock').textContent='裝置時間';
@@ -255,7 +288,7 @@ function analyse(sample=false){
  $('why').textContent=a.why;$('stats').textContent=a.stats;$('out').textContent=out;
  report+='\n'+[a.label,a.stats,a.why,out].join('\n');$('log').textContent=report;
  $('middle').textContent='';$('hint').textContent=sample?'模擬影像 · 非實機讀值':'已凍結 · 相機仍啟用';
- stream?.getTracks().forEach(track=>track.stop());stream=null;v.srcObject=null;page(3)
+ stream?.getTracks().forEach(track=>track.stop());stream=null;v.srcObject=null;beginReading(sample)
 }
 function demo(){
  stop();frozen=true;pic.hidden=false;pic.width=360;pic.height=400;
