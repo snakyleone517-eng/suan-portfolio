@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>觀天問命 · 天空取象測試</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e6df;color:#192e43;font:15px/1.6 system-ui,sans-serif}main{background:#fffaf1;max-width:500px;min-height:100vh;margin:auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:normal 26px serif;letter-spacing:4px;margin:0}small,label{font-size:12px;letter-spacing:1px}small{color:#975036}p{margin:10px 0;font-size:14px}section{height:clamp(235px,38vh,410px);position:relative;background:linear-gradient(#334f6c,#998d97 54%,#efab79 85%,#383f53);border-radius:16px;overflow:hidden;color:white;text-align:center}video,canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}#scale{position:absolute;top:0;width:100%;background:linear-gradient(#102b47a6,transparent);padding:14px 0 28px;letter-spacing:2px}#scale:after{content:"";display:block;width:64%;height:10px;margin:7px auto;background:repeating-linear-gradient(90deg,#fffc 0 1px,transparent 1px 10px)}#middle{position:absolute;top:47%;width:100%;text-shadow:0 1px 6px #243040}#hint{position:absolute;bottom:12px;width:100%;padding:5px;background:#13273e99;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dcd5cb;margin:14px 0}.grid div{background:#fffaf1;padding:9px}b{display:block;font:normal 21px/1.6 Georgia,serif}label{color:#596875}button{border:1px solid #bdb6a9;background:transparent;border-radius:30px;min-height:46px;font:inherit;padding:8px 13px;color:inherit;cursor:pointer;flex:1}button:disabled{opacity:.42}#start,#snap{background:#1c344a;color:white;border:0}#start{width:100%;margin-top:12px}details{margin-top:16px;border-top:1px solid #dcd5cb;padding:12px 0}pre{white-space:pre-wrap;font:13px/1.7 system-ui}summary{cursor:pointer}#msg{color:#965137}footer{font-size:12px;color:#646e73;margin-top:15px}
+article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}</style>
+<main>
+<header><h1>觀天問命</h1><small>取象測試　04</small></header>
+<p>讓天空填滿畫面，直向握穩後拍攝。支援藍天、藍天白雲與霞光的初步判讀。</p>
+<section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
+<button id="start">啟動相機與方向感測</button>
+<button id="demo">室內試玩 · 模擬晚霞</button>
+<article id="result" hidden><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></article>
+<div class="grid">
+<div><label>鏡頭方位</label><b id="az">—</b></div><div><label>後天八卦</label><b id="gua">—</b></div>
+<div><label>鏡頭仰角</label><b id="pitch">—</b></div><div><label id="clock">裝置時間</label><b id="time">—</b></div>
+</div>
+<div class="row"><button id="snap" disabled>拍攝取象</button><button id="stop" disabled>停止測試</button></div>
+<p id="msg"></p><div id="state"></div>
+<details open><summary>感測診斷</summary><pre id="log"></pre><button id="copy">複製文字報告</button></details>
+<details><summary>怎麼判斷測試有沒有成功？</summary>
+<p>① 確認畫面是後鏡頭。對準已知方向，與手機指南針比較，再向右轉 90°，方位角應跟著增加約 90°。</p>
+<p>② 平視約 0°，往天空抬高時仰角應增加。接近正上方時，水平方位會暫停顯示。</p>
+<p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。資料不齊也能拍攝診斷，不能當成有效起卦。</p>
+<p>權限遭拒請檢查瀏覽器網站設定，再重新啟動。若只有相對角度，請換系統瀏覽器。遠離磁吸配件，避免偏差。iOS 羅盤為直向近似值，未校正真北。</p></details>
+<footer>顏色門檻為自訂實驗規則，非 AI 辨識。依後天端法以鏡頭方向代入方位，合數除六取餘，整除取六。僅供體驗。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),pic=$('pic');
+const dirs='北 東北 東 東南 南 西南 西 西北'.split(' '),guas='坎艮震巽離坤兌乾',sign='☵☶☳☴☲☷☱☰';
+function sector(a){return Math.floor((a+22.5)/45)%8}
+function branch(h){return '子丑寅卯辰巳午未申酉戌亥'[Math.floor((h+1)/2)%12]}
+function pose(a,b,g){
+ const k=Math.PI/180,S=x=>Math.sin(x*k),C=x=>Math.cos(x*k);
+ const x=-C(a)*S(g)-S(a)*S(b)*C(g),y=-S(a)*S(g)+C(a)*S(b)*C(g);
+ return {e:Math.atan2(-C(b)*C(g),Math.hypot(x,y))/k,h:(Math.atan2(x,y)/k+360)%360}
+}
+let id=0,live=false,frozen=false,stream,last,absAt=0,cam='未啟動',sensor='未啟動',validCam=false,report='',historyA=[];
+function sense(e){
+ if(!live||frozen||![e.beta,e.gamma].every(Number.isFinite))return;
+ const now=performance.now(),absolute=e.absolute===true&&Number.isFinite(e.alpha);
+ if(!absolute&&absAt&&now-absAt<1200)return;
+ if(absolute)absAt=now;
+ let p=pose(absolute?e.alpha:0,e.beta,e.gamma),src=absolute?'絕對方向':'僅相對角度',h=absolute?p.h:null;
+ if(!absolute&&Number.isFinite(e.webkitCompassHeading)){
+ src='iOS 羅盤估算';
+ if(e.webkitCompassAccuracy<0||e.webkitCompassAccuracy>30)src='羅盤精度不足';
+ else if(e.beta<35||e.beta>145||Math.abs(e.gamma)>20||(screen.orientation?.angle??window.orientation??0)!==0)src='請直向握穩手機';
+ else h=(e.webkitCompassHeading+360)%360;
+ }
+ if(Math.abs(p.e)>78){h=null;src='接近垂直，無水平指向'}
+ if(h===null)historyA=[];
+ else{historyA.push([now,h]);historyA=historyA.filter(z=>now-z[0]<800)}
+ const stable=historyA.length>=3&&now-historyA[0][0]>300&&historyA.every(z=>Math.abs((z[1]-h+540)%360-180)<6);
+ last={now,h,e:p.e,src,stable};sensor='有訊號';
+}
+let shotHour;
+function draw(){
+ if(frozen)return;
+ const t=new Date(),fresh=last&&performance.now()-last.now<2000,p=fresh?last:null,h=p?.h??null,j=h===null?null:sector(h);
+ shotHour=t.getHours();const name=h===null?'—':dirs[j]+' '+(Math.round(h*10)%3600/10)+'°';
+ $('az').textContent=name;$('scale').textContent=h===null?'方位待測':name;
+ $('gua').textContent=j===null?'—':sign[j]+' '+guas[j];
+ $('pitch').textContent=p?Math.round(p.e)+'°':'—';
+ $('time').textContent=t.toTimeString().slice(0,8)+' '+branch(t.getHours())+'時';
+ const ready=!!(stream&&v.videoWidth&&v.readyState>=2);
+ $('snap').disabled=!ready;
+ $('middle').textContent=ready?'＋':cam;
+ let reason=!live?'請用 Safari 或 Chrome 開啟':!ready?'尚未取得相機畫面':!validCam?'請確認後鏡頭，讀值僅供診斷':!p?'請輕微轉動手機以更新訊號':h===null?p.src:!p.stable?'請保持穩定': '讀值穩定，可以拍攝';
+ $('hint').textContent=reason;
+ $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
+ report=['觀天問命 0.4　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,'安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ $('log').textContent=report;
+}
+function stop(){
+ $('result').hidden=true;$('demo').hidden=false;++id;live=frozen=false;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;
+ last=null;absAt=0;historyA=[];validCam=false;cam=sensor='未啟動';
+ pic.hidden=true;pic.width=0;$('snap').textContent='拍攝取象';$('clock').textContent='裝置時間';
+ $('stop').disabled=true;$('start').hidden=false;$('msg').textContent='';draw()
+}
+async function start(){
+ stop();$('demo').hidden=true;let token=id;live=true;cam='等待授權';sensor='等待訊號';$('start').hidden=true;$('stop').disabled=false;draw();
+ const D=window.DeviceOrientationEvent;
+ try{
+ if(!D)sensor='瀏覽器不支援';
+ else if(D.requestPermission){
+ const ok=await D.requestPermission(true);if(id!==token)return;
+ if(ok!=='granted')sensor='方向權限遭拒';
+ }}catch{if(id!==token)return;sensor='方向授權失敗'}
+ try{
+ if(!navigator.mediaDevices?.getUserMedia)throw Error();
+ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+ if(id!==token){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;v.srcObject=s;const track=s.getVideoTracks()[0],face=track.getSettings().facingMode;
+ validCam=face==='environment';cam=validCam?'後鏡頭':face==='user'?'前鏡頭':'鏡頭未確認';
+ track.onended=()=>{if(id===token)stop()};await v.play()
+ }catch(e){if(id!==token)return;cam=e.name==='NotAllowedError'?'相機權限遭拒':'無法開啟相機';$('msg').textContent='可繼續觀察感測器。檢查相機權限後停止並重試。'}
+ setTimeout(()=>{if(token===id&&!last&&sensor==='等待訊號')sensor='未收到讀值'},4500)
+}
+$('start').onclick=start;$('stop').onclick=stop;
+$('snap').onclick=()=>{
+ if(frozen){$('result').hidden=true;frozen=false;pic.hidden=true;pic.width=0;last=null;historyA=[];$('snap').textContent='拍攝取象';$('clock').textContent='裝置時間';draw();return}
+ draw();if($('snap').disabled)return;
+ pic.width=v.videoWidth;pic.height=v.videoHeight;pic.getContext('2d').drawImage(v,0,0);
+ frozen=true;pic.hidden=false;$('clock').textContent='拍攝時間';$('snap').textContent='回到即時';analyse();
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('msg').textContent='已複製文字報告，不含照片。'}catch{$('msg').textContent='請長按診斷文字複製。'}};
+for(const name of ['deviceorientation','deviceorientationabsolute'])window.addEventListener(name,sense);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});window.addEventListener('pagehide',stop);
+function classify(data,w,h){
+ let blue=0,cloud=0,warm=0,bright=0,green=0,dark=0,clip=0,edge=0,top=0;
+ const n=w*h;
+ for(let i=0;i<n;i++){
+ const r=data[i*4],g=data[i*4+1],b=data[i*4+2],y=.299*r+.587*g+.114*b;
+ const grey=Math.max(r,g,b)-Math.min(r,g,b)<36;
+ const sky=b-r>27&&b>g+4&&g>=r&&b>114&&y>65;
+ const white=grey&&y>133&&b>=r-12;
+ const gold=r>160&&r-g>17&&r-b>38&&g>82&&g>b-10;
+ blue+=+sky;cloud+=+white;warm+=+gold;
+ if(i<n/2&&(sky||white||gold))top++;
+ green+=+(g>r+12&&g>b+8);dark+=+(y<62);clip+=+(Math.min(r,g,b)>248);
+ bright+=y;
+ if(i%w&&Math.abs(data[i*4-3]-g)>36)edge++
+ }
+ const pct=x=>Math.round(100*x/n)+'%';
+ const stats='藍色 '+pct(blue)+' · 亮灰白 '+pct(cloud)+' · 橙紅 '+pct(warm);
+ let u=0,label='無法判定',why='請讓更多天空入鏡，避開建物與室內光源。';
+ if(bright/n<70||dark/n>.45)why='光線不足，夜空暫不支援。';
+ else if(clip/n>.52)why='畫面過曝，請避開強光再拍。';
+ else if(top/n>.28&&green/n<.12&&edge/n<.16&&dark/n<.26){
+ if(warm/n>.21&&(blue+cloud)/n>.10){u=3;label='霞光候選';why='橙紅與藍或亮灰白區域並存，依霞取離。'}
+ else if(blue/n>.60&&cloud/n<.25){u=1;label='晴空候選';why='藍色超過六成、亮灰白不到四分之一，依天取乾。'}
+ else if(cloud/n>=.25&&blue/n>.10&&(cloud+blue)/n>.58){u=7;label='雲層候選';why='亮灰白至少四分之一，並有藍色背景，依雲取艮。'}
+ else if(cloud/n>.6)why='無法分辨全陰天、白牆或霧，請換個角度。'
+ }
+ return {u,label,why,stats}
+}
+const nums=[6,7,4,5,3,8,2,1],bits=[0,7,3,5,1,6,2,4,0],tri=' 乾兌離震巽坎艮坤';
+const titles='坤 復 師 臨 謙 明夷 升 泰 豫 震 解 歸妹 小過 豐 恆 大壯 比 屯 坎 節 蹇 既濟 井 需 萃 隨 困 兌 咸 革 大過 夬 剝 頤 蒙 損 艮 賁 蠱 大畜 晉 噬嗑 未濟 睽 旅 離 鼎 大有 觀 益 渙 中孚 漸 家人 巽 小畜 否 無妄 訟 履 遯 同人 姤 乾'.split(' ');
+function title(c){const a=c>>3,b=c&7,n='地雷水澤山火風天';return a===b?titles[c]+'為'+n[a]:n[a]+n[b]+titles[c]}
+function cast(u,h,hour){
+ const l=nums[sector(h)],t=Math.floor((hour+1)/2)%12+1,m=(u+l+t-1)%6+1,c=bits[u]*8+bits[l];
+ return title(c)+' → '+title(c^(1<<(m-1)))+'\n'+tri[u]+u+' ＋ '+tri[l]+l+' ＋ '+branch(hour)+t+'，合計 '+(u+l+t)+'，第 '+m+' 爻動'
+}
+function analyse(sample=false){
+ const c=document.createElement('canvas');c.width=96;c.height=96;
+ const ctx=c.getContext('2d');ctx.drawImage(pic,0,0,96,96);
+ const a=classify(ctx.getImageData(0,0,96,96).data,96,96);
+ let reason=sample?'':!validCam?'未確認後鏡頭':last?.h==null||performance.now()-last.now>=2000?'缺少有效方位':last.e<5?'請稍微抬高鏡頭':!last.stable?'請握穩再拍':Math.abs(last.h%45-22.5)<3?'接近方位分界，請稍微轉動後重拍':'';
+ const out=!a.u?'暫不起卦':reason?reason+'，暫不起卦':cast(a.u,sample?270:last.h,sample?17:shotHour);
+ $('result').hidden=false;$('label').textContent=a.label;
+ $('why').textContent=a.why;$('stats').textContent=a.stats;$('out').textContent=out;
+ report+='\n'+[a.label,a.stats,a.why,out].join('\n');$('log').textContent=report;
+ $('middle').textContent='';$('hint').textContent=sample?'模擬影像 · 非實機讀值':'已凍結 · 相機仍啟用';
+ $('result').scrollIntoView({block:'nearest'})
+}
+function demo(){
+ stop();frozen=true;pic.hidden=false;pic.width=360;pic.height=400;
+ const c=pic.getContext('2d'),g=c.createLinearGradient(0,0,0,400);
+ ['#395c89','#8699bc','#ed9273','#ffb459'].forEach((v,i)=>g.addColorStop(i/3,v));
+ c.fillStyle=g;c.fillRect(0,0,360,400);c.fillStyle='#fff2cb';c.beginPath();c.arc(180,290,26,0,7);c.fill();
+ c.fillStyle='#323949';c.beginPath();c.moveTo(0,348);c.lineTo(80,321);c.lineTo(200,358);c.lineTo(360,319);c.lineTo(360,400);c.lineTo(0,400);c.fill();
+ $('scale').textContent=$('az').textContent='西 270°';$('gua').textContent='☱ 兌';$('pitch').textContent='示範';$('time').textContent='17:32 酉時';
+ $('state').textContent=report='展示模式 · 模擬晚霞、西 270°、17:32 酉時';
+ $('stop').disabled=false;$('demo').hidden=true;analyse(true)
+}
+$('demo').onclick=demo;
+
+setInterval(draw,200);draw()
+</script></html>
