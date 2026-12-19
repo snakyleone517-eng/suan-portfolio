@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>觀天問命 · 05.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8e6df;color:#192e43;font:15px/1.6 system-ui,sans-serif}main{background:#fffaf1;max-width:500px;min-height:100vh;margin:auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:normal 26px serif;letter-spacing:4px;margin:0}small,label{font-size:12px;letter-spacing:1px}small{color:#975036}p{margin:10px 0;font-size:14px}section{height:clamp(235px,38vh,410px);position:relative;background:linear-gradient(#334f6c,#998d97 54%,#efab79 85%,#383f53);border-radius:16px;overflow:hidden;color:white;text-align:center}video,canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}#scale{position:absolute;top:0;width:100%;background:linear-gradient(#102b47a6,transparent);padding:14px 0 28px;letter-spacing:2px}#scale:after{content:"";display:block;width:64%;height:10px;margin:7px auto;background:repeating-linear-gradient(90deg,#fffc 0 1px,transparent 1px 10px)}#middle{position:absolute;top:47%;width:100%;text-shadow:0 1px 6px #243040}#hint{position:absolute;bottom:12px;width:100%;padding:5px;background:#13273e99;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dcd5cb;margin:14px 0}.grid div{background:#fffaf1;padding:9px}b{display:block;font:normal 21px/1.6 Georgia,serif}label{color:#596875}button{border:1px solid #bdb6a9;background:transparent;border-radius:30px;min-height:46px;font:inherit;padding:8px 13px;color:inherit;cursor:pointer;flex:1}button:disabled{opacity:.42}#start,#snap{background:#1c344a;color:white;border:0}#start{width:100%;margin-top:12px}details{margin-top:16px;border-top:1px solid #dcd5cb;padding:12px 0}pre{white-space:pre-wrap;font:13px/1.7 system-ui}summary{cursor:pointer}#msg{color:#965137}footer{font-size:12px;color:#646e73;margin-top:15px}
+article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}#question,select{font:inherit;padding:12px;border:1px solid #d6cdbd;border-radius:12px;background:white;width:100%;margin:16px 0 4px;color:inherit}#asked{overflow-wrap:anywhere;text-align:center}article{background:#f5ecde;padding:20px}h2,h3,blockquote{font-family:serif;font-weight:400}h2{font-size:32px;letter-spacing:5px;margin:6px}h3{font-size:17px;color:#88452f;margin:22px 0 6px}blockquote{margin:14px 0;padding-left:14px;border-left:2px solid #b75b35;line-height:2}a{color:#7e472b;font-size:13px}.lines{width:86px;margin:14px auto}.lines div{display:flex;gap:10px;height:6px;margin:5px 0}.lines i{flex:1;background:#1b3647}.moving i{background:#bd552d}.pair{display:flex;text-align:center;justify-content:space-around;margin:24px 0 12px}.pair b{font-size:17px}.pair .lines{width:56px}.pair .lines div{height:4px;margin:3px 0}summary{cursor:pointer}#entry{padding:12px}#entry .lines{margin:12px 0}#dusk{margin:20px 0 12px;border-radius:18px;text-align:center;padding:65px 0 40px;color:#fff;background:radial-gradient(circle at 50% 85%,#ffda97,transparent 28%),linear-gradient(#27465f,#887f89,#e69e77)}#dusk span{font-size:42px}#dusk h2{font-size:25px;letter-spacing:3px;text-shadow:0 1px 6px #725451}#question{font:16px/1.7 system-ui;resize:vertical;height:115px;box-sizing:border-box}#next,#again{background:#1c344a;color:white;width:100%}#back{border:0}#prompt{overflow-wrap:anywhere}#warn,#mode{color:#984828}#hint{font-size:15px;padding:9px}#snap{flex:2}footer{margin-top:24px}#finish article{margin-bottom:16px}</style>
+<main>
+<header><h1>觀天問命</h1><small id="phase">01　問心</small></header>
+<div id="intro"><div id="dusk"><span>☼</span><h2>此刻，想問什麼？</h2></div>
+<textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
+<p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button><p>問題只留在本頁，供你對照卦象。下一步可選即時相機或室內示範。</p></div>
+<div id="camera" hidden><p id="prompt"></p><section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
+<button id="start">啟動相機與方向感測</button>
+<button id="demo">室內試玩 · 模擬晚霞</button>
+
+<details><summary>查看即時讀值</summary><div class="grid">
+<div><label>鏡頭方位</label><b id="az">—</b></div><div><label>後天八卦</label><b id="gua">—</b></div>
+<div><label>鏡頭仰角</label><b id="pitch">—</b></div><div><label id="clock">裝置時間</label><b id="time">—</b></div>
+</div>
+</details><div class="row"><button id="snap" disabled>拍攝取象</button><button id="stop" disabled>停止</button></div>
+<button id="back">‹ 回去修改問題</button><p id="msg"></p><div id="state"></div>
+<details><summary>感測診斷</summary><pre id="log"></pre><button id="copy">複製文字報告</button></details>
+<details><summary>怎麼判斷測試有沒有成功？</summary>
+<p>① 確認畫面是後鏡頭。對準已知方向，與手機指南針比較，再向右轉 90°，方位角應跟著增加約 90°。</p>
+<p>② 平視約 0°，往天空抬高時仰角應增加。50° 以上羅盤偏差可能變大，約 75° 起暫停顯示方位。</p>
+<p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。缺少必要資料時快門會鎖定。</p>
+<p>權限遭拒請檢查瀏覽器網站設定，再重新啟動。若只有相對角度，請換系統瀏覽器。遠離磁吸配件，避免偏差。iOS 羅盤為直向近似值，未校正真北。</p></details>
+</div><div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><h3>起卦依據</h3><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></article><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></div><footer>問題只供自己回看，不加入運算。白話提示依卦象預寫，非逐爻翻譯或預測。顏色門檻為自訂實驗規則，非 AI 辨識。依後天端法以鏡頭方向代入方位，合數除六取餘，整除取六。僅供體驗。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),pic=$('pic');
+const dirs='北 東北 東 東南 南 西南 西 西北'.split(' '),guas='坎艮震巽離坤兌乾',sign='☵☶☳☴☲☷☱☰';
+function sector(a){return Math.floor((a+22.5)/45)%8}
+function branch(h){return '子丑寅卯辰巳午未申酉戌亥'[Math.floor((h+1)/2)%12]}
+function pose(a,b,g){
+ const k=Math.PI/180,S=x=>Math.sin(x*k),C=x=>Math.cos(x*k);
+ const x=-C(a)*S(g)-S(a)*S(b)*C(g),y=-S(a)*S(g)+C(a)*S(b)*C(g);
+ return {e:Math.atan2(-C(b)*C(g),Math.hypot(x,y))/k,h:(Math.atan2(x,y)/k+360)%360}
+}
+let id=0,live=false,frozen=false,stream,last,absAt=0,cam='未啟動',sensor='未啟動',validCam=false,report='',historyA=[];
+function sense(e){
+ if(!live||frozen||![e.beta,e.gamma].every(Number.isFinite))return;
+ const now=performance.now(),absolute=e.absolute===true&&Number.isFinite(e.alpha);
+ if(!absolute&&absAt&&now-absAt<1200)return;
+ if(absolute)absAt=now;
+ let p=pose(absolute?e.alpha:0,e.beta,e.gamma),src=absolute?'絕對方向':'僅相對角度',h=absolute?p.h:null;
+ if(!absolute&&Number.isFinite(e.webkitCompassHeading)){
+ src='iOS 羅盤估算';
+ if(e.webkitCompassAccuracy<0||e.webkitCompassAccuracy>30)src='羅盤精度不足';
+ else if((screen.orientation?.angle??window.orientation??0)!==0)src='請將橫向螢幕轉回直向';
+ else if(e.beta<=0)src='請把手機頂端朝上，鏡頭朝前';
+ else if(Math.abs(e.gamma)>20)src='請減少左右歪斜（'+Math.round(Math.abs(e.gamma))+'°）';
+ else if(p.e>=50){src='iOS 高仰角估算';h=(e.webkitCompassHeading+360)%360;}
+ else h=(e.webkitCompassHeading+360)%360;
+ }
+ if(Math.abs(p.e)>=74.5){h=null;src=p.e>0?'仰角過高，請降到 70° 以下':'鏡頭朝下，請抬高'}
+ if(h===null)historyA=[];
+ else{historyA.push([now,h]);historyA=historyA.filter(z=>now-z[0]<800)}
+ const stable=historyA.length>=3&&now-historyA[0][0]>300&&historyA.every(z=>Math.abs((z[1]-h+540)%360-180)<6);
+ last={now,h,e:p.e,src,stable,beta:Math.round(e.beta),gamma:Math.round(e.gamma)};sensor='有訊號';
+}
+const sampleCanvas=document.createElement('canvas');sampleCanvas.width=sampleCanvas.height=96;
+const ctx=sampleCanvas.getContext('2d',{willReadFrequently:true});
+let streak=0,stamp=0,prevClass=0;
+function captureFrame(src,target,w,h){
+ const box=v.parentElement.getBoundingClientRect(),ratio=box.width/box.height;
+ let sw=Math.min(v.videoWidth,v.videoHeight*ratio),sh=sw/ratio;
+ target.drawImage(src,(v.videoWidth-sw)/2,(v.videoHeight-sh)/2,sw,sh,0,0,w,h)
+}
+function scan(){
+ captureFrame(v,ctx,96,96);
+ return classify(ctx.getImageData(0,0,96,96).data,96,96)
+}
+function gate(p,ready){
+ if(!live)return '準備好後，啟動相機';
+ if(!ready)return cam;
+ if(!validCam)return '需要可確認的後鏡頭';
+ const a=scan();
+ if(!a.u)return a.why;
+ if(!p)return /拒|失敗|支援|未收到/.test(sensor)?sensor+'，可停止後選室內試玩':'等待方位，請輕微轉動手機';
+ if(p.h===null)return p.src;
+ if(p.e<5)return '請把鏡頭稍微抬向天空';
+ if(Math.abs(p.h%45-22.5)<3)return '靠近方位交界，請稍微轉向';
+ if(!p.stable)return '看見天空了，請握穩手機';
+ if(prevClass!==a.label){streak=0;prevClass=a.label}
+ return ''
+}
+function page(n){
+ $('intro').hidden=n!==1;$('camera').hidden=n!==2;$('finish').hidden=n!==3;
+ $('phase').textContent=['','01　問心','02　觀天','03　解卦'][n];window.scrollTo(0,0)
+}
+$('next').onclick=()=>{if(!$('question').value.trim()){$('warn').textContent='先寫下一件你想問的事。';$('question').focus();return}
+ $('warn').textContent='';$('prompt').textContent=$('question').value.trim();page(2)};
+$('back').onclick=()=>{stop();page(1)};
+$('retry').onclick=()=>{stop();page(2)};
+$('again').onclick=()=>{stop();$('question').value='';page(1)};
+
+let shotHour;
+function draw(){
+ if(frozen)return;
+ const t=new Date(),fresh=last&&performance.now()-last.now<2000,p=fresh?last:null,h=p?.h??null,j=h===null?null:sector(h);
+ shotHour=t.getHours();const name=h===null?'—':dirs[j]+' '+(Math.round(h*10)%3600/10)+'°';
+ $('az').textContent=name;$('scale').textContent=h===null?'方位待測':name;
+ $('gua').textContent=j===null?'—':sign[j]+' '+guas[j];
+ $('pitch').textContent=p?Math.round(p.e)+'°':'—';
+ $('time').textContent=t.toTimeString().slice(0,8)+' '+branch(t.getHours())+'時';
+ const ready=!!(stream&&v.videoWidth&&v.videoHeight&&v.readyState>=2&&v.parentElement.clientWidth!==0);
+ $('snap').disabled=!ready;
+ $('middle').textContent=ready?'＋':cam;
+ let reason=gate(p,ready);
+ if(reason){streak=0;prevClass=0}
+ else if(performance.now()-stamp>=150){streak++;stamp=performance.now()}
+ $('snap').disabled=streak<3;
+ if(!reason)reason=streak>=3?'天空已入鏡，可以拍攝':'正在確認天空，請稍候';
+ $('snap').textContent=streak>=3?'拍攝取象':'快門已鎖定';
+ $('hint').textContent=reason;
+ $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
+ report=['觀天問命 0.5.1　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ $('log').textContent=report;
+}
+function stop(){
+ $('result').hidden=true;$('demo').hidden=false;++id;live=frozen=false;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;
+ last=null;absAt=0;historyA=[];validCam=false;cam=sensor='未啟動';
+ pic.hidden=true;pic.width=0;$('snap').textContent='拍攝取象';$('clock').textContent='裝置時間';
+ $('stop').disabled=true;$('start').hidden=false;$('msg').textContent='';draw()
+}
+async function start(){
+ stop();$('demo').hidden=true;let token=id;live=true;cam='等待授權';sensor='等待訊號';$('start').hidden=true;$('stop').disabled=false;draw();
+ const D=window.DeviceOrientationEvent;
+ try{
+ if(!D)sensor='瀏覽器不支援';
+ else if(D.requestPermission){
+ const ok=await D.requestPermission(true);if(id!==token)return;
+ if(ok!=='granted')sensor='方向權限遭拒';
+ }}catch{if(id!==token)return;sensor='方向授權失敗'}
+ try{
+ if(!navigator.mediaDevices?.getUserMedia)throw Error();
+ const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+ if(id!==token){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;v.srcObject=s;const track=s.getVideoTracks()[0],face=track.getSettings().facingMode;
+ validCam=face==='environment';cam=validCam?'後鏡頭':face==='user'?'前鏡頭':'鏡頭未確認';
+ track.onended=()=>{if(id===token)stop()};await v.play()
+ }catch(e){if(id!==token)return;cam=e.name==='NotAllowedError'?'相機權限遭拒':'無法開啟相機';$('msg').textContent='可繼續觀察感測器。檢查相機權限後停止並重試。'}
+ setTimeout(()=>{if(token===id&&!last&&sensor==='等待訊號')sensor='未收到讀值'},4500)
+}
+$('start').onclick=start;$('stop').onclick=stop;
+$('snap').onclick=()=>{
+ if(frozen){$('result').hidden=true;frozen=false;pic.hidden=true;pic.width=0;last=null;historyA=[];$('snap').textContent='拍攝取象';$('clock').textContent='裝置時間';draw();return}
+ draw();if($('snap').disabled)return;
+ const box=v.parentElement.getBoundingClientRect();pic.width=Math.round(box.width*2);pic.height=Math.round(box.height*2);captureFrame(v,pic.getContext('2d'),pic.width,pic.height);
+ frozen=true;pic.hidden=false;$('clock').textContent='拍攝時間';$('snap').textContent='回到即時';analyse();
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('msg').textContent='已複製文字報告，不含照片。'}catch{$('msg').textContent='請長按診斷文字複製。'}};
+for(const name of ['deviceorientation','deviceorientationabsolute'])window.addEventListener(name,sense);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!frozen)stop()});window.addEventListener('pagehide',()=>{if(!frozen)stop()});
+function classify(data,w,h){
+ // Keep smooth connected sky patches, including side openings below roofs.
+ const n=w*h,k=new Uint8Array(n),lum=new Float32Array(n),mask=new Uint8Array(n);
+ for(let i=0;i<n;i++){
+ const [r,g,b]=[data[4*i],data[4*i+1],data[4*i+2]],y=lum[i]=.299*r+.587*g+.114*b;
+ const d=b-r,cool=b>=g-4&&g>=r-6;
+ if(cool&&d>=17&&y>=12&&y<86&&b>g+8)k[i]=4;
+ else if(cool&&d>=25&&y>=86&&b>=g+2)k[i]=d/b>.39||g-r>2*(b-g)&&d>38?1:2;
+ else if(y>96&&Math.max(r,g,b)-Math.min(r,g,b)<31&&r-b<13)k[i]=2;
+ else if(r>160&&r-b>36&&r-g>12&&g>82&&g>b-10)k[i]=3;
+ }
+ const near=[1,-1,w,-w];
+ for(let i=w;i<n-w;i++){
+ if(!k[i]||i%w===0||i%w===w-1)continue;
+ if(near.filter(o=>k[i+o]&&Math.abs(lum[i+o]-lum[i])<25).length>=3)mask[i]=1
+ }
+ let upper=0,tint=0,rough=0;let count=[0,0,0,0,0],sum=0,sq=0,N=0,clip=0;
+ for(let i=0;i<n;i++){
+ if(mask[i]!==1)continue;
+ let q=[i],top=0;mask[i]=2;
+ for(let j=0;j<q.length;j++){
+ const z=q[j];if(z<n*.45)top++;
+ for(const o of near)if(mask[z+o]===1){mask[z+o]=2;q.push(z+o)}
+ }
+ if(q.length<n*.022||top<n*.009)continue;
+ for(const z of q){N++;upper+=+(z<n*.35);tint+=+(data[z*4+2]-data[z*4]>13);rough+=+(Math.abs(lum[z]-lum[z-1])>14||Math.abs(lum[z]-lum[z-w])>14);count[k[z]]++;sum+=lum[z];sq+=lum[z]**2;clip+=+(lum[z]>248)}
+ }
+ const [,blue,grey,gold,night]=count;
+ const frac=count.slice(1).map(x=>x*100/(N||1)),nums=frac.map(Math.floor);
+ if(N)frac.map((x,i)=>[x-nums[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,100-nums.reduce((a,b)=>a+b,0)).forEach(x=>nums[x[1]]++);
+ const stats='候選區占全圖 '+Math.round(N/n*100)+'%'+(N?'｜區內 '+['藍','灰白／淺藍','橙紅','暗藍'].map((x,i)=>x+nums[i]+'%').join(' · '):'');
+ const sd=Math.sqrt(Math.max(0,sq/N-(sum/N)**2));
+ let u=0,label='無法判定',why='沒有足夠連續的天空色塊。';
+ if(N>=n*.085){
+ if(clip>N*.55||sd<2)why='畫面過曝或色彩過於單一，無法確認天空。';
+ else if(night>N*.54&&sd>4){u=1;label='夜空候選';why='連續暗藍區帶有明暗變化，暫依天取乾；未辨認星體。'}
+ else if(gold>N*.16&&(blue+grey+night)>N*.12){u=3;label='霞光候選';why='暖色與冷色天空相連，依霞取離。'}
+ else if(blue>N*.48){u=1;label='晴空候選';why='候選區以較飽和的藍色為主，依天取乾。'}
+ else if(grey>N*.39&&sd>9&&(blue+night>N*.04||sum/N<202)){u=7;label='雲層候選';why='灰白或淺藍區有明暗變化，依雲取艮。'}
+ else why='色彩訊號不足，無法區分天空與其他物體。'
+ }
+ if(N<n*.13||upper<n*.046){u=0;why='找不到足夠天空，請避開遮擋或往上移'}
+ else if(rough>N*.21){u=0;why='畫面紋理太密，請避開近物'}
+ else if(sd<5||(gold<N*.12&&tint<N*.20)||grey>N*.60&&tint<N*.32){u=0;why='無法分辨牆面與天空，請換個方向'}
+ if(!u)label='無法確認天空';
+ return {u,label,why,stats}
+}
+const nums=[6,7,4,5,3,8,2,1],bits=[0,7,3,5,1,6,2,4,0],tri=' 乾兌離震巽坎艮坤';
+const titles='坤 復 師 臨 謙 明夷 升 泰 豫 震 解 歸妹 小過 豐 恆 大壯 比 屯 坎 節 蹇 既濟 井 需 萃 隨 困 兌 咸 革 大過 夬 剝 頤 蒙 損 艮 賁 蠱 大畜 晉 噬嗑 未濟 睽 旅 離 鼎 大有 觀 益 渙 中孚 漸 家人 巽 小畜 否 無妄 訟 履 遯 同人 姤 乾'.split(' ');
+function title(c){const a=c>>3,b=c&7,n='地雷水澤山火風天';return a===b?titles[c]+'為'+n[a]:n[a]+n[b]+titles[c]}
+const book=[["坤：元亨。利牝馬之貞。君子有攸往，先迷後得主。利西南得朋，東北喪朋。安貞，吉。","初六：履霜，堅冰至。","六二：直方大，不習无不利。","六三：含章，可貞。或從王事，无成有終。","六四：括囊，无咎无譽。","六五：黃裳，元吉。","上六：龍戰于野，其血玄黃。"],["復：亨。出入无疾，朋來无咎。反復其道，七日來復，利有攸往。","初九：不遠復，无祇悔，元吉。","六二：休復，吉。","六三：頻復，厲无咎。","六四：中行獨復。","六五：敦復，无悔。","上六：迷復，凶，有災眚。用行師，終有大敗，以其國君，凶；至于十年，不克征。"],["師：貞丈人吉，无咎。","初六：師出以律，否臧，凶。","九二：在師中吉，无咎；王三錫命。","六三：師或輿尸，凶。","六四：師左次，无咎。","六五：田有禽，利執言，无咎。長子帥師，弟子輿尸，貞凶。","上六：大君有命，開國承家，小人勿用。"],["臨：元亨。利貞。至于八月有凶。","初九：咸臨，貞吉。","九二：咸臨，吉无不利。","六三：甘臨，无攸利。既憂之，无咎。","六四：至臨，无咎。","六五：知臨，大君之宜，吉。","上六：敦臨，吉无咎。"],["謙：亨，君子有終。","初六：謙謙君子，用涉大川，吉。","六二：鳴謙，貞吉。","九三：勞謙君子，有終吉。","六四：无不利，撝謙。","六五：不富，以其鄰，利用侵伐，无不利。","上六：鳴謙，利用行師，征邑國。"],["明夷：利艱貞。","初九：明夷于飛，垂其翼。君子于行，三日不食，有攸往，主人有言。","六二：明夷，夷于左股，用拯馬壯，吉。","九三：明夷于南狩，得其大首，不可疾貞。","六四：入于左腹，獲明夷之心，于出門庭。","六五：箕子之明夷，利貞。","上六：不明晦，初登于天，後入于地。"],["升：元亨，用見大人，勿恤，南征吉。","初六：允升，大吉。","九二：孚乃利用禴，无咎。","九三：升虛邑。","六四：王用享于岐山，吉无咎。","六五：貞吉，升階。","上六：冥升，利于不息之貞。"],["泰：小往大來，吉亨。","初九：拔茅茹以其彙，征吉。","九二：包荒。用馮河，不遐遺；朋亡。得尚于中行。","九三：无平不陂，无往不復，艱貞无咎。勿恤其孚，于食有福。","六四：翩翩，不富以其鄰；不戒以孚。","六五：帝乙歸妹，以祉，元吉。","上六：城復于隍，勿用師，自邑告命，貞吝。"],["豫：利建侯行師。","初六：鳴豫，凶。","六二：介于石，不終日，貞吉。","六三：盱豫，悔。遲有悔。","九四：由豫，大有得。勿疑。朋盍戠。","六五：貞疾，恆不死。","上六：冥豫，成有渝，无咎。"],["震：亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。","初九：震來虩虩，後笑言啞啞，吉。","六二：震來厲，億喪貝，躋于九陵，勿逐，七日得。","六三：震蘇蘇，震行无眚。","九四：震遂泥。","六五：震往來厲，億无喪，有事。","上六：震索索，視矍矍，征凶。震不于其躬，于其鄰，無咎。婚媾有言。"],["解：利西南，无所往，其來復吉。有攸往，夙吉。","初六：无咎。","九二：田獲三狐，得黃矢，貞吉。","六三：負且乘，致寇至，貞吝。","九四：解而拇，朋至斯孚。","六五：君子惟有解，吉；有孚于小人。","上六：公用射隼，于高墉之上，獲之，无不利。"],["歸妹：征凶，无攸利。","初九：歸妹以娣，跛能履，征吉。","九二：眇能視，利幽人之貞。","六三：歸妹以須，反歸以娣。","九四：歸妹愆期，遲歸有時。","六五：帝乙歸妹，其君之袂，不如其娣之袂良，月幾望，吉。","上六：女承筐无實，士刲羊无血，无攸利。"],["小過：亨。利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。","初六：飛鳥以凶。","六二：過其祖，遇其妣；不及其君，遇其臣；无咎。","九三：弗過防之，從或戕之，凶。","九四：无咎，弗過遇之。往厲必戒，勿用永貞。","六五：密雲不雨，自我西郊，公弋取彼在穴。","上六：弗遇過之，飛鳥離之，凶，是謂災眚。"],["豐：亨。王假之，勿憂，宜日中。","初九：遇其配主，雖旬无咎，往有尚。","六二：豐其蔀，日中見斗，往得疑疾，有孚發若，吉。","九三：豐其沛，日中見沬，折其右肱，无咎。","九四：豐其蔀，日中見斗，遇其夷主，吉。","六五：來章，有慶譽，吉。","上六：豐其屋，蔀其家，窺其戶，闃其无人，三歲不覿，凶。"],["恆：亨，无咎。利貞，利有攸往。","初六：浚恆，貞凶，无攸利。","九二：悔亡。","九三：不恆其德，或承之羞，貞吝。","九四：田无禽。","六五：恆其德，貞，婦人吉，夫子凶。","上六：震恆，凶。"],["大壯：利貞。","初九：壯于趾，征凶，有孚。","九二：貞吉。","九三：小人用壯，君子用罔，貞厲。羝羊觸藩，羸其角。","九四：貞吉悔亡，藩決不羸，壯于大轝之腹。","六五：喪羊于易，无悔。","上六：羝羊觸藩，不能退，不能遂，无攸利，艱則吉。"],["比：吉。原筮元永貞，无咎。不寧方來，後夫凶。","初六：有孚，比之，无咎。有孚盈缶，終來有它，吉。","六二：比之自內，貞吉。","六三：比之匪人。","六四：外比之，貞吉。","九五：顯比。王用三敺，失前禽，邑人不誡，吉。","上六：比之无首，凶。"],["屯：元亨，利貞。勿用有攸往，利建侯。","初九：磐桓，利居貞，利建侯。","六二：屯如邅如，乘馬班如，匪寇婚媾，女子貞不字，十年乃字。","六三：即鹿无虞，惟入于林中，君子幾不如舍，往吝。","六四：乘馬班如，求婚媾，往，吉无不利。","九五：屯其膏；小貞吉，大貞凶。","上六：乘馬班如，泣血漣如。"],["習坎：有孚，維心亨。行有尚。","初六：習坎，入于坎窞，凶。","九二：坎有險，求小得。","六三：來之坎坎，險且枕，入于坎窞，勿用。","六四：尊酒簋，貳用缶。內約自牖，終无咎。","九五：坎不盈，禔既平，无咎。","上六：係用徽纆，寘于叢棘，三歲不得，凶。"],["節：亨。苦節不可貞。","初九：不出戶庭，无咎。","九二：不出門庭，凶。","六三：不節若，則嗟若，无咎。","六四：安節，亨。","九五：甘節，吉；往有尚。","上六：苦節，貞凶，悔亡。"],["蹇：利西南，不利東北；利見大人，貞吉。","初六：往蹇，來譽。","六二：王臣蹇蹇，匪躬之故。","九三：往蹇來反。","六四：往蹇來連。","九五：大蹇朋來。","上六：往蹇來碩，吉；利見大人。"],["既濟：亨小。利貞。初吉終亂。","初九：曳其輪，濡其尾，无咎。","六二：婦喪其茀，勿逐，七日得。","九三：高宗伐鬼方，三年克之，小人勿用。","六四：繻有衣袽，終日戒。","九五：東鄰殺牛，不如西鄰之禴祭，實受其福。","上六：濡其首，厲。"],["井：改邑不改井，无喪无得，往來井井。汔至亦未繘井。羸其瓶，凶。","初六：井泥不食，舊井无禽。","九二：井谷射鮒，瓮敝漏。","九三：井渫不食，為我心惻，可用汲，王明，並受其福。","六四：井甃，无咎。","九五：井冽，寒泉食。","上六：井收勿幕，有孚元吉。"],["需：有孚，光亨。貞吉，利涉大川。","初九：需于郊，利用恆，无咎。","九二：需于沙，小有言，終吉。","九三：需于泥，致寇至。","六四：需于血，出自穴。","九五：需于酒食，貞吉。","上六：入于穴，有不速之客三人來，敬之終吉。"],["萃：王假有廟，利見大人，亨。利貞。用大牲吉，利有攸往。","初六：有孚不終，乃亂乃萃，若號一握為笑，勿恤，往无咎。","六二：引吉，无咎，孚乃利用禴。","六三：萃如，嗟如，无攸利，往无咎，小吝。","九四：大吉，无咎。","九五：萃有位，无咎。匪孚，元永貞，悔亡。","上六：齎資涕洟，无咎。"],["隨：元亨。利貞。无咎。","初九：官有渝，貞吉。出門交有功。","六二：係小子，失丈夫。","六三：係丈夫，失小子。隨，有求得利，居貞。","九四：隨有獲，貞凶。有孚在道，以明，何咎。","九五：孚于嘉，吉。","上六：拘係之，乃從維之。王用亨于西山。"],["困：亨，貞大人吉，无咎，有言不信。","初六：臀困于株木，入于幽谷，三歲不覿。","九二：困于酒食，朱紱方來，利用亨祀，征凶，无咎。","六三：困于石，據于蒺蔾，入于其宮，不見其妻，凶。","九四：來荼荼，困于金轝，吝，有終。","九五：劓刖，困于赤紱，乃徐有說，利用祭祀。","上六：困于葛藟，于臲卼，曰動悔。有悔，征吉。"],["兌：亨。利貞。","初九：和兌，吉。","九二：孚兌，吉，悔亡。","六三：來兌，凶。","九四：商兌，未寧，介疾有喜。","九五：孚于剝，有厲。","上六：引兌。"],["咸：亨。利貞。取女吉。","初六：咸其拇。","六二：咸其腓，凶，居吉。","九三：咸其股，執其隨，往吝。","九四：貞吉悔亡，憧憧往來，朋從爾思。","九五：咸其脢，无悔。","上六：咸其輔，頰，舌。"],["革：已日乃孚，元亨。利貞。悔亡。","初九：鞏用黃牛之革。","六二：已日乃革之，征吉，无咎。","九三：征凶，貞厲，革言三就，有孚。","九四：悔亡，有孚改命，吉。","九五：大人虎變，未占有孚。","上六：君子豹變，小人革面，征凶，居貞吉。"],["大過：棟橈，利有攸往，亨。","初六：藉用白茅，无咎。","九二：枯楊生稊，老夫得其女妻，无不利。","九三：棟橈，凶。","九四：棟隆，吉。有它吝。","九五：枯楊生華，老婦得其士夫，无咎无譽。","上六：過涉滅頂，凶，无咎。"],["夬：揚于王庭，孚號，有厲，告自邑，不利即戎，利有攸往。","初九：壯于前趾，往不勝為咎。","九二：惕號，莫夜有戎，勿恤。","九三：壯于頄，有凶。君子夬夬，獨行遇雨，若濡有慍，无咎。","九四：臀无膚，其行次且。牽羊悔亡，聞言不信。","九五：莧陸夬夬，中行无咎。","上六：无號，終有凶。"],["剝：不利。有攸往。","初六：剝牀以足，蔑貞凶。","六二：剝牀以辨，蔑貞凶。","六三：剝之，无咎。","六四：剝牀以膚，凶。","六五：貫魚，以宮人寵，无不利。","上九：碩果不食，君子德車，小人剝廬。"],["頤：貞吉。觀頤，自求口實。","初九：舍爾靈龜，觀我朵頤，凶。","六二：顛頤，拂經，于丘頤，征凶。","六三：拂頤，貞凶，十年勿用，无攸利。","六四：顛頤吉，虎視眈眈，其欲逐逐，无咎。","六五：拂經，居貞吉，不可涉大川。","上九：由頤，厲吉，利涉大川。"],["蒙：亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。","初六：發蒙，利用刑人，用說桎梏，以往吝。","九二：包蒙吉，納婦吉，子克家。","六三：勿用取女，見金夫，不有躬，无攸利。","六四：困蒙，吝。","六五：童蒙，吉。","上九：擊蒙，不利為寇，利禦寇。"],["損：有孚，元吉。无咎，可貞，利有攸往。曷之用？二簋可用享。","初九：祀事遄往，无咎，酌損之。","九二：利貞，征凶，弗損益之。","六三：三人行，則損一人；一人行，則得其友。","六四：損其疾，使遄有喜，无咎。","六五：或益之，十朋之龜弗克違，元吉。","上九：弗損益之，无咎，貞吉，利有攸往，得臣无家。"],["艮：艮其背，不獲其身，行其庭，不見其人，无咎。","初六：艮其趾，无咎，利永貞。","六二：艮其腓，不拯其隨，其心不快。","九三：艮其限，裂其夤，厲閽心。","六四：艮其身，无咎。","六五：艮其輔，言有孚，悔亡。","上九：敦艮，吉。"],["賁：亨。小利有攸往。","初九：賁其趾，舍車而徒。","六二：賁其須。","九三：賁如濡如，永貞吉。","六四：賁如皤如，白馬翰如，匪寇婚媾。","六五：賁於丘園，束帛戔戔，吝，終吉。","上九：白賁，无咎。"],["蠱：元亨。利涉大川。先甲三日，後甲三日。","初六：幹父之蠱，有子考，无咎，厲終吉。","九二：幹母之蠱，不可貞。","九三：幹父之蠱，小有悔，无大咎。","六四：裕父之蠱，往見吝。","六五：幹父之蠱，用譽。","上九：不事王侯，高尚其事。"],["大畜：利貞，不家食吉，利涉大川。","初九：有厲利已。","九二：輿說輹。","九三：良馬逐，利艱貞，吉。日閑輿衛，利有攸往。","六四：童牛之告，元吉。","六五：豶豕之牙，吉。","上九：何天之衢，亨。"],["晉：康侯用錫馬蕃庶，晝日三接。","初六：晉如，摧如，貞吉。罔孚，裕无咎。","六二：晉如，愁如，貞吉。受茲介福，于其王母。","六三：眾允，悔亡。","九四：晉如鼫鼠，貞厲。","六五：悔亡，矢得勿恤，往吉无不利。","上九：晉其角，維用伐邑，厲吉无咎，貞吝。"],["噬嗑：亨。利用獄。","初九：屨校滅趾，无咎。","六二：噬膚滅鼻，无咎。","六三：噬昔肉，遇毒；小吝，无咎。","九四：噬乾胏，得金矢，利艱貞，吉。","六五：噬乾肉，得黃金，貞厲，无咎。","上九：何校滅耳，凶。"],["未濟：亨。小狐汔濟，濡其尾，无攸利。","初六：濡其尾，吝。","九二：曳其輪，貞吉。","六三：未濟，征凶，利涉大川。","九四：貞吉，悔亡，震用伐鬼方，三年有賞于大國。","六五：貞吉，无悔，君子之光，有孚，吉。","上九：有孚于飲酒，无咎，濡其首，有孚失是。"],["睽：小事吉。","初九：悔亡，喪馬勿逐，自復；見惡人无咎。","九二：遇主于巷，无咎。","六三：見輿曳，其牛𧤊，其人天且劓，无初有終。","九四：睽孤，遇元夫，交孚，厲无咎。","六五：悔亡，厥宗噬膚，往何咎。","上九：睽孤，見豕負塗，載鬼一車，先張之弧，後說之弧，匪寇婚媾，往遇雨則吉。"],["旅：小亨，旅貞吉。","初六：旅瑣瑣，斯其所取災。","六二：旅即次，懷其資，得僮僕貞。","九三：旅焚其次，喪其僮僕，貞厲。","九四：旅于處，得其資斧，我心不快。","六五：射雉一矢亡，終以譽命。","上九：鳥焚其巢，旅人先笑後號咷。喪牛于易，凶。"],["離：利貞。亨。畜牝牛，吉。","初九：履錯然，敬之无咎。","六二：黃離，元吉。","九三：日昃之離，不鼓缶而歌，則大耋之差，凶。","九四：突如其來如，焚如，死如，棄如。","六五：出涕沱若，戚嗟若，吉。","上九：王用出征，有嘉折首，獲匪其醜，无咎。"],["鼎：元吉，亨。","初六：鼎顛趾，利出否，得妾以其子，无咎。","九二：鼎有實，我仇有疾，不我能即，吉。","九三：鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。","九四：鼎折足，覆公餗，其刑渥，凶。","六五：鼎黃耳金鉉，利貞。","上九：鼎玉鉉，大吉，无不利。"],["大有：元亨。","初九：无交害，匪咎，艱則无咎。","九二：大轝以載，有攸往，无咎。","九三：公用亨于天子，小人弗克。","九四：匪其尫，无咎。","六五：厥孚交如，威如；吉。","上九：自天佑之，吉无不利。"],["觀：盥而不薦，有孚顒若。","初六：童觀，小人无咎，君子吝。","六二：窺觀，利女貞。","六三：觀我生，進退。","六四：觀國之光，利用賓于王。","九五：觀我生，君子无咎。","上九：觀其生，君子无咎。"],["益：利有攸往。利涉大川。","初九：利用為大作，元吉，无咎。","六二：或益之，十朋之龜弗克違，永貞吉。王用享于帝，吉。","六三：益之用凶事，无咎。有孚中行，告公用圭。","六四：中行，告公從。利用為依遷國。","九五：有孚惠心，勿問元吉。有孚惠我德。","上九：莫益之，或擊之，立心勿恆，凶。"],["渙：亨，王假有廟，利涉大川，利貞。","初六：用拯馬壯，吉，悔亡。","九二：渙奔其機，悔亡。","六三：渙其躬，无悔。","六四：渙其群，元吉。渙有丘，匪夷所思。","九五：渙汗其大號，渙王居，无咎。","上九：渙其血，去逖出，无咎。"],["中孚：豚魚吉，利涉大川，利貞。","初九：虞吉，有它不燕。","九二：鳴鶴在陰，其子和之，我有好爵，吾與爾靡之。","六三：得敵，或鼓或罷，或泣或歌。","六四：月既望，馬匹亡，无咎。","九五：有孚攣如，无咎。","上九：翰音登于天，貞凶。"],["漸：女歸吉，利貞。","初六：鴻漸于干，小子厲，有言，無咎。","六二：鴻漸于磐，飲食衎衎，吉。","九三：鴻漸于陸，夫征不復，婦孕不育，凶；利禦寇。","六四：鴻漸于木，或得其桷，無咎。","九五：鴻漸于陵，婦三歲不孕，終莫之勝，吉。","上九：鴻漸于陸，其羽可用為儀，吉。"],["家人：利女貞。","初九：閑有家，悔亡。","六二：无攸遂，在中饋，貞吉。","九三：家人嗃嗃，悔厲吉；婦子嘻嘻，終吝。","六四：富家，大吉。","九五：王假有家，勿恤。吉。","上九：有孚威如，終吉。"],["巽：小亨。利有攸往。利見大人。","初六：進退，利武人之貞。","九二：巽在牀下，用史巫紛若，吉无咎。","九三：頻巽，吝。","六四：悔亡，田獲三品。","九五：貞吉悔亡，无不利。无初有終，先庚三日，後庚三日，吉。","上九：巽在牀下，喪其資斧，貞凶。"],["小畜：亨。密雲不雨，自我西郊。","初九：復自道，何其咎，吉。","九二：牽復，吉。","九三：車說輹，夫妻反目。","六四：有孚，血去惕出，无咎。","九五：有孚攣如，富以其鄰。","上九：既雨既處，尚得載，婦貞厲，月幾望，君子征凶。"],["否之匪人，不利君子貞，大往小來。","初六，拔茅茹以其彙，貞吉。亨。","六二，包承，小人吉，大人否。亨。","六三，包羞。","九四，有命，无咎，疇離祉。","九五，休否，大人吉。其亡其亡，繫于包桑。","上九，傾否，先否後喜。"],["无妄：元亨。利貞。其匪正有眚，不利有攸往。","初九：无妄，往吉。","六二：不耕穫，不菑畬，則利有攸往。","六三：无妄之災，或繫之牛，行人之得，邑人之災。","九四：可貞，无咎。","九五：无妄之疾，勿藥有喜。","上九：无妄，行有眚，无攸利。"],["訟：有孚，窒，惕，中吉，終凶。利見大人，不利涉大川。","初六：不永所事，小有言，終吉。","九二：不克訟，歸而逋，其邑人三百戶无眚。","六三：食舊德，貞厲，終吉。或從王事，无成。","九四：不克訟，復即命渝，安貞吉。","九五：訟，元吉。","上九：或錫之鞶帶，終朝三褫之。"],["履虎尾，不咥人，亨。","初九：素履，往无咎。","九二：履道坦坦，幽人貞吉。","六三：眇能視，跛能履，履虎尾，咥人，凶。武人為于大君。","九四：履虎尾，愬愬終吉。","九五：夬履，貞厲。","上九：視履考詳，其旋元吉。"],["遯：亨。小利貞。","初六：遯尾，厲，勿用有攸往。","六二：執之用黃牛之革，莫之勝說。","九三：係遯，有疾厲，畜臣妾吉。","九四：好遯君子吉，小人否。","九五：嘉遯，貞吉。","上九：肥遯，无不利。"],["同人于野，亨。利涉大川，利君子貞。","初九：同人于門，無咎。","六二：同人于宗，吝。","九三：伏戎于莽，升其高陵，三歲不興。","九四：乘其庸，弗克攻，吉。","九五：同人，先號啕而後笑。大師克相遇。","上九：同人于郊，無悔。"],["姤：女壯，勿用取女。","初六：系于金柅，貞吉，有攸往，見凶，羸豕，孚，蹢躅。","九二：包有魚，无咎，不利賓。","九三：臀无膚，其行次且，厲，无大咎。","九四：包无魚，起凶。","九五：以杞包瓜，含章，有隕自天。","上九：姤其角，吝，无咎。"],["乾：元亨。利貞。","初九：潛龍勿用。","九二：見龍在田，利見大人。","九三：君子終日乾乾，夕惕若；厲，无咎。","九四：或躍在淵，无咎。","九五：飛龍在天，利見大人。","上九：亢龍，有悔。"]],tips=["承接｜先確認你有餘裕承接哪些事，再答應別人。","回返｜回到最初讓你想開始的理由，看看它還在不在。","整隊｜先把目標和分工說清楚，再召集一起做事的人。","靠近｜主動走近你想理解的人，聽聽現場的聲音。","謙讓｜說出自己的貢獻，也替他人的意見留位置。","藏光｜環境不利時，先保留力氣，找能安心說話的地方。","累積｜找一件今天就能完成、明天還能繼續的小事。","通暢｜趁溝通順利，把雙方的期待談清楚。","預備｜趁有熱情時，把第一個行動排進日程。","震動｜意外發生後，先確認哪些事情仍然可靠。","鬆綁｜找出一個已經過期的承諾，試著重新協商。","位置｜做決定前，先確認自己在關係裡有多少選擇權。","小步｜挑一件可逆的小事試做，觀察結果再加碼。","豐盛｜機會很多時，先照顧最有時效的那一件。","持續｜這種做法如果要維持半年，你願意嗎？","力量｜有能力推進，也要知道什麼時候該停。","結伴｜想想誰值得信任，你又能提供什麼支持。","初難｜剛起步時，先處理最容易卡住的環節。","重險｜辨認重複出現的風險，先替自己留退路。","節度｜訂一條能長期遵守的界線，給自己調整空間。","阻路｜眼前走不通時，換條路或請熟悉的人帶路。","已成｜完成之後，還有什麼需要定期維護？","共享｜盤點一直都在、卻很少被使用的資源。","等待｜寫下需要等到什麼訊號出現才行動。","聚集｜先找出大家都在意的一件事，再談合作。","跟隨｜看清楚自己認同哪個方向，再決定跟誰走。","受限｜資源不足時，先守住最重要的需求。","交流｜用具體的話表達好感，也聽聽對方怎麼說。","感應｜留意對方實際的回應，別替對方作答。","轉變｜說明舊做法卡在哪裡，再討論改變的時機。","承重｜看看哪一件事已超出負荷，先卸下一部分。","決斷｜把決定說清楚，也為可能的衝突留餘地。","剝落｜基礎鬆動時，先保護還能保留的部分。","滋養｜哪些日常習慣正在補充你的力氣？","求學｜把困惑縮成一個能向人請教的問題。","減省｜拿掉一個多餘的要求，觀察事情能否順利些。","止步｜替自己設一個暫停點，到時再重新評估。","修飾｜外在呈現已經足夠了嗎？再看看內容是否可靠。","整修｜找出反覆出錯的環節，從源頭修一次。","蓄力｜先練好下一步最需要的一項能力。","前進｜讓別人看見具體進度，主動爭取回饋。","清障｜指出真正的阻礙，依照雙方同意的規則處理。","未竟｜最後一步之前，確認還漏了哪個條件。","分歧｜先找一件彼此都能接受的小事合作，看看差異在哪裡。","暫居｜身處陌生環境，先觀察當地的做法。","更新｜把手邊已有的材料重新組合，試一個新方法。","依附｜弄清楚自己依靠什麼，哪些條件需要維護。","擁有｜盤點可用的資源，決定怎樣分配才合適。","觀察｜換到另一個位置看，還會得出同樣的結論嗎？","化解｜先鬆開一個讓彼此僵持的誤會。","信任｜用一個能做到的承諾，讓對方看見你的誠意。","漸進｜把目標分成幾個階段，先完成眼前這段。","分工｜把彼此以為理所當然的責任說清楚。","增益｜如果多出一點資源，用在哪裡最能幫到彼此？","滲透｜用溫和而持續的方式，重申你在意的事。","小蓄｜條件還在累積時，先完成可控的準備。","閉塞｜先辨認哪一段溝通中斷，暫緩擴大承諾。","真實｜回到已經發生的事，把猜測另外寫下來。","爭議｜先確認最想解決的分歧，必要時找第三方協調。","慎行｜看清楚眼前的界線，小心選擇下一步。","退讓｜暫時拉開一點距離，保留日後調整的空間。","同行｜找出共同目標，邀請立場不同的人一起參與。","相遇｜面對突然出現的機會，先問清楚附帶條件。","開創｜選一個可以主動發起的行動，為自己留出休息時間。"];
+const order='乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 無妄 大畜 頤 大過 坎 離 咸 恆 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟'.split(' ');
+function lineArt(c,m){
+ let a='<div class="lines" aria-hidden="true">';
+ for(let i=5;i>=0;i--)a+='<div class="'+(m===i+1?'moving':'')+'"><i></i>'+((c>>i)&1?'':'<i></i>')+'</div>';
+ return a+'</div>'
+}
+function ref(c){
+ const n=titles[c],slug=n==='恆'?'恒':n==='無妄'?'无妄':n;
+ return '<a target="_blank" rel="noopener noreferrer" href="https://zh.wikisource.org/zh-hant/周易/'+slug+'">《周易》'+n+' ↗</a>'
+}
+function readHex(c,m){
+ const z=c^(1<<(m-1)),mid=((c>>2&7)<<3)|(c>>1&7),body=m<=3?c>>3:c&7,use=m<=3?c&7:c>>3;
+ const els='土木水金土火木金',el='木火土金水',ns='坤震坎兌艮離巽乾';
+ const d=(el.indexOf(els[use])-el.indexOf(els[body])+5)%5;
+ const rel=['比和','體生用','體克用','用克體','用生體'][d];
+ const idea=['彼此有相近的條件，先看看目標是否也一致。','這件事可能需要持續投入，你願意付出多少時間？','有可主動調整的空間，先分清哪些是你能決定的。','外在限制值得留意，先找出不能妥協的條件。','從外部支援著手，誰能提供你需要的協助？'][d];
+ const card=(v,label)=>'<div><small>'+label+'</small>'+lineArt(v,0)+'<b>'+title(v)+'</b>'+tips[v].split('｜')[0]+'</div>';
+ return '<center><small>第 '+(order.indexOf(titles[c])+1)+' 卦　／　'+tips[c].split('｜')[0]+'</small><h2>'+title(c)+'</h2>'+lineArt(c,m)+'<small>由下往上數 · 第 '+m+' 爻動</small></center>'+
+ '<h3>想想眼前的問題</h3><p>'+tips[c].split('｜')[1]+'</p><h3>《周易》卦辭與動爻</h3><blockquote>'+book[c][0]+'<br>'+book[c][m]+'</blockquote>'+ref(c)+
+ '<div class="pair">'+card(mid,'互卦 · 過程')+card(z,'變卦 · 轉變')+'</div><p>換個角度想，'+tips[z].split('｜')[1]+'</p>'+
+ '<details><summary>體用與五行 · '+rel+'</summary><p>本卦中，靜的一側為體，動爻所在的一側為用。</p><b>體 '+ns[body]+els[body]+'　／　用 '+ns[use]+els[use]+'</b><p>'+idea+'</p><small>僅列本卦五行關係，未納入時令旺衰及其他外應。</small></details>'+
+ '<details><summary>互卦與變卦原文</summary><p>互卦取本卦第二至四爻為下卦，第三至五爻為上卦。</p>'+book[mid][0]+ref(mid)+'<p>變卦只翻轉紅色那一爻。</p>'+book[z][0]+ref(z)+'</details>'
+}
+function cast(u,h,hour){
+ const l=nums[sector(h)],t=Math.floor((hour+1)/2)%12+1,m=(u+l+t-1)%6+1,c=bits[u]*8+bits[l];
+ $('reading').innerHTML=readHex(c,m);
+ $('asked').textContent=$('question').value.trim();
+ return title(c)+' → '+title(c^(1<<(m-1)))+'\n上卦 '+tri[u]+u+' ＋ 下卦 '+tri[l]+l+' ＋ '+branch(hour)+t+'\n合計 '+(u+l+t)+'，除六取餘（零取六），第 '+m+' 爻動'
+}
+$('browse').innerHTML=order.map(n=>'<option value="'+titles.indexOf(n)+'">'+n+'</option>').join('');
+function showBook(){
+ const c=+$('browse').value;
+ $('entry').innerHTML='<b>'+title(c)+'</b>'+lineArt(c,0)+tips[c]+'<blockquote>'+book[c].join('<br>')+'</blockquote>'+ref(c)
+}
+$('browse').onchange=showBook;showBook();
+function analyse(sample=false){
+ const c=document.createElement('canvas');c.width=96;c.height=96;
+ const ctx=c.getContext('2d');ctx.drawImage(pic,0,0,96,96);
+ const a=classify(ctx.getImageData(0,0,96,96).data,96,96);
+ let reason=sample?'':!validCam?'未確認後鏡頭':!last||performance.now()-last.now>=2000?'缺少有效方位':last.h==null?last.src:last.e<5?'請稍微抬高鏡頭':!last.stable?'請握穩再拍':Math.abs(last.h%45-22.5)<3?'接近方位分界，請稍微轉動後重拍':'';
+ if(!sample&&(reason||!a.u||a.label!==prevClass)){
+ frozen=false;pic.hidden=true;streak=0;$('snap').disabled=true;$('clock').textContent='裝置時間';$('hint').textContent=reason||'畫面變動，請再試一次';return}
+ $('mode').textContent=sample?'室內示範 · 模擬晚霞，西方 270°，酉時':'即時取象 · '+$('az').textContent+' · '+$('time').textContent;
+ $('reading').textContent='';$('asked').textContent='';
+ const out=!a.u?'暫不起卦':reason?reason+'，暫不起卦':cast(a.u,sample?270:last.h,sample?17:shotHour);
+ $('result').hidden=false;$('label').textContent=a.label;
+ $('why').textContent=a.why;$('stats').textContent=a.stats;$('out').textContent=out;
+ report+='\n'+[a.label,a.stats,a.why,out].join('\n');$('log').textContent=report;
+ $('middle').textContent='';$('hint').textContent=sample?'模擬影像 · 非實機讀值':'已凍結 · 相機仍啟用';
+ stream?.getTracks().forEach(track=>track.stop());stream=null;v.srcObject=null;page(3)
+}
+function demo(){
+ stop();frozen=true;pic.hidden=false;pic.width=360;pic.height=400;
+ const c=pic.getContext('2d'),g=c.createLinearGradient(0,0,0,400);
+ ['#395c89','#8699bc','#ed9273','#ffb459'].forEach((v,i)=>g.addColorStop(i/3,v));
+ c.fillStyle=g;c.fillRect(0,0,360,400);c.fillStyle='#fff2cb';c.beginPath();c.arc(180,290,26,0,7);c.fill();
+ c.fillStyle='#323949';c.beginPath();c.moveTo(0,348);c.lineTo(80,321);c.lineTo(200,358);c.lineTo(360,319);c.lineTo(360,400);c.lineTo(0,400);c.fill();
+ $('scale').textContent=$('az').textContent='西 270°';$('gua').textContent='☱ 兌';$('pitch').textContent='示範';$('time').textContent='17:32 酉時';
+ $('state').textContent=report='展示模式 · 模擬晚霞、西 270°、17:32 酉時';
+ $('stop').disabled=false;$('demo').hidden=true;analyse(true)
+}
+$('demo').onclick=demo;
+
+setInterval(draw,200);draw()
+</script></html>
