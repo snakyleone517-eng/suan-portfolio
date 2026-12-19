@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:#e8e6df;color:#192e43;font:15px/1.6 system-ui,sans-serif}main{background:#fffaf1;max-width:500px;min-height:100vh;margin:auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:normal 26px serif;letter-spacing:4px;margin:0}small,label{font-size:12px;letter-spacing:1px}small{color:#975036}p{margin:10px 0;font-size:14px}section{height:clamp(235px,38vh,410px);position:relative;background:linear-gradient(#334f6c,#998d97 54%,#efab79 85%,#383f53);border-radius:16px;overflow:hidden;color:white;text-align:center}video,canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}#scale{position:absolute;top:0;width:100%;background:linear-gradient(#102b47a6,transparent);padding:14px 0 28px;letter-spacing:2px}#scale:after{content:"";display:block;width:64%;height:10px;margin:7px auto;background:repeating-linear-gradient(90deg,#fffc 0 1px,transparent 1px 10px)}#middle{position:absolute;top:47%;width:100%;text-shadow:0 1px 6px #243040}#hint{position:absolute;bottom:12px;width:100%;padding:5px;background:#13273e99;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dcd5cb;margin:14px 0}.grid div{background:#fffaf1;padding:9px}b{display:block;font:normal 21px/1.6 Georgia,serif}label{color:#596875}button{border:1px solid #bdb6a9;background:transparent;border-radius:30px;min-height:46px;font:inherit;padding:8px 13px;color:inherit;cursor:pointer;flex:1}button:disabled{opacity:.42}#start,#snap{background:#1c344a;color:white;border:0}#start{width:100%;margin-top:12px}details{margin-top:16px;border-top:1px solid #dcd5cb;padding:12px 0}pre{white-space:pre-wrap;font:13px/1.7 system-ui}summary{cursor:pointer}#msg{color:#965137}footer{font-size:12px;color:#646e73;margin-top:15px}
 article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}</style>
 <main>
-<header><h1>觀天問命</h1><small>取象測試　04</small></header>
+<header><h1>觀天問命</h1><small>取象測試　04.1</small></header>
 <p>讓天空填滿畫面，直向握穩後拍攝。支援藍天、藍天白雲與霞光的初步判讀。</p>
 <section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
 <button id="start">啟動相機與方向感測</button>
@@ -22,7 +22,7 @@ article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo
 <details open><summary>感測診斷</summary><pre id="log"></pre><button id="copy">複製文字報告</button></details>
 <details><summary>怎麼判斷測試有沒有成功？</summary>
 <p>① 確認畫面是後鏡頭。對準已知方向，與手機指南針比較，再向右轉 90°，方位角應跟著增加約 90°。</p>
-<p>② 平視約 0°，往天空抬高時仰角應增加。接近正上方時，水平方位會暫停顯示。</p>
+<p>② 平視約 0°，往天空抬高時仰角應增加。50° 以上羅盤偏差可能變大，約 75° 起暫停顯示方位。</p>
 <p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。資料不齊也能拍攝診斷，不能當成有效起卦。</p>
 <p>權限遭拒請檢查瀏覽器網站設定，再重新啟動。若只有相對角度，請換系統瀏覽器。遠離磁吸配件，避免偏差。iOS 羅盤為直向近似值，未校正真北。</p></details>
 <footer>顏色門檻為自訂實驗規則，非 AI 辨識。依後天端法以鏡頭方向代入方位，合數除六取餘，整除取六。僅供體驗。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
@@ -47,14 +47,17 @@ function sense(e){
  if(!absolute&&Number.isFinite(e.webkitCompassHeading)){
  src='iOS 羅盤估算';
  if(e.webkitCompassAccuracy<0||e.webkitCompassAccuracy>30)src='羅盤精度不足';
- else if(e.beta<35||e.beta>145||Math.abs(e.gamma)>20||(screen.orientation?.angle??window.orientation??0)!==0)src='請直向握穩手機';
+ else if((screen.orientation?.angle??window.orientation??0)!==0)src='請將橫向螢幕轉回直向';
+ else if(e.beta<=0)src='請把手機頂端朝上，鏡頭朝前';
+ else if(Math.abs(e.gamma)>20)src='請減少左右歪斜（'+Math.round(Math.abs(e.gamma))+'°）';
+ else if(p.e>=50){src='iOS 高仰角估算';h=(e.webkitCompassHeading+360)%360;}
  else h=(e.webkitCompassHeading+360)%360;
  }
- if(Math.abs(p.e)>78){h=null;src='接近垂直，無水平指向'}
+ if(Math.abs(p.e)>=74.5){h=null;src=p.e>0?'仰角過高，請降到 70° 以下':'鏡頭朝下，請抬高'}
  if(h===null)historyA=[];
  else{historyA.push([now,h]);historyA=historyA.filter(z=>now-z[0]<800)}
  const stable=historyA.length>=3&&now-historyA[0][0]>300&&historyA.every(z=>Math.abs((z[1]-h+540)%360-180)<6);
- last={now,h,e:p.e,src,stable};sensor='有訊號';
+ last={now,h,e:p.e,src,stable,beta:Math.round(e.beta),gamma:Math.round(e.gamma)};sensor='有訊號';
 }
 let shotHour;
 function draw(){
@@ -71,7 +74,7 @@ function draw(){
  let reason=!live?'請用 Safari 或 Chrome 開啟':!ready?'尚未取得相機畫面':!validCam?'請確認後鏡頭，讀值僅供診斷':!p?'請輕微轉動手機以更新訊號':h===null?p.src:!p.stable?'請保持穩定': '讀值穩定，可以拍攝';
  $('hint').textContent=reason;
  $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['觀天問命 0.4　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,'安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ report=['觀天問命 0.4.1　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
  $('log').textContent=report;
 }
 function stop(){
@@ -148,7 +151,7 @@ function analyse(sample=false){
  const c=document.createElement('canvas');c.width=96;c.height=96;
  const ctx=c.getContext('2d');ctx.drawImage(pic,0,0,96,96);
  const a=classify(ctx.getImageData(0,0,96,96).data,96,96);
- let reason=sample?'':!validCam?'未確認後鏡頭':last?.h==null||performance.now()-last.now>=2000?'缺少有效方位':last.e<5?'請稍微抬高鏡頭':!last.stable?'請握穩再拍':Math.abs(last.h%45-22.5)<3?'接近方位分界，請稍微轉動後重拍':'';
+ let reason=sample?'':!validCam?'未確認後鏡頭':!last||performance.now()-last.now>=2000?'缺少有效方位':last.h==null?last.src:last.e<5?'請稍微抬高鏡頭':!last.stable?'請握穩再拍':Math.abs(last.h%45-22.5)<3?'接近方位分界，請稍微轉動後重拍':'';
  const out=!a.u?'暫不起卦':reason?reason+'，暫不起卦':cast(a.u,sample?270:last.h,sample?17:shotHour);
  $('result').hidden=false;$('label').textContent=a.label;
  $('why').textContent=a.why;$('stats').textContent=a.stats;$('out').textContent=out;
