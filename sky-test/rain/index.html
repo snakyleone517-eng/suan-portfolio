@@ -5,11 +5,11 @@
 <title>觀天問命 · 雨天相簿測試</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e8e6df;color:#192e43;font:15px/1.6 system-ui,sans-serif}main{background:#fffaf1;max-width:500px;min-height:100vh;margin:auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:normal 26px serif;letter-spacing:4px;margin:0}small,label{font-size:12px;letter-spacing:1px}small{color:#975036}p{margin:10px 0;font-size:14px}section{height:clamp(235px,38vh,410px);position:relative;background:linear-gradient(#334f6c,#998d97 54%,#efab79 85%,#383f53);border-radius:16px;overflow:hidden;color:white;text-align:center}video,canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}#scale{position:absolute;top:0;width:100%;background:linear-gradient(#102b47a6,transparent);padding:14px 0 28px;letter-spacing:2px}#scale:after{content:"";display:block;width:64%;height:10px;margin:7px auto;background:repeating-linear-gradient(90deg,#fffc 0 1px,transparent 1px 10px)}#middle{position:absolute;top:47%;width:100%;text-shadow:0 1px 6px #243040}#hint{position:absolute;bottom:12px;width:100%;padding:5px;background:#13273e99;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dcd5cb;margin:14px 0}.grid div{background:#fffaf1;padding:9px}b{display:block;font:normal 21px/1.6 Georgia,serif}label{color:#596875}button{border:1px solid #bdb6a9;background:transparent;border-radius:30px;min-height:46px;font:inherit;padding:8px 13px;color:inherit;cursor:pointer;flex:1}button:disabled{opacity:.42}#start,#snap{background:#1c344a;color:white;border:0}#start{width:100%;margin-top:12px}details{margin-top:16px;border-top:1px solid #dcd5cb;padding:12px 0}pre{white-space:pre-wrap;font:13px/1.7 system-ui}summary{cursor:pointer}#msg{color:#965137}footer{font-size:12px;color:#646e73;margin-top:15px}
-article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}#choose{width:100%;margin-top:12px}canvas{object-fit:contain;background:#1e3147}section{height:clamp(190px,31vh,340px)}#snap{flex:2}#start:disabled{display:none}</style>
+article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}#choose{width:100%;margin-top:12px}canvas{object-fit:contain;background:#1e3147}section{height:clamp(190px,31vh,340px)}#snap{flex:2}#start:disabled{display:none}#list div{white-space:pre-line;overflow:auto;padding:14px 0;border-top:1px solid #ddd3c1;font-size:14px}section{margin-top:12px}</style>
 <main>
-<header><h1>觀天問命</h1><small>雨天限定 · 04.2</small></header>
+<header><h1>觀天問命</h1><small>雨天限定 · 04.3</small></header>
 <p>照片提供天象，方位、仰角與時間取自你按下起卦的那一刻。照片只在手機上處理。</p>
-<section><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">選一張天空照片</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
+<input hidden type=file id=files multiple accept="image/*"><button id=multi style="width:100%">批次比較 · 一次最多 12 張</button><p>免開羅盤，只比較舊版 → 新版的天象判讀。</p><div id=list></div><button hidden id=copyB>複製比較結果</button> <button hidden id=clearB>清除比較</button><section><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">選一張天空照片</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
 <input id="file" type="file" accept="image/*" hidden><button id="choose">① 從相簿選天空</button><button id="start" disabled>② 啟用手機方向感測</button>
 <article id="result" hidden><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></article>
 <div class="grid">
@@ -82,7 +82,7 @@ function draw(){
  $('middle').textContent=loaded?'':'雨天相簿測試';
  $('hint').textContent=reason;
  $('state').textContent='相簿 · '+(loaded?'已選照片':'未選照片')+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['觀天問命 0.4.2 雨天測試　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+pic.width+' × '+pic.height].join('\n');
+ report=['觀天問命 0.4.3 雨天測試　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+pic.width+' × '+pic.height].join('\n');
  $('log').textContent=report;
 }
 function reset(){
@@ -130,6 +130,49 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('m
 for(const name of ['deviceorientation','deviceorientationabsolute'])window.addEventListener(name,sense);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!frozen){last=null;historyA=[]}});window.addEventListener('pagehide',stop);
 function classify(data,w,h){
+ // Keep smooth connected sky patches, including side openings below roofs.
+ const n=w*h,k=new Uint8Array(n),lum=new Float32Array(n),mask=new Uint8Array(n);
+ for(let i=0;i<n;i++){
+ const [r,g,b]=[data[4*i],data[4*i+1],data[4*i+2]],y=lum[i]=.299*r+.587*g+.114*b;
+ const d=b-r,cool=b>=g-4&&g>=r-6;
+ if(cool&&d>=17&&y>=12&&y<86&&b>g+8)k[i]=4;
+ else if(cool&&d>=25&&y>=86&&b>=g+2)k[i]=d/b>.39||g-r>2*(b-g)&&d>38?1:2;
+ else if(y>96&&Math.max(r,g,b)-Math.min(r,g,b)<31&&r-b<13)k[i]=2;
+ else if(r>160&&r-b>36&&r-g>12&&g>82&&g>b-10)k[i]=3;
+ }
+ const near=[1,-1,w,-w];
+ for(let i=w;i<n-w;i++){
+ if(!k[i]||i%w===0||i%w===w-1)continue;
+ if(near.filter(o=>k[i+o]&&Math.abs(lum[i+o]-lum[i])<25).length>=3)mask[i]=1
+ }
+ let count=[0,0,0,0,0],sum=0,sq=0,N=0,clip=0;
+ for(let i=0;i<n;i++){
+ if(mask[i]!==1)continue;
+ let q=[i],top=0;mask[i]=2;
+ for(let j=0;j<q.length;j++){
+ const z=q[j];if(z<n*.45)top++;
+ for(const o of near)if(mask[z+o]===1){mask[z+o]=2;q.push(z+o)}
+ }
+ if(q.length<n*.022||top<n*.009)continue;
+ for(const z of q){N++;count[k[z]]++;sum+=lum[z];sq+=lum[z]**2;clip+=+(lum[z]>248)}
+ }
+ const [,blue,grey,gold,night]=count;
+ const frac=count.slice(1).map(x=>x*100/(N||1)),nums=frac.map(Math.floor);
+ if(N)frac.map((x,i)=>[x-nums[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,100-nums.reduce((a,b)=>a+b,0)).forEach(x=>nums[x[1]]++);
+ const stats='候選區占全圖 '+Math.round(N/n*100)+'%'+(N?'｜區內 '+['藍','灰白／淺藍','橙紅','暗藍'].map((x,i)=>x+nums[i]+'%').join(' · '):'');
+ const sd=Math.sqrt(Math.max(0,sq/N-(sum/N)**2));
+ let u=0,label='無法判定',why='沒有足夠連續的天空色塊。';
+ if(N>=n*.085){
+ if(clip>N*.55||sd<2)why='畫面過曝或色彩過於單一，無法確認天空。';
+ else if(night>N*.54&&sd>4){u=1;label='夜空候選';why='連續暗藍區帶有明暗變化，暫依天取乾；未辨認星體。'}
+ else if(gold>N*.16&&(blue+grey+night)>N*.12){u=3;label='霞光候選';why='暖色與冷色天空相連，依霞取離。'}
+ else if(blue>N*.48){u=1;label='晴空候選';why='候選區以較飽和的藍色為主，依天取乾。'}
+ else if(grey>N*.39&&sd>9&&(blue+night>N*.04||sum/N<202)){u=7;label='雲層候選';why='灰白或淺藍區有明暗變化，依雲取艮。'}
+ else why='色彩訊號不足，無法區分天空與其他物體。'
+ }
+ return {u,label,why,stats}
+}
+function legacy(data,w,h){
  let blue=0,cloud=0,warm=0,bright=0,green=0,dark=0,clip=0,edge=0,top=0;
  const n=w*h;
  for(let i=0;i<n;i++){
@@ -176,5 +219,27 @@ function analyse(){
  $('middle').textContent='';$('hint').textContent='已鎖定當下姿態與時間';
  $('result').scrollIntoView({block:'nearest'})
 }
+$('multi').onclick=()=>$('files').click();
+let batchId=0;
+$('clearB').onclick=()=>{batchId++;$('list').replaceChildren();$('multi').disabled=false;$('copyB').hidden=true;$('clearB').hidden=true};
+$('files').onchange=async e=>{
+ const files=Array.from(e.target.files).slice(0,12);e.target.value='';if(!files.length)return;
+ const id=++batchId;$('copyB').textContent='複製比較結果'; $('list').replaceChildren();$('multi').disabled=true;$('clearB').hidden=false;$('copyB').hidden=true;
+ for(const [i,f] of files.entries()){
+ const item=document.createElement('div'),im=new Image(),url=URL.createObjectURL(f);
+ $('list').append(item);item.textContent='讀取第 '+(i+1)+' 張…';
+ try{
+ im.src=url;await im.decode();if(id!==batchId)return;
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=c.height=96;
+ const mid=document.createElement('canvas'),s=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight));
+ mid.width=Math.max(1,Math.round(im.naturalWidth*s));mid.height=Math.max(1,Math.round(im.naturalHeight*s));mid.getContext('2d').drawImage(im,0,0,mid.width,mid.height);
+ ctx.drawImage(mid,0,0,96,96);const d=ctx.getImageData(0,0,96,96).data,old=legacy(d,96,96),a=classify(d,96,96);
+ c.style='position:static;width:72px;height:72px;float:left;margin-right:12px;border-radius:8px';
+ item.textContent=(i+1)+'　'+old.label+' → '+a.label+'\n'+a.stats+'\n'+a.why;item.prepend(c);mid.width=0
+ }catch{item.textContent=(i+1)+'　讀取失敗，請改用 JPG 或 PNG'}finally{URL.revokeObjectURL(url);im.src=''}
+ }
+ if(id===batchId){$('multi').disabled=false;$('copyB').hidden=false}
+};
+$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText('0.4.2 → 0.4.3\n'+$('list').innerText);$('copyB').textContent='已複製比較結果'}catch{$('copyB').textContent='請長按文字複製'}};
 setInterval(draw,200);draw()
 </script></html>
