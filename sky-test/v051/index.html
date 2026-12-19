@@ -2,30 +2,87 @@
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>觀天問命 · 05.4</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#e8e6df;color:#192e43;font:15px/1.6 system-ui,sans-serif}main{background:#fffaf1;max-width:500px;min-height:100vh;margin:auto;padding:20px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font:normal 26px serif;letter-spacing:4px;margin:0}small,label{font-size:12px;letter-spacing:1px}small{color:#975036}p{margin:10px 0;font-size:14px}section{height:clamp(235px,38vh,410px);position:relative;background:linear-gradient(#334f6c,#998d97 54%,#efab79 85%,#383f53);border-radius:16px;overflow:hidden;color:white;text-align:center}video,canvas{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}#scale{position:absolute;top:0;width:100%;background:linear-gradient(#102b47a6,transparent);padding:14px 0 28px;letter-spacing:2px}#scale:after{content:"";display:block;width:64%;height:10px;margin:7px auto;background:repeating-linear-gradient(90deg,#fffc 0 1px,transparent 1px 10px)}#middle{position:absolute;top:47%;width:100%;text-shadow:0 1px 6px #243040}#hint{position:absolute;bottom:12px;width:100%;padding:5px;background:#13273e99;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#dcd5cb;margin:14px 0}.grid div{background:#fffaf1;padding:9px}b{display:block;font:normal 21px/1.6 Georgia,serif}label{color:#596875}button{border:1px solid #bdb6a9;background:transparent;border-radius:30px;min-height:46px;font:inherit;padding:8px 13px;color:inherit;cursor:pointer;flex:1}button:disabled{opacity:.42}#start,#snap{background:#1c344a;color:white;border:0}#start{width:100%;margin-top:12px}details{margin-top:16px;border-top:1px solid #dcd5cb;padding:12px 0}pre{white-space:pre-wrap;font:13px/1.7 system-ui}summary{cursor:pointer}#msg{color:#965137}footer{font-size:12px;color:#646e73;margin-top:15px}
-article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo{width:100%;margin-top:10px}#out{font-size:16px;color:#873f2a;margin-bottom:0}[hidden]{display:none!important}#question,select{font:inherit;padding:12px;border:1px solid #d6cdbd;border-radius:12px;background:white;width:100%;margin:16px 0 4px;color:inherit}#asked{overflow-wrap:anywhere;text-align:center}article{background:#f5ecde;padding:20px}h2,h3,blockquote{font-family:serif;font-weight:400}h2{font-size:32px;letter-spacing:5px;margin:6px}h3{font-size:17px;color:#88452f;margin:22px 0 6px}blockquote{margin:14px 0;padding-left:14px;border-left:2px solid #b75b35;line-height:2}a{color:#7e472b;font-size:13px}.lines{width:86px;margin:14px auto}.lines div{display:flex;gap:10px;height:6px;margin:5px 0}.lines i{flex:1;background:#1b3647}.moving i{background:#bd552d}.pair{display:flex;text-align:center;justify-content:space-around;margin:24px 0 12px}.pair b{font-size:17px}.pair .lines{width:56px}.pair .lines div{height:4px;margin:3px 0}summary{cursor:pointer}#entry{padding:12px}#entry .lines{margin:12px 0}#dusk{margin:20px 0 12px;border-radius:18px;text-align:center;padding:65px 0 40px;color:#fff;background:radial-gradient(circle at 50% 85%,#ffda97,transparent 28%),linear-gradient(#27465f,#887f89,#e69e77)}#dusk span{font-size:42px}#dusk h2{font-size:25px;letter-spacing:3px;text-shadow:0 1px 6px #725451}#question{font:16px/1.7 system-ui;resize:vertical;height:115px;box-sizing:border-box}#next,#again{background:#1c344a;color:white;width:100%}#back{border:0}#prompt{overflow-wrap:anywhere}#warn,#mode{color:#984828}#hint{font-size:15px;padding:9px}#snap{flex:2}footer{margin-top:24px}#finish article{margin-bottom:16px}#memory{position:relative;margin:18px 0 0;overflow:hidden;border-radius:18px;background:#23394c}
-#skyPrint{display:block;height:auto;width:100%;position:static;object-fit:contain;max-height:46svh}
-#waiting{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(#152b4270,#13263dc9);color:#fffaf0}
-#memory.wait #skyPrint{height:68vh;height:68svh;max-height:none;object-fit:cover;filter:blur(5px);transform:scale(1.05)}
-#waiting h2{font-size:25px;letter-spacing:5px;margin:32px 0 12px}
-#waiting p{margin:0;letter-spacing:2px}
-#orbit{position:relative;margin:auto;width:114px;height:114px;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;font:38px serif}
-#orbit:before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed #fff7}
-#orbit:after{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle at 50% 4px,#ffe4a8 3px,transparent 4px);animation:turn 2.4s linear infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
-#skip{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);border:0;color:#fff;font-size:13px}
-#mode{text-align:center;font-size:13px;letter-spacing:1px}#asked{font:19px/1.7 serif;margin:0 0 20px;padding-bottom:15px;border-bottom:1px solid #d9c7b4}
-#finish:not([hidden]){animation:enter .45s ease-out}
-@keyframes enter{from{opacity:0;transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){#orbit:after,#finish:not([hidden]){animation:none}}
-#preview{width:100%;margin-top:10px;color:#804329;border-color:#bc957b;background:#fff6e9}#intro p:last-child{text-align:center;font-size:13px}#memory:not(.wait) #skyPrint{height:clamp(125px,24svh,210px);object-fit:cover;max-height:none}#finish #result{margin:0;background:none;padding:0}#mode{font-size:11px;letter-spacing:.4px;color:#786757;margin:7px 0 15px}#asked{font:15px/1.5 system-ui;margin:0;text-align:left;padding:0 0 0 10px;border:0;border-left:2px solid #c4906d;color:#566875}#headline{font:bold clamp(22px,6.2vw,28px)/1.45 serif;color:#883c24;letter-spacing:1px;margin:13px 0 7px}#plain{font-size:16px;line-height:1.8;margin:0 0 12px}.advice{display:flex;align-items:center;gap:12px;font-size:15px;margin:7px 0}.advice span{border-radius:50%;background:#e0ede5;color:#27644f;padding:3px 8px}.avoid span{background:#f4e2d5;color:#944524}.guide,.after{margin:24px 0 18px;padding:18px;border-radius:15px;background:#f4ede2}.guide p{display:flex;margin:10px 0 0}.guide em{min-width:48px;font-style:normal;color:#87543b}.core{display:flex;justify-content:space-between;align-items:center;padding:8px 4px}.core .lines{margin:0;width:62px}.core .lines div{height:4px;margin:4px 0}.core b{font:26px/1.7 serif;letter-spacing:3px}#finish summary{font-size:15px;padding:5px 0}#finish details{margin-top:6px}.after{text-align:center}.after h3{margin:8px 0 14px;color:#1e374a}.after p,#saved{font-size:12px;color:#67594d}#moods{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#moods button{flex:none;font-size:13px;padding:7px 10px;min-height:38px}#moods [aria-pressed=true],#keep{background:#1c344a;color:white}#keep{margin-top:18px;width:100%}#finish #again{background:transparent;color:#1c344a;border:1px solid #bdb6a9}#finish .row{margin-bottom:20px}</style>
+<title>觀天問命 · 05.5</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#173764;--blue:#2859ae;--sky:#e6f1ff;--muted:#49668c;--sun:#ffe387;--rule:#cfe0f6}
+body{margin:0;color:var(--ink);background:#cedff5 radial-gradient(ellipse at top,#f3f8ff,transparent 70%);font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{margin:auto;max-width:480px;min-height:100svh;background:#f0f6ff;padding:20px 18px max(24px,env(safe-area-inset-bottom));overflow:hidden}
+@media(min-width:600px){body{padding:24px}main{min-height:0;border-radius:40px;box-shadow:0 16px 55px #23488420;padding:26px}}
+button,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:none;border-radius:40px;padding:12px 16px;min-height:46px;background:white;font-weight:650;transition:.15s}button:disabled{opacity:.47;cursor:default}button:not(:disabled):active{transform:scale(.98)}:focus-visible{outline:3px solid #578fd4;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}header,.row,.core,.pair,.advice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:2px}h1 svg{width:38px;height:38px}small,label,footer,#mode,#state{font-size:12px;color:var(--muted)}#phase{background:#fff;border-radius:30px;font-weight:700;padding:7px 14px;color:var(--blue);letter-spacing:1px}
+header{margin-bottom:16px}#story{display:block;width:100%;border-radius:29px}#dusk{position:relative}
+#sheet,#result,.after,#camera details,#finish>details,.guide{border-radius:25px;background:white;padding:20px}
+#sheet{margin-top:-24px;position:relative;box-shadow:0 5px 18px #2859ae09}
+#sheet h2{font-size:23px;letter-spacing:.5px;line-height:1.45}#sheet h2:after,.after h3:after{content:'✦';color:#ffdd70;-webkit-text-stroke:1px var(--blue);margin-left:6px}
+#question,select{width:100%;background:#f0f6ff;font-size:16px;resize:vertical;padding:14px;border:1px solid transparent;border-radius:16px;margin:12px 0 5px;height:88px;display:block}select{height:auto}textarea::placeholder{color:#617898}
+#ideas,#moods{display:flex;flex-wrap:wrap;gap:7px}#ideas{margin:10px 0 14px}#ideas button,#moods button{font-size:13px;font-weight:550;background:#e7f2ff;padding:7px 13px;min-height:36px}
+#ideas button:nth-child(2),#moods button:nth-child(2n){background:#fff2c3}#ideas button:nth-child(3){background:#d7e6ff}
+#next,#start,#keep,#snap,#again,#moods [aria-pressed=true]{background:var(--blue);color:white}
+#next,#keep,#start,#demo,#preview{width:100%;min-height:51px}#next,#keep,#start{letter-spacing:1.2px;font-size:16px}
+#demo,#preview{margin-top:12px;background:var(--sun);color:var(--ink)}
+#intro>p:last-child,.after p{font-size:12px;margin:8px 0;text-align:center;color:var(--muted)}
+#warn,#msg{color:#9c4038;font-size:14px}#warn:not(:empty){margin-bottom:10px}
+#prompt,#asked{overflow-wrap:anywhere;font-weight:550}#prompt{margin-bottom:14px}
+section,#memory{position:relative;overflow:hidden;border-radius:28px;isolation:isolate;background:linear-gradient(155deg,#78b0ef,#325ea8)}
+section{height:clamp(265px,43svh,450px);text-align:center;color:white;margin-bottom:14px}
+section:before{content:'✦   ·    ✧';position:absolute;top:25%;left:12%;color:var(--sun);font-size:28px;white-space:pre}
+video,#pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#middle,#scale,#hint{position:absolute;left:0;width:100%;text-shadow:0 1px 5px #183464}#middle{top:46%;font-size:20px}#scale{top:0;padding:16px;background:linear-gradient(#162f6299,transparent);letter-spacing:2px}#hint{bottom:0;background:#132c60ba;padding:12px}
+.row{margin:14px 0}.row button{flex:1}#snap{flex:2}#back,#copy{color:var(--blue);background:transparent}
+details{padding:13px 0;border-top:1px solid var(--rule);margin-top:8px}#camera details,#finish>details{padding:15px 18px;border:none;margin-top:10px}
+summary{cursor:pointer;font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';float:right;color:var(--blue)}details[open]>summary:after{content:'−'}
+details p,details b,pre{margin:12px 0}pre{font:13px/1.8 system-ui;white-space:pre-wrap}a{color:var(--blue);font-size:13px}#state,footer{text-align:center;margin:18px 0 0}footer{padding:0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:15px}.grid div{padding:12px;background:#eef5ff;border-radius:15px}b{display:block;font-size:18px}
+#skyPrint{display:block;width:100%;height:clamp(150px,25svh,235px);object-fit:cover}
+#memory.wait #skyPrint{height:72svh;filter:blur(5px);transform:scale(1.06)}
+#waiting{display:grid;place-content:center;position:absolute;inset:0;text-align:center;background:linear-gradient(#345d9f77,#16376ce6);color:white}
+#waiting h2{margin:28px 0 7px;letter-spacing:4px}#orbit{margin:auto;width:128px;height:128px;position:relative;display:grid;place-items:center;font-size:62px;color:var(--sun)}
+#orbit:before{position:absolute;inset:0;border:2px dashed #e0efff;border-radius:50%;content:'';animation:spin 12s linear infinite}#orbit:after{position:absolute;inset:-12px;content:'✦';font-size:25px;line-height:1;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}#skip{position:absolute;bottom:20px;width:60%;left:20%;background:#f5f9ff;color:var(--ink)}
+#mode{text-align:center;margin:9px 0 14px}#asked{font-size:14px;color:var(--muted);padding-left:11px;border-left:4px solid var(--sun)}
+#headline{color:var(--blue);letter-spacing:.2px;font-size:clamp(21px,6vw,28px);line-height:1.4;margin:13px 0 8px}
+#plain{font-size:16px;line-height:1.8;margin-bottom:14px}.advice{justify-content:flex-start;margin:7px 0;font-size:14px}.advice span{background:var(--sun);border-radius:50%;padding:4px 9px;font-weight:bold}.avoid span{background:#dae9ff}
+.guide{margin:20px 0;background:#e8f2ff;padding:16px}.guide small,.after small{color:#295cae;font-weight:bold;letter-spacing:2px}.guide p{display:flex;gap:14px;margin-top:9px;font-size:14px}.guide em{font-style:normal;flex:none;color:var(--blue);font-weight:bold}
+.core b{font-size:24px}.lines{width:62px;margin:14px auto}.core .lines{margin:0}.lines div{display:flex;gap:10px;height:5px;margin:4px 0}.lines i{flex:1;background:var(--ink);border-radius:2px}.lines .moving i{background:#d59b22}
+blockquote{margin:14px 0;padding:14px 16px;border-radius:16px;background:#fffae8;font:17px/1.8 serif}
+#reading>p{margin-bottom:18px}.pair{text-align:center;margin-top:15px}.pair>div{flex:1}
+h3{font-size:18px;margin:12px 0}.after{margin:16px 0;text-align:center;background:#d6e8ff}#moods{justify-content:center}#keep{margin-top:17px}#saved img{border-radius:16px}#saved{font-size:13px}
+@media(prefers-reduced-motion:no-preference){#intro,#camera,#finish,#memory{animation:fade .35s ease-out}@keyframes fade{from{opacity:.3;transform:translateY(5px)}}}
+@media(prefers-reduced-motion:reduce){#orbit:before,#orbit:after{animation:none}}
+@media(max-height:735px){#story{height:180px;background:#dcecff}#sheet{padding:15px}#question{height:72px}}</style>
 <main>
-<header><h1>觀天問命</h1><small id="phase">01　問心</small></header>
-<div id="intro"><div id="dusk"><span>☼</span><h2>此刻，想問什麼？</h2></div>
+<header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2859ae"/><path d="M20 4L23 15 33 10 26 19 36 22 24 24 20 36 17 24 5 22 15 18 10 9 18 15Z" fill="#ffe387" stroke="#173764"/></svg>觀天問命</h1><small id="phase">01　問心</small></header>
+<div id="intro"><div id="dusk"><svg id="story" viewBox="0 0 380 254" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="藍色小鳥在雲朵間吹出一片星河">
+<defs>
+<linearGradient id="wash" x2=".35" y2="1"><stop stop-color="#e7f3ff"/><stop offset="1" stop-color="#a6ceff"/></linearGradient>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".095" numOctaves="3" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="1.6"/></filter>
+<path id="spark" d="M0-22 3-5 13-12 6-2 21 0 5 3 12 13 2 6 0 23-3 5-13 13-6 2-21 0-5-3-12-13-2-6Z" fill="#ffe389" stroke="#254672" stroke-width="1.5" stroke-linejoin="round"/>
+<path id="trail" d="M252 144 Q186 84 76 104T-18 25 M251 139Q210 52 85 12 M251 145Q120 119 100 174T-20 185 M253 137Q244 56 194-22 M253 145Q211 120 144 211 M254 139Q250 59 336-15"/>
+</defs>
+<path fill="url(#wash)" d="M0 0H380V254H0Z"/>
+<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-10 90Q25 43 61 60C131 94 112 5 63 43S108 174 150 128 110 53 74 162 7 152-8 169M135-5C150 51 218 64 219 19S128 33 208 93M295 92Q359 100 400 15" fill="none" stroke="#538ed5" stroke-dasharray="5 6" stroke-width="2.6"/>
+<g fill="none"><use href="#trail" stroke="#2e568d" stroke-width="7"/><use href="#trail" stroke="#679ee7" stroke-width="4.3"/></g>
+<path fill="#fdfbf1" stroke="#729ed2" stroke-width="1.8" d="M-10 222Q9 194 32 203Q55 164 94 193Q130 163 159 209Q180 195 206 216L263 230Q265 212 291 215Q307 194 320 202Q325 175 351 176Q355 155 393 159V270H-10Z"/>
+<g fill="#fffceb" stroke="#34577e" stroke-width="1.5"><circle cx="47" cy="107" r="5"/><circle cx="18" cy="144" r="3"/><circle cx="180" cy="26" r="5"/><circle cx="287" cy="72" r="6"/><circle cx="330" cy="121" r="4"/><circle cx="218" cy="160" r="4"/><circle cx="108" cy="135" r="4"/><circle cx="161" cy="164" r="3"/><circle cx="302" cy="34" r="3"/><circle cx="65" cy="15" r="3"/><circle cx="358" cy="61" r="4"/></g>
+<use href="#spark" transform="translate(41 48) scale(1)"/><use href="#spark" transform="translate(93 86) scale(0.55)"/><use href="#spark" transform="translate(145 95) scale(1.25)"/><use href="#spark" transform="translate(80 150) scale(0.83)"/><use href="#spark" transform="translate(18 180) scale(0.46)"/><use href="#spark" transform="translate(224 65) scale(0.68)"/><use href="#spark" transform="translate(269 22) scale(0.84)"/><use href="#spark" transform="translate(350 93) scale(1.15)"/><use href="#spark" transform="translate(193 134) scale(0.52)"/><use href="#spark" transform="translate(156 190) scale(0.68)"/><use href="#spark" transform="translate(112 24) scale(0.55)"/><use href="#spark" transform="translate(316 82) scale(0.45)"/><use href="#spark" transform="translate(35 173) scale(0.35)"/>
+<g stroke="#183d76" stroke-width="2.2">
+<path fill="#8bb9f8" d="M307 174Q320 134 361 122Q367 123 349 145Q372 132 370 141Q357 169 315 183Z"/>
+<path fill="#295eb2" d="M309 195Q349 192 377 217L348 214L367 232Q331 228 298 209Z"/>
+<path fill="#4379d5" d="M279 180C261 167 271 140 294 143Q310 144 317 166Q335 197 344 198Q321 218 294 211Q262 202 279 180Z"/>
+<path fill="#fff9df" stroke="none" d="M283 173Q294 179 296 197Q298 205 310 210Q273 212 275 188Z"/>
+<path fill="#2855aa" d="M308 181Q274 179 245 219Q254 226 267 220L263 228Q307 225 315 193"/>
+<path fill="none" d="M261 220L282 204M276 222L294 205M331 159L347 146"/>
+<path fill="#ffda68" d="M276 158L260 160L273 168Z"/>
+<circle cx="288" cy="155" r="3" fill="#183d76"/><circle cx="289" cy="154" r="1" stroke="none" fill="white"/>
+<path d="M268 159L247 141L242 111Q221 124 216 155L245 148L264 164Z" fill="#ffe184"/>
+<path d="M242 111Q237 142 216 155Q217 130 242 111" fill="#fff1b4"/>
+<path d="M252 145L246 152M257 149L251 156" fill="none"/>
+</g></g><path d="M0 0H380V254H0Z" filter="url(#paper)" opacity=".13" style="mix-blend-mode:multiply"/></svg></div><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
-<p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button><button id="preview">跳過 02 觀天 · 預覽流程</button><p>預覽使用示範晚霞，免開相機。留白會帶入範例問題。</p></div>
+<div id="ideas" aria-label="填入範例問題"><button>感情</button><button>工作</button><button>生活</button><button>學業</button></div><p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div><button id="preview">✦　跳過觀天，預覽解卦</button><p>預覽使用示範晚霞，免開相機。</p></div>
 <div id="camera" hidden><p id="prompt"></p><section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
 <button id="start">啟動相機與方向感測</button>
 <button id="demo">室內試玩 · 模擬晚霞</button>
@@ -43,7 +100,7 @@ article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo
 <p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。缺少必要資料時快門會鎖定。</p>
 <p>權限遭拒請檢查瀏覽器網站設定，再重新啟動。若只有相對角度，請換系統瀏覽器。遠離磁吸配件，避免偏差。iOS 羅盤為直向近似值，未校正真北。</p></details>
 </div><figure id="memory" hidden><canvas id="skyPrint" role="img" aria-label="本次觀天照片"></canvas>
-<div id="waiting" hidden><div id="orbit" aria-hidden="true">☼</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
+<div id="waiting" hidden><div id="orbit" aria-hidden="true">✦</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
 <div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><details id="basis"><summary>查看本次起卦依據</summary><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></details></article>
 <div class="after"><small>命運售後服務</small><h3>這個答案，和你想的一樣嗎？</h3><div id="moods"><button aria-pressed="false">鬆了一口氣</button><button aria-pressed="false">有點失望</button><button aria-pressed="false">出乎意料</button><button aria-pressed="false">若有所思</button><button aria-pressed="false">還是很迷惘</button></div>
 <button id="keep">收下這片天空　↓</button><p>下載含提問、照片與心情的圖卡，只留在你的裝置。</p><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
@@ -127,6 +184,7 @@ function beginReading(sample){
 function page(n){
  $('memory').hidden=n<3;$('waiting').hidden=n!==3;$('memory').className=n===3?'wait':'';
  $('intro').hidden=n!==1;$('camera').hidden=n!==2;$('finish').hidden=n!==4;
+ document.querySelector('footer').hidden=n===3;
  $('phase').textContent=['','01　問心','02　觀天','03　觀象','04　解卦'][n];window.scrollTo(0,0)
 }
 $('next').onclick=()=>{if(!$('question').value.trim()){$('warn').textContent='先寫下一件你想問的事。';$('question').focus();return}
@@ -155,7 +213,7 @@ function draw(){
  $('snap').textContent=streak>=3?'拍攝取象':'快門已鎖定';
  $('hint').textContent=reason;
  $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['觀天問命 0.5.3　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ report=['觀天問命 0.5.5　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
  $('log').textContent=report;
 }
 function stop(){
@@ -302,9 +360,10 @@ function analyse(sample=false){
 function demo(){
  stop();frozen=true;pic.hidden=false;pic.width=360;pic.height=400;
  const c=pic.getContext('2d'),g=c.createLinearGradient(0,0,0,400);
- ['#395c89','#8699bc','#ed9273','#ffb459'].forEach((v,i)=>g.addColorStop(i/3,v));
+ ['#346bc0','#92baf0','#ffe9ba','#ffbc86'].forEach((v,i)=>g.addColorStop(i/3,v));
  c.fillStyle=g;c.fillRect(0,0,360,400);c.fillStyle='#fff2cb';c.beginPath();c.arc(180,290,26,0,7);c.fill();
- c.fillStyle='#323949';c.beginPath();c.moveTo(0,348);c.lineTo(80,321);c.lineTo(200,358);c.lineTo(360,319);c.lineTo(360,400);c.lineTo(0,400);c.fill();
+ c.fillStyle='#224d99';c.beginPath();c.moveTo(0,348);c.lineTo(80,321);c.lineTo(200,358);c.lineTo(360,319);c.lineTo(360,400);c.lineTo(0,400);c.fill();
+ drawStars(c,360,0);
  $('scale').textContent=$('az').textContent='西 270°';$('gua').textContent='☱ 兌';$('pitch').textContent='示範';$('time').textContent='17:32 酉時';
  $('state').textContent=report='展示模式 · 模擬晚霞、西 270°、17:32 酉時';
  $('stop').disabled=false;$('demo').hidden=true;analyse(true)
@@ -323,22 +382,32 @@ $('moods').onclick=e=>{
  $('moods').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!active&&b===e.target)));
  $('saved').textContent=''
 };
+function drawStars(c,w,top){
+ c.save();c.translate(0,top);c.scale(w/360,w/360);
+ c.beginPath();c.setLineDash([4,5]);c.lineWidth=1.6;c.strokeStyle='#f1f8ff';
+ c.moveTo(-10,170);c.bezierCurveTo(80,96,160,236,265,151);c.quadraticCurveTo(307,120,380,148);c.stroke();c.setLineDash([]);
+ for(const [u,v,r] of [[38,148,11],[93,165,6],[188,177,10],[273,144,15],[320,160,6]]){
+ c.beginPath();for(let j=0;j<8;j++){let a=j*Math.PI/4,rad=j%2?r*.25:r;c.lineTo(u+rad*Math.cos(a),v+1.25*rad*Math.sin(a))}
+ c.closePath();c.fillStyle='#ffe485';c.fill();c.strokeStyle='#244b84';c.stroke()
+ }
+ c.restore()
+}
 $('keep').onclick=()=>{
  const c=document.createElement('canvas'),x=c.getContext('2d'),p=$('skyPrint');
  c.width=1080;c.height=2300;
  const mood=$('moods').querySelector('[aria-pressed=true]')?.textContent;
- x.fillStyle='#fffaf1';x.fillRect(0,0,1080,2300);
+ x.fillStyle='#eff6ff';x.fillRect(0,0,1080,2300);
  const ratio=Math.min(1080/p.width,860/p.height);
  x.drawImage(p,(1080-p.width*ratio)/2,0,p.width*ratio,p.height*ratio);
- let y=p.height*ratio+72;
- function put(s,size,color='#192e43'){
- x.fillStyle=color;x.font=size+'px serif';let t='';
+ drawStars(x,1080,p.height*ratio-480);let y=p.height*ratio+114;
+ function put(s,size,color='#173764'){
+ x.fillStyle=color;x.font=size+'px sans-serif';let t='';
  for(const ch of s){if(x.measureText(t+ch).width>940){x.fillText(t,70,y);y+=size*1.48;t=''}t+=ch}
  x.fillText(t,70,y);y+=size*1.5+17
  }
  put('觀天問命　／　'+$('readingName').textContent,36);
  put($('mode').textContent,27);put($('asked').textContent,34);
- put($('headline').textContent,55,'#924025');put($('plain').textContent,37);
+ put($('headline').textContent,55,'#2859ae');put($('plain').textContent,37);
  for(const el of document.querySelectorAll('.advice'))put(el.textContent.slice(0,1)+'　'+el.textContent.slice(1),32);
  if(mood)put('此刻的心情　'+mood,32);
  const out=document.createElement('canvas');out.width=c.width;out.height=Math.min(c.height,Math.ceil(y));out.getContext('2d').drawImage(c,0,0);
@@ -346,5 +415,10 @@ $('keep').onclick=()=>{
  $('saved').textContent='若沒有自動下載，請長按下圖儲存。';
  const thumb=document.createElement('img');thumb.src=link.href;thumb.style.width='100%';thumb.alt='本次觀天圖卡';$('saved').append(thumb)
 };
+$('ideas').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+ const q=$('question'),questions=['我該主動約對方見面嗎？','我該爭取這次工作機會嗎？','最近想換個環境，適合現在行動嗎？','我該調整目前的研究方向嗎？'];
+ if(q.value.trim()&&!questions.includes(q.value.trim())&&!confirm('用範例問題取代現在的文字嗎？'))return;
+ q.value=questions[i];$('warn').textContent='';q.focus()
+});
 setInterval(draw,200);draw()
 </script></html>
