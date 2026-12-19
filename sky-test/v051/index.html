@@ -20,12 +20,12 @@ article{padding:16px;margin-top:14px;border-radius:14px;background:#f5e9db}#demo
 #finish:not([hidden]){animation:enter .45s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){#orbit:after,#finish:not([hidden]){animation:none}}
-</style>
+#preview{width:100%;margin-top:10px;color:#804329;border-color:#bc957b;background:#fff6e9}#intro p:last-child{text-align:center;font-size:13px}</style>
 <main>
 <header><h1>觀天問命</h1><small id="phase">01　問心</small></header>
 <div id="intro"><div id="dusk"><span>☼</span><h2>此刻，想問什麼？</h2></div>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
-<p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button><p>問題只留在本頁，供你對照卦象。下一步可選即時相機或室內示範。</p></div>
+<p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button><button id="preview">跳過 02 觀天 · 預覽流程</button><p>預覽使用示範晚霞，免開相機。留白會帶入範例問題。</p></div>
 <div id="camera" hidden><p id="prompt"></p><section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
 <button id="start">啟動相機與方向感測</button>
 <button id="demo">室內試玩 · 模擬晚霞</button>
@@ -149,7 +149,7 @@ function draw(){
  $('snap').textContent=streak>=3?'拍攝取象':'快門已鎖定';
  $('hint').textContent=reason;
  $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['觀天問命 0.5.2　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ report=['觀天問命 0.5.3　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
  $('log').textContent=report;
 }
 function stop(){
@@ -301,6 +301,12 @@ function demo(){
  $('stop').disabled=false;$('demo').hidden=true;analyse(true)
 }
 $('demo').onclick=demo;
+$('preview').onclick=()=>{
+ $('warn').textContent='';
+ $('question').blur();
+ demo();
+ if(!$('question').value.trim())$('asked').textContent='範例｜我該主動爭取這次機會嗎？';
+};
 
 setInterval(draw,200);draw()
 </script></html>
