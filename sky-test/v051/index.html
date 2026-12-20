@@ -10,7 +10,7 @@ main{margin:auto;max-width:480px;min-height:100svh;background:#f0f6ff;padding:20
 @media(min-width:600px){body{padding:24px}main{min-height:0;border-radius:40px;box-shadow:0 16px 55px #23488420;padding:26px}}
 button,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:none;border-radius:40px;padding:12px 16px;min-height:46px;background:white;font-weight:650;transition:.15s}button:disabled{opacity:.47;cursor:default}button:not(:disabled):active{transform:scale(.98)}:focus-visible{outline:3px solid #578fd4;outline-offset:3px}
 h1,h2,h3,p,figure{margin:0}header,.row,.core,.pair,.advice{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:2px}h1 svg{width:38px;height:38px}small,label,footer,#mode,#state{font-size:12px;color:var(--muted)}#phase{background:#fff;border-radius:30px;font-weight:700;padding:7px 14px;color:var(--blue);letter-spacing:1px}
+h1{display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:2px}h1 svg{width:38px;height:38px}small,label,footer,#mode,#state{font-size:12px;color:var(--muted)}
 header{margin-bottom:16px}#story{display:block;width:100%;border-radius:29px}#dusk{position:relative}
 #sheet,#result,.after,#camera details,#finish>details,.guide{border-radius:25px;background:white;padding:20px}
 #sheet{margin-top:-24px;position:relative;box-shadow:0 5px 18px #2859ae09}
@@ -121,7 +121,20 @@ body:not([data-step="1"]):not([data-step="3"]) main,#letters{max-width:none;min-
 #pastResult .answer h2{color:var(--blue);font-size:22px}#pastResult p{margin-bottom:12px}
 .timeline{margin:26px 0 20px;padding-top:24px}#events article{border-left:2px solid #a7c7f5;padding-left:16px;margin:20px 0}#events p,#pastQ{white-space:pre-wrap}
 #addNote{width:100%}#noteForm label{font-size:15px}#progress,#note{background:white;margin:10px 0 20px;width:100%;height:auto;font-size:16px;border:0;border-radius:14px;padding:14px}#note{min-height:130px}#noteForm button{flex:1}#noteError{color:#9c4038}
-body:not([data-step="1"]) #openLetters,main[inert] #openLetters{display:none}#intro{padding-top:max(80px,env(safe-area-inset-top))}</style><body data-step="1">
+body:not([data-step="1"]) #openLetters,main[inert] #openLetters{display:none}#intro{padding-top:max(80px,env(safe-area-inset-top))}
+#wordmark{padding:0;line-height:0}
+#wordmark img{width:min(86vw,510px);display:block;margin:auto;filter:brightness(0) invert(1) drop-shadow(0 3px 10px #0d419966)}
+.signature{position:absolute;z-index:12;right:max(4vw,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:clamp(110px,32vw,146px);height:46px;object-fit:contain;pointer-events:none}
+#opening~.signature{display:none}
+body:is([data-step="1"],[data-step="3"]) .signature{filter:brightness(0) invert(1);animation:veil .55s both}
+#openLetters{right:auto;left:max(4vw,env(safe-area-inset-left));background:none;padding-inline:6px;text-shadow:0 1px 5px #0e4288}
+header{height:46px;margin-bottom:12px}
+#letters nav{margin-bottom:14px}
+#askNew{float:right;color:var(--blue);background:none;padding-inline:2px}
+#letter #pastSky{clear:both}
+#letters:has(#letter:not([hidden])) #askNew{display:none}
+@media(max-width:345px){#askNew{font-size:13px}}
+</style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
 <svg id="heaven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 1870" preserveAspectRatio="none" aria-hidden="true">
@@ -165,8 +178,8 @@ body:not([data-step="1"]) #openLetters,main[inert] #openLetters{display:none}#in
 </svg>
 <i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
 </div>
-<div id="wordmark">雲間來信</div></div><main inert><button id="openLetters">問事歷程</button>
-<header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2859ae"/><path d="M20 4L23 15 33 10 26 19 36 22 24 24 20 36 17 24 5 22 15 18 10 9 18 15Z" fill="#ffe387" stroke="#173764"/></svg>雲間來信</h1><small id="phase">01　問心</small></header>
+<div id="wordmark"><img src="letters.png" alt="雲間來信"></div></div><img class="signature" src="letters.png" alt="雲間來信"><main inert><button id="openLetters">問事歷程</button>
+<header></header>
 <div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
 <p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div><button id="preview">跳過觀天 →</button></div>
@@ -180,19 +193,14 @@ body:not([data-step="1"]) #openLetters,main[inert] #openLetters{display:none}#in
 </div>
 </details><div class="row"><button id="snap" disabled>拍攝取象</button><button id="stop" disabled>停止</button></div>
 <button id="back">‹ 回去修改問題</button><p id="msg"></p><div id="state"></div>
-<details><summary>感測診斷</summary><pre id="log"></pre><button id="copy">複製文字報告</button></details>
-<details><summary>拍攝小提醒</summary>
-<p>① 確認畫面是後鏡頭。對準已知方向，與手機指南針比較，再向右轉 90°，方位角應跟著增加約 90°。</p>
-<p>② 平視約 0°，往天空抬高時仰角應增加。50° 以上羅盤偏差可能變大，約 75° 起暫停顯示方位。</p>
-<p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。缺少必要資料時快門會鎖定。</p>
-<p>權限遭拒請檢查瀏覽器網站設定，再重新啟動。若只有相對角度，請換系統瀏覽器。遠離磁吸配件，避免偏差。iOS 羅盤為直向近似值，未校正真北。</p></details>
+
 </div><figure id="memory" hidden><canvas id="skyPrint" role="img" aria-label="本次觀天照片"></canvas>
 <div id="waiting" hidden><div id="orbit" aria-hidden="true">✦</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
 <div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><details id="basis"><summary>查看本次起卦依據</summary><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></details></article>
 <div class="after"><small>命運售後服務</small><h3>這個答案，和你想的一樣嗎？</h3><div id="moods"><button aria-pressed="false">鬆了一口氣</button><button aria-pressed="false">有點失望</button><button aria-pressed="false">出乎意料</button><button aria-pressed="false">若有所思</button><button aria-pressed="false">還是很迷惘</button></div>
 <button id="keep">收下這片天空　→</button><p>儲存至此瀏覽器的問事歷程，日後可回來紀錄後續。</p><button id="download">下載圖卡 ↓</button><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
 </main><div id="letters" hidden>
-<nav class="row"><button id="returnPage">‹ 返回</button><button id="askNew">再問一件事 →</button></nav>
+<nav class="row"><button id="returnPage">‹ 返回</button></nav><button id="askNew">再問一件事 →</button>
 <div id="collection"><h2>問事歷程</h2><p>回顧占卜後續，看看當時的問題走到了哪裡。</p>
 <div id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">待回顧</button><button aria-pressed="false">已紀錄後續</button></div>
 <div id="rows"></div><footer>只儲存在此裝置的這個瀏覽器。清除網站資料會一併刪除紀錄。</footer></div>
@@ -225,7 +233,7 @@ function pose(a,b,g){
  const x=-C(a)*S(g)-S(a)*S(b)*C(g),y=-S(a)*S(g)+C(a)*S(b)*C(g);
  return {e:Math.atan2(-C(b)*C(g),Math.hypot(x,y))/k,h:(Math.atan2(x,y)/k+360)%360}
 }
-let id=0,live=false,frozen=false,stream,last,absAt=0,cam='未啟動',sensor='未啟動',validCam=false,report='',historyA=[];
+let id=0,live=false,frozen=false,stream,last,absAt=0,cam='未啟動',sensor='未啟動',validCam=false,historyA=[];
 function sense(e){
  if(!live||frozen||![e.beta,e.gamma].every(Number.isFinite))return;
  const now=performance.now(),absolute=e.absolute===true&&Number.isFinite(e.alpha);
@@ -295,7 +303,7 @@ function page(n){document.body.dataset.step=n;
  $('memory').hidden=n<3;$('waiting').hidden=n!==3;$('memory').className=n===3?'wait':'';
  $('intro').hidden=n!==1;$('camera').hidden=n!==2;$('finish').hidden=n!==4;
  document.querySelector('footer').hidden=n===3;
- $('phase').textContent=['','01　問心','02　觀天','03　觀象','04　解卦'][n];window.scrollTo(0,0)
+ window.scrollTo(0,0)
 }
 $('next').onclick=()=>{if(!$('question').value.trim()){$('warn').textContent='先寫下一件你想問的事。';$('question').focus();return}
  $('warn').textContent='';$('prompt').textContent=$('question').value.trim();page(2)};
@@ -323,8 +331,8 @@ function draw(){
  $('snap').textContent=streak>=3?'拍攝取象':'快門已鎖定';
  $('hint').textContent=reason;
  $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['雲間來信 0.5.6　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
- $('log').textContent=report;
+
+
 }
 function stop(){
  clearTimeout(revealTimer);$('skyPrint').width=0;$('memory').hidden=$('waiting').hidden=true;
@@ -359,7 +367,7 @@ $('snap').onclick=()=>{
  const box=v.parentElement.getBoundingClientRect();pic.width=Math.round(box.width*2);pic.height=Math.round(box.height*2);captureFrame(v,pic.getContext('2d'),pic.width,pic.height);
  frozen=true;pic.hidden=false;$('clock').textContent='拍攝時間';$('snap').textContent='回到即時';analyse();
 };
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('msg').textContent='已複製文字報告，不含照片。'}catch{$('msg').textContent='請長按診斷文字複製。'}};
+
 for(const name of ['deviceorientation','deviceorientationabsolute'])window.addEventListener(name,sense);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!frozen)stop()});window.addEventListener('pagehide',()=>{if(!frozen)stop()});
 function classify(data,w,h){
@@ -463,7 +471,7 @@ function analyse(sample=false){
  const out=!a.u?'暫不起卦':reason?reason+'，暫不起卦':cast(a.u,sample?270:last.h,sample?17:shotHour);
  $('result').hidden=false;$('label').textContent=a.label;
  $('why').textContent=a.why;$('stats').textContent=a.stats;$('out').textContent=out;
- report+='\n'+[a.label,a.stats,a.why,out].join('\n');$('log').textContent=report;
+
  $('middle').textContent='';$('hint').textContent=sample?'晚霞插畫':'已凍結 · 相機仍啟用';
  stream?.getTracks().forEach(track=>track.stop());stream=null;v.srcObject=null;beginReading(sample)
 }
@@ -475,7 +483,7 @@ function demo(){
  c.fillStyle='#224d99';c.beginPath();c.moveTo(0,348);c.lineTo(80,321);c.lineTo(200,358);c.lineTo(360,319);c.lineTo(360,400);c.lineTo(0,400);c.fill();
  drawStars(c,360,0);
  $('scale').textContent=$('az').textContent='西 270°';$('gua').textContent='☱ 兌';$('pitch').textContent='—';$('time').textContent='17:32 酉時';
- $('state').textContent=report='固定卦例 · 晚霞、西 270°、17:32 酉時';
+ $('state').textContent='固定卦例 · 晚霞、西 270°、17:32 酉時';
  $('stop').disabled=false;$('demo').hidden=true;analyse(true)
 }
 $('demo').onclick=demo;
