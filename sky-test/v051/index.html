@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>觀天問命 · 05.5</title>
+<title>雲間來信</title>
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#173764;--blue:#2859ae;--sky:#e6f1ff;--muted:#49668c;--sun:#ffe387;--rule:#cfe0f6}
 body{margin:0;color:var(--ink);background:#cedff5 radial-gradient(ellipse at top,#f3f8ff,transparent 70%);font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
@@ -50,42 +50,82 @@ blockquote{margin:14px 0;padding:14px 16px;border-radius:16px;background:#fffae8
 h3{font-size:18px;margin:12px 0}.after{margin:16px 0;text-align:center;background:#d6e8ff}#moods{justify-content:center}#keep{margin-top:17px}#saved img{border-radius:16px}#saved{font-size:13px}
 @media(prefers-reduced-motion:no-preference){#intro,#camera,#finish,#memory{animation:fade .35s ease-out}@keyframes fade{from{opacity:.3;transform:translateY(5px)}}}
 @media(prefers-reduced-motion:reduce){#orbit:before,#orbit:after{animation:none}}
-@media(max-height:735px){#story{height:180px;background:#dcecff}#sheet{padding:15px}#question{height:72px}}</style>
-<main>
-<header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2859ae"/><path d="M20 4L23 15 33 10 26 19 36 22 24 24 20 36 17 24 5 22 15 18 10 9 18 15Z" fill="#ffe387" stroke="#173764"/></svg>觀天問命</h1><small id="phase">01　問心</small></header>
-<div id="intro"><div id="dusk"><svg id="story" viewBox="0 0 380 254" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="藍色小鳥在雲朵間吹出一片星河">
+@media(max-height:735px){#story{height:180px;background:#dcecff}#sheet{padding:15px}#question{height:72px}}#opening{position:fixed;inset:0;z-index:100;overflow:hidden;isolation:isolate;background:#417df7;cursor:pointer;animation:leave 4.6s ease-in-out forwards;touch-action:manipulation}
+html:has(#opening){overflow:hidden}
+#pan{position:absolute;inset:0 0 auto;width:100%;height:117%;height:max(117%,217vw);animation:rise 4.6s cubic-bezier(.34,.08,.28,1) forwards}
+#heaven{display:block;width:100%;height:100%}
+#wordmark{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);color:#fffdec;font:500 clamp(34px,10vw,66px)/1.4 'Songti TC','Noto Serif TC','PMingLiU',serif;text-align:center;letter-spacing:.22em;padding-left:.22em;text-shadow:0 3px 22px #11439577,0 1px 4px #2a509c55;animation:letter 4.6s both}
+#pan:after{content:"";position:absolute;left:26.76%;top:23.27%;width:min(8.3vw,6vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#fff9ce;box-shadow:0 0 3vh 1vh #ffdc7980}
+.wisp{animation:breeze 6s ease-in-out both}.bank{animation:breeze 8s ease-in-out reverse both}.near{animation:breeze 5s ease-in-out both}
+.glint{position:absolute;width:var(--size);height:var(--size);filter:drop-shadow(0 0 4px #fff8ee);animation:blink 2.2s ease-in-out var(--delay) infinite}
+.glint:before{content:"";position:absolute;inset:0;background:#fffef3;clip-path:polygon(50% 0,55% 41%,62% 46%,100% 50%,60% 54%,55% 60%,50% 100%,45% 60%,40% 54%,0 50%,40% 46%,45% 40%)}
+@keyframes blink{0%,100%{opacity:.25;transform:translate(-50%,-50%) scale(.5)}48%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}}
+@keyframes breeze{from{transform:translateX(-17px)}to{transform:translateX(20px)}}
+@keyframes rise{to{transform:translateY(calc(100dvh - 100%))}}
+@keyframes letter{0%,10%,84%,100%{opacity:0}33%,63%{opacity:1}}
+@keyframes leave{0%,82%{opacity:1}100%{opacity:0}}
+@media(min-aspect-ratio: 3/5){#pan{height:119%}}
+@media(min-aspect-ratio: 1/1){#pan{height:129%}#heaven ellipse{opacity:.38}#pan:after{box-shadow:0 0 4vh 2vh #ffda7e,0 0 12vh 5vh #ffedbeaa}}
+@media(prefers-reduced-motion:reduce){#opening{animation-duration:1.8s}#wordmark{animation-duration:1.8s}#pan,.bank,.near,.wisp,.glint{animation:none}}
+main:has(#intro:not([hidden])){display:flex;flex-direction:column;min-height:95svh;background:linear-gradient(#dcecff,#f2f7ff 64%,#fffdf6)}
+#intro{margin:auto 0;padding:14px 0 10vh}#sheet{margin:0;padding:24px 20px;box-shadow:0 12px 40px #265ab00c}
+#question{height:150px;margin:20px 0 16px;background:#f4f8ff}
+#preview{background:none;color:#345c96;font-size:14px}
+#sheet h2:after{display:none}
+#asked:empty,main:has(#intro:not([hidden])) footer{display:none}
+@media(max-height:530px){#intro{padding:0}#question{height:80px}}
+</style>
+<div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
+<div id="pan">
+<svg id="heaven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 1870" preserveAspectRatio="none" aria-hidden="true">
 <defs>
-<linearGradient id="wash" x2=".35" y2="1"><stop stop-color="#e7f3ff"/><stop offset="1" stop-color="#a6ceff"/></linearGradient>
-<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
-<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".095" numOctaves="3" result="f"/><feDisplacementMap in="SourceGraphic" in2="f" scale="1.6"/></filter>
-<path id="spark" d="M0-22 3-5 13-12 6-2 21 0 5 3 12 13 2 6 0 23-3 5-13 13-6 2-21 0-5-3-12-13-2-6Z" fill="#ffe389" stroke="#254672" stroke-width="1.5" stroke-linejoin="round"/>
-<path id="trail" d="M252 144 Q186 84 76 104T-18 25 M251 139Q210 52 85 12 M251 145Q120 119 100 174T-20 185 M253 137Q244 56 194-22 M253 145Q211 120 144 211 M254 139Q250 59 336-15"/>
+<linearGradient id="air" x2=".15" y2="1"><stop stop-color="#0023bd"/><stop offset=".18" stop-color="#094bfa"/><stop offset=".48" stop-color="#519dff"/><stop offset=".8" stop-color="#a0cfff"/><stop offset="1" stop-color="#d4ebff"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffaa5"/><stop offset=".14" stop-color="#ffdf78"/><stop offset=".37" stop-color="#ffe1a2" stop-opacity=".68"/><stop offset=".73" stop-color="#ffedd7" stop-opacity=".16"/><stop offset="1" stop-color="#ffede1" stop-opacity="0"/></radialGradient>
+<linearGradient id="milk" x1=".18" y1=".12" x2=".74" y2=".88"><stop stop-color="#fffdea"/><stop offset=".21" stop-color="#ffeacc"/><stop offset=".48" stop-color="#d6dafb"/><stop offset="1" stop-color="#91b8fa"/></linearGradient>
+<linearGradient id="pearl" x1=".25" y1=".16" x2=".65" y2=".81"><stop stop-color="#fffce4"/><stop offset=".14" stop-color="#ffebc8"/><stop offset=".36" stop-color="#ffdfc8"/><stop offset=".57" stop-color="#d4d9ff"/><stop offset="1" stop-color="#80aaff"/></linearGradient>
+<linearGradient id="veil" x2=".95" y2=".42"><stop stop-color="#fff6e1"/><stop offset=".54" stop-color="#fffef3"/><stop offset="1" stop-color="#b7caff" stop-opacity=".12"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
 </defs>
-<path fill="url(#wash)" d="M0 0H380V254H0Z"/>
-<g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
-<path d="M-10 90Q25 43 61 60C131 94 112 5 63 43S108 174 150 128 110 53 74 162 7 152-8 169M135-5C150 51 218 64 219 19S128 33 208 93M295 92Q359 100 400 15" fill="none" stroke="#538ed5" stroke-dasharray="5 6" stroke-width="2.6"/>
-<g fill="none"><use href="#trail" stroke="#2e568d" stroke-width="7"/><use href="#trail" stroke="#679ee7" stroke-width="4.3"/></g>
-<path fill="#fdfbf1" stroke="#729ed2" stroke-width="1.8" d="M-10 222Q9 194 32 203Q55 164 94 193Q130 163 159 209Q180 195 206 216L263 230Q265 212 291 215Q307 194 320 202Q325 175 351 176Q355 155 393 159V270H-10Z"/>
-<g fill="#fffceb" stroke="#34577e" stroke-width="1.5"><circle cx="47" cy="107" r="5"/><circle cx="18" cy="144" r="3"/><circle cx="180" cy="26" r="5"/><circle cx="287" cy="72" r="6"/><circle cx="330" cy="121" r="4"/><circle cx="218" cy="160" r="4"/><circle cx="108" cy="135" r="4"/><circle cx="161" cy="164" r="3"/><circle cx="302" cy="34" r="3"/><circle cx="65" cy="15" r="3"/><circle cx="358" cy="61" r="4"/></g>
-<use href="#spark" transform="translate(41 48) scale(1)"/><use href="#spark" transform="translate(93 86) scale(0.55)"/><use href="#spark" transform="translate(145 95) scale(1.25)"/><use href="#spark" transform="translate(80 150) scale(0.83)"/><use href="#spark" transform="translate(18 180) scale(0.46)"/><use href="#spark" transform="translate(224 65) scale(0.68)"/><use href="#spark" transform="translate(269 22) scale(0.84)"/><use href="#spark" transform="translate(350 93) scale(1.15)"/><use href="#spark" transform="translate(193 134) scale(0.52)"/><use href="#spark" transform="translate(156 190) scale(0.68)"/><use href="#spark" transform="translate(112 24) scale(0.55)"/><use href="#spark" transform="translate(316 82) scale(0.45)"/><use href="#spark" transform="translate(35 173) scale(0.35)"/>
-<g stroke="#183d76" stroke-width="2.2">
-<path fill="#8bb9f8" d="M307 174Q320 134 361 122Q367 123 349 145Q372 132 370 141Q357 169 315 183Z"/>
-<path fill="#295eb2" d="M309 195Q349 192 377 217L348 214L367 232Q331 228 298 209Z"/>
-<path fill="#4379d5" d="M279 180C261 167 271 140 294 143Q310 144 317 166Q335 197 344 198Q321 218 294 211Q262 202 279 180Z"/>
-<path fill="#fff9df" stroke="none" d="M283 173Q294 179 296 197Q298 205 310 210Q273 212 275 188Z"/>
-<path fill="#2855aa" d="M308 181Q274 179 245 219Q254 226 267 220L263 228Q307 225 315 193"/>
-<path fill="none" d="M261 220L282 204M276 222L294 205M331 159L347 146"/>
-<path fill="#ffda68" d="M276 158L260 160L273 168Z"/>
-<circle cx="288" cy="155" r="3" fill="#183d76"/><circle cx="289" cy="154" r="1" stroke="none" fill="white"/>
-<path d="M268 159L247 141L242 111Q221 124 216 155L245 148L264 164Z" fill="#ffe184"/>
-<path d="M242 111Q237 142 216 155Q217 130 242 111" fill="#fff1b4"/>
-<path d="M252 145L246 152M257 149L251 156" fill="none"/>
-</g></g><path d="M0 0H380V254H0Z" filter="url(#paper)" opacity=".13" style="mix-blend-mode:multiply"/></svg></div><div id="sheet"><h2>此刻，想問什麼？</h2>
+<rect width="841" height="1870" fill="url(#air)"/>
+<ellipse cx="222" cy="435" rx="277" ry="305" fill="url(#halo)"/>
+
+<g class="wisp"><path d="M452 348C600 248 648 330 755 243Q810 208 930 181Q830 349 606 311Q642 310 689 293Q546 294 452 348" fill="url(#veil)"/>
+<path d="M612 316Q746 296 824 215Q784 265 738 297Q817 275 912 202Q805 327 612 316" fill="url(#veil)"/></g>
+<g class="bank">
+<path fill="url(#milk)" d="M920 591Q761 597 729 731C657 773 667 828 711 858Q608 1009 921 1086Z"/>
+<ellipse fill="url(#milk)" cx="883" cy="729" rx="163" ry="138"/>
+<path fill="url(#milk)" d="M916 824Q768 791 708 890Q574 883 414 1000Q521 931 591 921Q487 1017 494 1099Q687 1432 930 1263Z"/>
+<ellipse cx="697" cy="1098" rx="204" ry="206" fill="url(#pearl)"/>
+<ellipse cx="872" cy="998" rx="178" ry="185" fill="url(#milk)"/>
+<path fill="url(#veil)" d="M528 994Q610 875 822 847Q630 883 562 980Q797 799 943 928Q674 811 528 994"/>
+<path fill="url(#milk)" d="M930 995C723 975 705 1084 661 1149Q506 1056 450 1118Q368 1116 325 1245Q288 1308 108 1356Q340 1312 399 1263C585 1193 734 1302 910 1308Z"/>
+<path fill="url(#milk)" d="M932 1095Q770 1076 692 1228Q793 1118 921 1175Z"/>
+<path fill="url(#veil)" d="M167 1334Q327 1285 395 1180Q335 1299 167 1334"/>
+</g>
+<g class="wisp"><path fill="url(#milk)" d="M-99 1101Q44 1080 81 1160Q146 1195 231 1192Q84 1202-95 1146Z"/><path fill="#fff8de" d="M-65 1145Q80 1198 218 1195Q71 1194-65 1145"/></g>
+<g class="near">
+<path fill="url(#milk)" d="M-80 1387Q36 1294 90 1400Q145 1387 179 1460Q246 1439 265 1488Q345 1511 429 1486Q224 1580-66 1707Z"/>
+<ellipse cx="-1" cy="1468" rx="102" ry="120" fill="url(#pearl)"/>
+<ellipse cx="116" cy="1497" rx="77" ry="99" fill="url(#milk)"/>
+<path fill="url(#veil)" d="M73 1547Q116 1482 263 1505Q365 1511 431 1483Q391 1506 286 1522Q154 1497 73 1547"/>
+<path fill="url(#pearl)" d="M-120 1808Q-30 1683 111 1668Q209 1521 409 1512Q416 1377 568 1381Q468 1365 368 1396Q462 1358 552 1359Q697 1222 926 1211L939 1948H-120Z"/>
+<path fill="url(#pearl)" d="M413 1506Q453 1405 526 1408Q614 1244 933 1214L936 1624Q733 1494 521 1601Q603 1511 743 1455Q618 1452 521 1530Q514 1491 413 1506"/>
+<path fill="url(#milk)" d="M-103 1805Q105 1658 271 1668Q331 1617 451 1637Q518 1533 662 1548Q734 1463 925 1431V1980H-103Z"/>
+<path fill="url(#veil)" d="M314 1763Q457 1568 686 1551Q484 1587 314 1763"/>
+<path fill="url(#milk)" d="M516 1853Q683 1651 947 1636V1958H486Z"/>
+</g>
+<rect width="841" height="1870" filter="url(#grain)" opacity=".21" style="mix-blend-mode:soft-light"/>
+</svg>
+<i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
+</div>
+<div id="wordmark">雲間來信</div></div><main inert>
+<header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2859ae"/><path d="M20 4L23 15 33 10 26 19 36 22 24 24 20 36 17 24 5 22 15 18 10 9 18 15Z" fill="#ffe387" stroke="#173764"/></svg>雲間來信</h1><small id="phase">01　問心</small></header>
+<div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
-<div id="ideas" aria-label="填入範例問題"><button>感情</button><button>工作</button><button>生活</button><button>學業</button></div><p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div><button id="preview">✦　跳過觀天，預覽解卦</button><p>預覽使用示範晚霞，免開相機。</p></div>
+<p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div><button id="preview">跳過觀天 →</button></div>
 <div id="camera" hidden><p id="prompt"></p><section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
 <button id="start">啟動相機與方向感測</button>
-<button id="demo">室內試玩 · 模擬晚霞</button>
+<button id="demo">跳過觀天</button>
 
 <details><summary>查看即時讀值</summary><div class="grid">
 <div><label>鏡頭方位</label><b id="az">—</b></div><div><label>後天八卦</label><b id="gua">—</b></div>
@@ -94,7 +134,7 @@ h3{font-size:18px;margin:12px 0}.after{margin:16px 0;text-align:center;backgroun
 </details><div class="row"><button id="snap" disabled>拍攝取象</button><button id="stop" disabled>停止</button></div>
 <button id="back">‹ 回去修改問題</button><p id="msg"></p><div id="state"></div>
 <details><summary>感測診斷</summary><pre id="log"></pre><button id="copy">複製文字報告</button></details>
-<details><summary>怎麼判斷測試有沒有成功？</summary>
+<details><summary>拍攝小提醒</summary>
 <p>① 確認畫面是後鏡頭。對準已知方向，與手機指南針比較，再向右轉 90°，方位角應跟著增加約 90°。</p>
 <p>② 平視約 0°，往天空抬高時仰角應增加。50° 以上羅盤偏差可能變大，約 75° 起暫停顯示方位。</p>
 <p>③ 早晚時辰依手機本地時間換算。拍攝後讀值應固定，回到即時畫面才更新。缺少必要資料時快門會鎖定。</p>
@@ -103,9 +143,18 @@ h3{font-size:18px;margin:12px 0}.after{margin:16px 0;text-align:center;backgroun
 <div id="waiting" hidden><div id="orbit" aria-hidden="true">✦</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
 <div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><details id="basis"><summary>查看本次起卦依據</summary><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></details></article>
 <div class="after"><small>命運售後服務</small><h3>這個答案，和你想的一樣嗎？</h3><div id="moods"><button aria-pressed="false">鬆了一口氣</button><button aria-pressed="false">有點失望</button><button aria-pressed="false">出乎意料</button><button aria-pressed="false">若有所思</button><button aria-pressed="false">還是很迷惘</button></div>
-<button id="keep">收下這片天空　↓</button><p>下載含提問、照片與心情的圖卡，只留在你的裝置。</p><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁即停止測試。</footer>
+<button id="keep">收下這片天空　↓</button><p>下載含提問、照片與心情的圖卡，只留在你的裝置。</p><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
 </main>
 <script>
+const opening=document.getElementById('opening');
+function enter(){
+ opening.remove();document.querySelector('main').removeAttribute('inert')
+}
+opening.addEventListener('animationend',e=>{if(e.target===opening)enter()});
+opening.onclick=enter;
+opening.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}};
+setTimeout(enter,5000);
+
 const $=id=>document.getElementById(id),v=$('v'),pic=$('pic');
 const dirs='北 東北 東 東南 南 西南 西 西北'.split(' '),guas='坎艮震巽離坤兌乾',sign='☵☶☳☴☲☷☱☰';
 function sector(a){return Math.floor((a+22.5)/45)%8}
@@ -155,7 +204,7 @@ function gate(p,ready){
  if(!validCam)return '需要可確認的後鏡頭';
  const a=scan();
  if(!a.u)return a.why;
- if(!p)return /拒|失敗|支援|未收到/.test(sensor)?sensor+'，可停止後選室內試玩':'等待方位，請輕微轉動手機';
+ if(!p)return /拒|失敗|支援|未收到/.test(sensor)?sensor+'，可停止後選擇跳過觀天':'等待方位，請輕微轉動手機';
  if(p.h===null)return p.src;
  if(p.e<5)return '請把鏡頭稍微抬向天空';
  if(Math.abs(p.h%45-22.5)<3)return '靠近方位交界，請稍微轉向';
@@ -178,7 +227,7 @@ function beginReading(sample){
  const image=$('skyPrint');
  image.width=pic.width;image.height=pic.height;
  image.getContext('2d').drawImage(pic,0,0);
- image.setAttribute('aria-label',sample?'示範晚霞插畫':'本次拍攝的天空');
+ image.setAttribute('aria-label',sample?'晚霞插畫':'本次拍攝的天空');
  page(3);revealTimer=setTimeout(reveal,2400)
 }
 function page(n){
@@ -213,7 +262,7 @@ function draw(){
  $('snap').textContent=streak>=3?'拍攝取象':'快門已鎖定';
  $('hint').textContent=reason;
  $('state').textContent='相機 · '+cam+'　／　方向 · '+(p?p.src:last?'訊號過期':sensor);
- report=['觀天問命 0.5.5　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
+ report=['雲間來信 0.5.6　'+t.toLocaleDateString()+' '+$('time').textContent,$('state').textContent,'方位 '+name+'　'+$('gua').textContent+'　仰角 '+$('pitch').textContent,reason,p?'前後角 β '+p.beta+'° · 側傾 γ '+p.gamma+'°':'等待姿態資料','安全連線 '+(isSecureContext?'是':'否')+'　畫面 '+v.videoWidth+' × '+v.videoHeight].join('\n');
  $('log').textContent=report;
 }
 function stop(){
@@ -344,17 +393,17 @@ function analyse(sample=false){
  const c=document.createElement('canvas');c.width=96;c.height=96;
  const ctx=c.getContext('2d');ctx.drawImage(pic,0,0,96,96);
  const a=classify(ctx.getImageData(0,0,96,96).data,96,96);
- if(sample){a.u=3;a.label='示範晚霞';a.why='示範情境預設晚霞取離，未使用相機辨識。';a.stats='西方 270° · 17:32 酉時'}
+ if(sample){a.u=3;a.label='晚霞';a.why='已跳過觀天，採用固定的晚霞卦例。';a.stats='西方 270° · 17:32 酉時'}
  let reason=sample?'':!validCam?'未確認後鏡頭':!last||performance.now()-last.now>=2000?'缺少有效方位':last.h==null?last.src:last.e<5?'請稍微抬高鏡頭':!last.stable?'請握穩再拍':Math.abs(last.h%45-22.5)<3?'接近方位分界，請稍微轉動後重拍':'';
  if(!sample&&(reason||!a.u||a.label!==prevClass)){
  frozen=false;pic.hidden=true;streak=0;$('snap').disabled=true;$('clock').textContent='裝置時間';$('hint').textContent=reason||'畫面變動，請再試一次';return}
- $('mode').textContent=sample?'室內示範 · 模擬晚霞，西方 270°，酉時':'即時取象 · '+$('az').textContent+' · '+$('time').textContent;
+ $('mode').textContent=sample?'晚霞插畫 · 固定卦例':'即時取象 · '+$('az').textContent+' · '+$('time').textContent;
  $('reading').textContent='';$('asked').textContent='';
  const out=!a.u?'暫不起卦':reason?reason+'，暫不起卦':cast(a.u,sample?270:last.h,sample?17:shotHour);
  $('result').hidden=false;$('label').textContent=a.label;
  $('why').textContent=a.why;$('stats').textContent=a.stats;$('out').textContent=out;
  report+='\n'+[a.label,a.stats,a.why,out].join('\n');$('log').textContent=report;
- $('middle').textContent='';$('hint').textContent=sample?'模擬影像 · 非實機讀值':'已凍結 · 相機仍啟用';
+ $('middle').textContent='';$('hint').textContent=sample?'晚霞插畫':'已凍結 · 相機仍啟用';
  stream?.getTracks().forEach(track=>track.stop());stream=null;v.srcObject=null;beginReading(sample)
 }
 function demo(){
@@ -364,8 +413,8 @@ function demo(){
  c.fillStyle=g;c.fillRect(0,0,360,400);c.fillStyle='#fff2cb';c.beginPath();c.arc(180,290,26,0,7);c.fill();
  c.fillStyle='#224d99';c.beginPath();c.moveTo(0,348);c.lineTo(80,321);c.lineTo(200,358);c.lineTo(360,319);c.lineTo(360,400);c.lineTo(0,400);c.fill();
  drawStars(c,360,0);
- $('scale').textContent=$('az').textContent='西 270°';$('gua').textContent='☱ 兌';$('pitch').textContent='示範';$('time').textContent='17:32 酉時';
- $('state').textContent=report='展示模式 · 模擬晚霞、西 270°、17:32 酉時';
+ $('scale').textContent=$('az').textContent='西 270°';$('gua').textContent='☱ 兌';$('pitch').textContent='—';$('time').textContent='17:32 酉時';
+ $('state').textContent=report='固定卦例 · 晚霞、西 270°、17:32 酉時';
  $('stop').disabled=false;$('demo').hidden=true;analyse(true)
 }
 $('demo').onclick=demo;
@@ -373,7 +422,7 @@ $('preview').onclick=()=>{
  $('warn').textContent='';
  $('question').blur();
  demo();
- if(!$('question').value.trim())$('asked').textContent='範例｜我該主動爭取這次機會嗎？';
+ if(!$('question').value.trim())$('asked').textContent='';
 };
 
 $('moods').onclick=e=>{
@@ -405,20 +454,15 @@ $('keep').onclick=()=>{
  for(const ch of s){if(x.measureText(t+ch).width>940){x.fillText(t,70,y);y+=size*1.48;t=''}t+=ch}
  x.fillText(t,70,y);y+=size*1.5+17
  }
- put('觀天問命　／　'+$('readingName').textContent,36);
+ put('雲間來信　／　'+$('readingName').textContent,36);
  put($('mode').textContent,27);put($('asked').textContent,34);
  put($('headline').textContent,55,'#2859ae');put($('plain').textContent,37);
  for(const el of document.querySelectorAll('.advice'))put(el.textContent.slice(0,1)+'　'+el.textContent.slice(1),32);
  if(mood)put('此刻的心情　'+mood,32);
  const out=document.createElement('canvas');out.width=c.width;out.height=Math.min(c.height,Math.ceil(y));out.getContext('2d').drawImage(c,0,0);
- const link=document.createElement('a');link.href=out.toDataURL('image/jpeg',.92);link.download='觀天問命-'+Date.now()+'.jpg';link.click();
+ const link=document.createElement('a');link.href=out.toDataURL('image/jpeg',.92);link.download='雲間來信-'+Date.now()+'.jpg';link.click();
  $('saved').textContent='若沒有自動下載，請長按下圖儲存。';
  const thumb=document.createElement('img');thumb.src=link.href;thumb.style.width='100%';thumb.alt='本次觀天圖卡';$('saved').append(thumb)
 };
-$('ideas').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
- const q=$('question'),questions=['我該主動約對方見面嗎？','我該爭取這次工作機會嗎？','最近想換個環境，適合現在行動嗎？','我該調整目前的研究方向嗎？'];
- if(q.value.trim()&&!questions.includes(q.value.trim())&&!confirm('用範例問題取代現在的文字嗎？'))return;
- q.value=questions[i];$('warn').textContent='';q.focus()
-});
 setInterval(draw,200);draw()
 </script></html>
