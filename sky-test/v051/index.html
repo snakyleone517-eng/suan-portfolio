@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>雲間來信</title>
+<link rel="preload" as="image" href="moon.png"><title>雲間來信</title>
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#173764;--blue:#2859ae;--sky:#e6f1ff;--muted:#49668c;--sun:#ffe387;--rule:#cfe0f6}
 body{margin:0;color:var(--ink);background:#cedff5 radial-gradient(ellipse at top,#f3f8ff,transparent 70%);font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
@@ -74,7 +74,33 @@ main:has(#intro:not([hidden])){display:flex;flex-direction:column;min-height:95s
 #sheet h2:after{display:none}
 #asked:empty,main:has(#intro:not([hidden])) footer{display:none}
 @media(max-height:530px){#intro{padding:0}#question{height:80px}}
-</style>
+
+@keyframes leave{from,to{opacity:1}}
+#askSky{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#417df7}
+#askSky #pan{animation:none;transform:translateY(calc(100dvh - 100%))}
+#askSky #wordmark,body:not([data-step="1"]) #askSky{display:none}
+#askSky:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 8%,#07339288 29%,#073392a3 51%,#16459544 73%,transparent);animation:veil .6s both}
+@keyframes veil{from{opacity:0}to{opacity:1}}
+body:is([data-step="1"],[data-step="3"]){padding:0}
+body:is([data-step="1"],[data-step="3"]) main{position:relative;background:transparent!important;max-width:none;min-height:100dvh!important;padding:0;border-radius:0;box-shadow:none}
+body:is([data-step="1"],[data-step="3"]) header,main[inert] #intro{display:none}
+#intro{width:min(100%,490px);margin:auto;padding:max(48px,env(safe-area-inset-top)) 8vw max(26px,env(safe-area-inset-bottom));color:white;animation:veil .75s both}
+@media(min-width:540px){#intro{padding-inline:32px}}
+#sheet{padding:0;background:none;box-shadow:none;border-radius:0}
+#sheet h2{text-align:center;font:500 clamp(25px,6.8vw,34px)/1.6 "Songti TC","Noto Serif TC","PMingLiU",serif;letter-spacing:.1em;text-shadow:0 2px 12px #07339288}
+#question{background:none;color:white;caret-color:#ffe387;border:none;border-radius:0;outline:none;border-bottom:1px solid #ffffffaa;resize:none;margin:4vh 0 0;padding:6px 0;height:clamp(114px,19dvh,195px);font-size:17px;line-height:1.85;letter-spacing:.04em;text-shadow:0 1px 6px #073392aa}
+#question::placeholder{color:#f1f7ff;opacity:1;font-size:16px}
+#question:focus{border-color:#ffecad;box-shadow:0 1px #ffecad}
+#warn,#warn:not(:empty){min-height:3em;margin:5px 0 1vh;color:#fff3bb;text-shadow:0 1px 5px #173764}
+#next{background:#fff9e7;color:#153d86;box-shadow:0 5px 24px #14429722}
+#preview{color:#102f68;width:auto;display:block;margin:10px auto 0;text-shadow:0 0 7px white;font-size:15px}
+#memory.wait{position:fixed;inset:0;margin:0;border-radius:0;animation:none;background:linear-gradient(#113eb7,#468af6 55%,#ffe4bd)}
+#memory.wait:before{content:"";position:absolute;inset:-28px;background:url("moon.png") center/cover no-repeat;filter:blur(9px)}
+#memory.wait #skyPrint{visibility:hidden}
+#memory.wait #waiting{background:linear-gradient(#0b32862b,#08286b88 51%,#1b418340);text-shadow:0 2px 12px #102e6788;animation:veil .45s both}
+#waiting #skip{bottom:max(6dvh,env(safe-area-inset-bottom));width:min(60%,270px);left:0;right:0;margin:auto;background:#fffffff0}
+@media(prefers-reduced-motion:reduce){#intro,#askSky:after,#memory.wait #waiting{animation:none}}
+</style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
 <svg id="heaven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 1870" preserveAspectRatio="none" aria-hidden="true">
@@ -148,7 +174,10 @@ main:has(#intro:not([hidden])){display:flex;flex-direction:column;min-height:95s
 <script>
 const opening=document.getElementById('opening');
 function enter(){
- opening.remove();document.querySelector('main').removeAttribute('inert')
+ if(opening.id==='askSky')return;
+ opening.id='askSky';opening.onclick=opening.onkeydown=null;
+ opening.removeAttribute('role');opening.removeAttribute('tabindex');opening.setAttribute('aria-hidden','true');
+ document.querySelector('main').removeAttribute('inert')
 }
 opening.addEventListener('animationend',e=>{if(e.target===opening)enter()});
 opening.onclick=enter;
@@ -230,7 +259,7 @@ function beginReading(sample){
  image.setAttribute('aria-label',sample?'晚霞插畫':'本次拍攝的天空');
  page(3);revealTimer=setTimeout(reveal,2400)
 }
-function page(n){
+function page(n){document.body.dataset.step=n;
  $('memory').hidden=n<3;$('waiting').hidden=n!==3;$('memory').className=n===3?'wait':'';
  $('intro').hidden=n!==1;$('camera').hidden=n!==2;$('finish').hidden=n!==4;
  document.querySelector('footer').hidden=n===3;
