@@ -108,7 +108,7 @@ body:not([data-step="1"]):not([data-step="3"]) main,#letters{max-width:none;min-
 #result,.after,#camera details,#finish>details,.guide,.core,.answer{background:none;border:0;box-shadow:none;border-radius:0;padding:14px 0}
 #camera details,#finish>details,.after,.guide,.timeline{border-top:1px solid var(--rule)}
 #asked{border:0;padding:0}#download{color:var(--blue);background:none}
-#openLetters{position:absolute;top:max(16px,env(safe-area-inset-top));right:5vw;background:#143d884d;color:white;letter-spacing:.08em}
+
 #letters{overflow:hidden}#letters nav{margin-bottom:26px}#letters nav button,#filters button{background:none;color:var(--blue);padding-inline:6px}
 #letters h2{font-size:25px;letter-spacing:.04em;margin:10px 0}
 #collection>p,#pastMood{color:var(--muted)}
@@ -121,19 +121,23 @@ body:not([data-step="1"]):not([data-step="3"]) main,#letters{max-width:none;min-
 #pastResult .answer h2{color:var(--blue);font-size:22px}#pastResult p{margin-bottom:12px}
 .timeline{margin:26px 0 20px;padding-top:24px}#events article{border-left:2px solid #a7c7f5;padding-left:16px;margin:20px 0}#events p,#pastQ{white-space:pre-wrap}
 #addNote{width:100%}#noteForm label{font-size:15px}#progress,#note{background:white;margin:10px 0 20px;width:100%;height:auto;font-size:16px;border:0;border-radius:14px;padding:14px}#note{min-height:130px}#noteForm button{flex:1}#noteError{color:#9c4038}
-body:not([data-step="1"]) #openLetters,main[inert] #openLetters{display:none}#intro{padding-top:max(80px,env(safe-area-inset-top))}
+#intro{padding-top:max(80px,env(safe-area-inset-top))}
 #wordmark{padding:0;line-height:0}
 #wordmark img{width:min(86vw,510px);display:block;margin:auto;filter:brightness(0) invert(1) drop-shadow(0 3px 10px #0d419966)}
-.signature{position:absolute;z-index:12;right:max(4vw,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:clamp(110px,32vw,146px);height:46px;object-fit:contain;pointer-events:none}
-#opening~.signature{display:none}
-body:is([data-step="1"],[data-step="3"]) .signature{filter:brightness(0) invert(1);animation:veil .55s both}
-#openLetters{right:auto;left:max(4vw,env(safe-area-inset-left));background:none;padding-inline:6px;text-shadow:0 1px 5px #0e4288}
-header{height:46px;margin-bottom:12px}
-#letters nav{margin-bottom:14px}
-#askNew{float:right;color:var(--blue);background:none;padding-inline:2px}
-#letter #pastSky{clear:both}
-#letters:has(#letter:not([hidden])) #askNew{display:none}
-@media(max-width:345px){#askNew{font-size:13px}}
+
+:root{--safe:max(12px,env(safe-area-inset-top));--bar:calc(var(--safe) + 56px);scroll-padding-top:calc(var(--bar) + 12px)}
+#opening~#topbar{display:none}
+#topbar{position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:var(--bar);padding:var(--safe) max(5vw,env(safe-area-inset-right)) 12px max(5vw,env(safe-area-inset-left));background:#f0f6fff5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.signature{width:clamp(108px,34vw,148px);height:44px;object-fit:contain}
+#openLetters{font-size:14px;letter-spacing:.05em;padding:8px 17px;min-height:42px;border-radius:16px;color:#173764;background:#fff;border:1px solid #b6cfef}
+body:is([data-step="1"],[data-step="3"]) #topbar{background:linear-gradient(#00267855,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;animation:veil .5s both}
+body:is([data-step="1"],[data-step="3"]) .signature{filter:brightness(0) invert(1)}
+body:is([data-step="1"],[data-step="3"]) #openLetters{background:#12399066;border-color:#ffffffb8;color:white}
+body:not([data-step="1"]):not([data-step="3"]) main,#letters,#intro{padding-top:calc(var(--bar) + 12px)}
+#letters nav.row{margin:0 0 18px;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+#letters nav.row button{padding:8px 0;white-space:nowrap;font-size:clamp(14px,4vw,16px);min-height:44px}
+#returnPage{text-align:left}#askNew{text-align:right}
+body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:transparent}
 </style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
@@ -178,8 +182,7 @@ header{height:46px;margin-bottom:12px}
 </svg>
 <i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
 </div>
-<div id="wordmark"><img src="letters.png" alt="雲間來信"></div></div><img class="signature" src="letters.png" alt="雲間來信"><main inert><button id="openLetters">問事歷程</button>
-<header></header>
+<div id="wordmark"><img src="letters.png" alt="雲間來信"></div></div><div id="topbar"><img class="signature" src="letters.png" alt="雲間來信"><button id="openLetters">問事歷程</button></div><main inert>
 <div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
 <p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div><button id="preview">跳過觀天 →</button></div>
@@ -200,7 +203,7 @@ header{height:46px;margin-bottom:12px}
 <div class="after"><small>命運售後服務</small><h3>這個答案，和你想的一樣嗎？</h3><div id="moods"><button aria-pressed="false">鬆了一口氣</button><button aria-pressed="false">有點失望</button><button aria-pressed="false">出乎意料</button><button aria-pressed="false">若有所思</button><button aria-pressed="false">還是很迷惘</button></div>
 <button id="keep">收下這片天空　→</button><p>儲存至此瀏覽器的問事歷程，日後可回來紀錄後續。</p><button id="download">下載圖卡 ↓</button><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
 </main><div id="letters" hidden>
-<nav class="row"><button id="returnPage">‹ 返回</button></nav><button id="askNew">再問一件事 →</button>
+<nav class="row"><button id="returnPage">‹ 返回</button><button id="askNew">再問一件事 →</button></nav>
 <div id="collection"><h2>問事歷程</h2><p>回顧占卜後續，看看當時的問題走到了哪裡。</p>
 <div id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">待回顧</button><button aria-pressed="false">已紀錄後續</button></div>
 <div id="rows"></div><footer>只儲存在此裝置的這個瀏覽器。清除網站資料會一併刪除紀錄。</footer></div>
@@ -568,6 +571,11 @@ $('keep').onclick=async()=>{
  finally{$('keep').disabled=false}
 };
 function openLetters(){
+ const from=document.body.dataset.step;
+ if(from==='6'){history.back();return}
+ if(from==='5'){filterIndex=0;listLetters();return}
+ if(from==='2')stop();
+ if(from==='3')reveal();
  originStep=document.body.dataset.step;filterIndex=0;
  history.pushState({cloudView:'list'},'','#letters');listLetters()
 }
@@ -575,7 +583,7 @@ $('openLetters').onclick=openLetters;
 function archiveView(detail){
  document.body.dataset.step=detail?'6':'5';document.querySelector('main').hidden=true;
  $('letters').hidden=false;$('collection').hidden=detail;$('letter').hidden=!detail;
- $('returnPage').textContent=detail?'‹ 問事歷程':originStep==='4'?'‹ 回到解卦':'‹ 回到問心';
+ $('returnPage').textContent=detail?'‹ 問事歷程':originStep==='4'?'‹ 回到解卦':originStep==='2'?'‹ 回到觀天':'‹ 回到問心';
  window.scrollTo(0,0)
 }
 async function listLetters(){
