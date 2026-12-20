@@ -100,7 +100,28 @@ body:is([data-step="1"],[data-step="3"]) header,main[inert] #intro{display:none}
 #memory.wait #waiting{background:linear-gradient(#0b32862b,#08286b88 51%,#1b418340);text-shadow:0 2px 12px #102e6788;animation:veil .45s both}
 #waiting #skip{bottom:max(6dvh,env(safe-area-inset-bottom));width:min(60%,270px);left:0;right:0;margin:auto;background:#fffffff0}
 @media(prefers-reduced-motion:reduce){#intro,#askSky:after,#memory.wait #waiting{animation:none}}
-</style><body data-step="1">
+
+body:not([data-step="1"]){padding:0;background:#f0f6ff;--edge:max(6vw,calc((100vw - 640px)/2))}
+body:not([data-step="1"]):not([data-step="3"]) main,#letters{max-width:none;min-height:100dvh;box-shadow:none;border-radius:0;padding:max(20px,env(safe-area-inset-top)) var(--edge) max(36px,env(safe-area-inset-bottom));overflow-wrap:anywhere}
+#camera section,#memory:not(.wait),#pastSky{border-radius:0;width:100vw;margin-inline:calc(-1 * var(--edge));display:block}
+#camera section{height:clamp(300px,48svh,620px)}
+#result,.after,#camera details,#finish>details,.guide,.core,.answer{background:none;border:0;box-shadow:none;border-radius:0;padding:14px 0}
+#camera details,#finish>details,.after,.guide,.timeline{border-top:1px solid var(--rule)}
+#asked{border:0;padding:0}#download{color:var(--blue);background:none}
+#openLetters{position:absolute;top:max(16px,env(safe-area-inset-top));right:5vw;background:#143d884d;color:white;letter-spacing:.08em}
+#letters{overflow:hidden}#letters nav{margin-bottom:26px}#letters nav button,#filters button{background:none;color:var(--blue);padding-inline:6px}
+#letters h2{font-size:25px;letter-spacing:.04em;margin:10px 0}
+#collection>p,#pastMood{color:var(--muted)}
+#filters{display:flex;gap:6px;margin:20px 0 8px}#filters button{padding:7px 12px;min-height:40px;font-size:14px}
+#filters [aria-pressed=true],#addNote,#saveNote{background:var(--blue);color:white}
+.record{display:flex;width:100%;align-items:center;text-align:left;gap:14px;padding:19px 0;border-radius:0;border-top:1px solid var(--rule);background:none;font-weight:400}
+.record img{width:23%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.record span{flex:1;min-width:0}.record b{font-size:17px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0}.record:after{content:'›';color:var(--blue);font-size:22px}
+#pastSky{height:30svh;object-fit:cover;margin-bottom:16px}
+#pastResult .answer h2{color:var(--blue);font-size:22px}#pastResult p{margin-bottom:12px}
+.timeline{margin:26px 0 20px;padding-top:24px}#events article{border-left:2px solid #a7c7f5;padding-left:16px;margin:20px 0}#events p,#pastQ{white-space:pre-wrap}
+#addNote{width:100%}#noteForm label{font-size:15px}#progress,#note{background:white;margin:10px 0 20px;width:100%;height:auto;font-size:16px;border:0;border-radius:14px;padding:14px}#note{min-height:130px}#noteForm button{flex:1}#noteError{color:#9c4038}
+body:not([data-step="1"]) #openLetters,main[inert] #openLetters{display:none}#intro{padding-top:max(80px,env(safe-area-inset-top))}</style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
 <svg id="heaven" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 1870" preserveAspectRatio="none" aria-hidden="true">
@@ -144,7 +165,7 @@ body:is([data-step="1"],[data-step="3"]) header,main[inert] #intro{display:none}
 </svg>
 <i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
 </div>
-<div id="wordmark">雲間來信</div></div><main inert>
+<div id="wordmark">雲間來信</div></div><main inert><button id="openLetters">問事歷程</button>
 <header><h1><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#2859ae"/><path d="M20 4L23 15 33 10 26 19 36 22 24 24 20 36 17 24 5 22 15 18 10 9 18 15Z" fill="#ffe387" stroke="#173764"/></svg>雲間來信</h1><small id="phase">01　問心</small></header>
 <div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
@@ -169,8 +190,19 @@ body:is([data-step="1"],[data-step="3"]) header,main[inert] #intro{display:none}
 <div id="waiting" hidden><div id="orbit" aria-hidden="true">✦</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
 <div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><details id="basis"><summary>查看本次起卦依據</summary><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></details></article>
 <div class="after"><small>命運售後服務</small><h3>這個答案，和你想的一樣嗎？</h3><div id="moods"><button aria-pressed="false">鬆了一口氣</button><button aria-pressed="false">有點失望</button><button aria-pressed="false">出乎意料</button><button aria-pressed="false">若有所思</button><button aria-pressed="false">還是很迷惘</button></div>
-<button id="keep">收下這片天空　↓</button><p>下載含提問、照片與心情的圖卡，只留在你的裝置。</p><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
-</main>
+<button id="keep">收下這片天空　→</button><p>儲存至此瀏覽器的問事歷程，日後可回來紀錄後續。</p><button id="download">下載圖卡 ↓</button><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
+</main><div id="letters" hidden>
+<nav class="row"><button id="returnPage">‹ 返回</button><button id="askNew">再問一件事 →</button></nav>
+<div id="collection"><h2>問事歷程</h2><p>回顧占卜後續，看看當時的問題走到了哪裡。</p>
+<div id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">待回顧</button><button aria-pressed="false">已紀錄後續</button></div>
+<div id="rows"></div><footer>只儲存在此裝置的這個瀏覽器。清除網站資料會一併刪除紀錄。</footer></div>
+<div id="letter" hidden><img id="pastSky" alt="當時的天空"><small id="when"></small><h2 id="pastQ"></h2><div id="pastResult"></div>
+<details><summary>當時的起卦依據</summary><pre id="pastBasis"></pre></details>
+<div class="timeline"><small>命運售後服務</small><h2>回顧占卜後續</h2><p id="pastMood"></p><div id="events"></div></div>
+<button id="addNote">＋ 紀錄後續狀況</button>
+<form id="noteForm" hidden><label for="progress">這件事後來怎麼了？</label><select id="progress"><option>還在進行</option><option>如我所願</option><option>有了不同的結果</option><option>決定放下</option></select>
+<label for="note">回頭看，當時的指引對你有什麼幫助？</label><textarea id="note" maxlength="1500" placeholder="寫下發生的事，或現在的心情…"></textarea>
+<div class="row"><button type="button" id="cancelNote">取消</button><button id="saveNote">儲存後續</button></div><p id="noteError" role="alert"></p></form></div></div>
 <script>
 const opening=document.getElementById('opening');
 function enter(){
@@ -408,7 +440,7 @@ function readHex(c,m){
 }
 function cast(u,h,hour){
  const l=nums[sector(h)],t=Math.floor((hour+1)/2)%12+1,m=(u+l+t-1)%6+1,c=bits[u]*8+bits[l];
- $('reading').innerHTML=readHex(c,m);
+ currentCast={c,m,id:crypto.randomUUID(),time:Date.now()};$('reading').innerHTML=readHex(c,m);
  $('asked').textContent=$('question').value.trim();
  return title(c)+' → '+title(c^(1<<(m-1)))+'\n上卦 '+tri[u]+u+' ＋ 下卦 '+tri[l]+l+' ＋ '+branch(hour)+t+'\n合計 '+(u+l+t)+'，除六取餘（零取六），第 '+m+' 爻動'
 }
@@ -470,7 +502,7 @@ function drawStars(c,w,top){
  }
  c.restore()
 }
-$('keep').onclick=()=>{
+$('download').onclick=()=>{
  const c=document.createElement('canvas'),x=c.getContext('2d'),p=$('skyPrint');
  c.width=1080;c.height=2300;
  const mood=$('moods').querySelector('[aria-pressed=true]')?.textContent;
@@ -492,6 +524,105 @@ $('keep').onclick=()=>{
  const link=document.createElement('a');link.href=out.toDataURL('image/jpeg',.92);link.download='雲間來信-'+Date.now()+'.jpg';link.click();
  $('saved').textContent='若沒有自動下載，請長按下圖儲存。';
  const thumb=document.createElement('img');thumb.src=link.href;thumb.style.width='100%';thumb.alt='本次觀天圖卡';$('saved').append(thumb)
+};
+
+let currentCast,activeRecord,filterIndex=0,originStep,dbReady;
+function archiveDB(){
+ if(!dbReady)dbReady=new Promise((resolve,reject)=>{
+ const req=indexedDB.open('cloudLettersV1',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('letters',{keyPath:'id'});
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+ });return dbReady
+}
+async function records(id,change){
+ const db=await archiveDB();
+ return new Promise((resolve,reject)=>{
+ const tx=db.transaction('letters',change?'readwrite':'readonly'),store=tx.objectStore('letters');
+ const req=id?store.get(id):store.getAll();let value;
+ req.onsuccess=()=>{try{value=change?change(req.result):req.result;if(change)store.put(value)}catch{tx.abort()}};
+ tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(tx.error)
+ })
+}
+const letterDate=t=>new Date(t).toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+function node(tag,str){const el=document.createElement(tag);el.textContent=str;return el}
+function skyPhoto(){
+ const p=$('skyPrint'),c=document.createElement('canvas'),scale=Math.min(1,1080/Math.max(p.width,p.height));
+ c.width=Math.max(1,Math.round(p.width*scale));c.height=Math.max(1,Math.round(p.height*scale));
+ c.getContext('2d').drawImage(p,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.83)
+}
+$('keep').onclick=async()=>{
+ $('keep').disabled=true;
+ try{
+ const r={...currentCast,q:$('asked').textContent,mood:$('moods').querySelector('[aria-pressed=true]')?.textContent||'',photo:skyPhoto(),headline:$('headline').textContent,plain:$('plain').textContent,advice:Array.from($('reading').querySelectorAll('.advice'),el=>el.textContent.slice(1)),basis:['mode','label','why','stats','out'].map(k=>$(k).textContent).join('\n')};
+ await records(r.id,old=>({...r,notes:old?.notes||[]}));
+ $('saved').textContent='已收進問事歷程';if(document.body.dataset.step==='4')openLetters()
+ }catch{$('saved').textContent='未能儲存，請確認瀏覽器允許儲存資料且空間足夠。'}
+ finally{$('keep').disabled=false}
+};
+function openLetters(){
+ originStep=document.body.dataset.step;filterIndex=0;
+ history.pushState({cloudView:'list'},'','#letters');listLetters()
+}
+$('openLetters').onclick=openLetters;
+function archiveView(detail){
+ document.body.dataset.step=detail?'6':'5';document.querySelector('main').hidden=true;
+ $('letters').hidden=false;$('collection').hidden=detail;$('letter').hidden=!detail;
+ $('returnPage').textContent=detail?'‹ 問事歷程':originStep==='4'?'‹ 回到解卦':'‹ 回到問心';
+ window.scrollTo(0,0)
+}
+async function listLetters(){
+ archiveView(false);
+ $('filters').querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(filterIndex===i));b.onclick=()=>{filterIndex=i;listLetters()}});
+ const rows=$('rows');rows.textContent='正在翻閱…';
+ try{
+ const all=(await records()).sort((a,b)=>b.time-a.time);rows.replaceChildren();
+ for(const r of all){
+ if(filterIndex&&filterIndex!==(r.notes.length?2:1))continue;
+ const btn=node('button',''),img=node('img',''),info=node('span','');btn.className='record';img.src=r.photo;img.alt='';img.loading='lazy';
+ info.append(node('small',letterDate(r.time)+' · '+(r.notes.length?r.notes.length+' 則後續':'待回顧')),node('b',r.q||'未寫下問題'),node('span',r.headline));
+ btn.append(img,info);btn.onclick=()=>{history.pushState({cloudView:'detail',id:r.id},'','#letter-'+r.id);showLetter(r)};rows.append(btn)
+ }
+ if(!rows.children.length)rows.textContent=filterIndex===1?'目前沒有待回顧的占卜。':filterIndex===2?'還沒有寫下後續。':'解卦後點「收下這片天空」，就能在這裡回顧。'
+ }catch{rows.textContent='讀取失敗，請確認瀏覽器允許儲存網站資料。'}
+}
+function showLetter(r){
+ activeRecord=r;archiveView(true);$('pastSky').src=r.photo;$('when').textContent=letterDate(r.time);
+ $('pastQ').textContent=r.q||'未寫下問題';$('pastBasis').textContent=r.basis;
+ $('pastBasis').parentElement.open=false;
+ $('pastResult').innerHTML=readHex(r.c,r.m).replace(/ id="[^"]+"/g,'');
+ const answer=$('pastResult').querySelector('.answer');
+ if(answer){
+ answer.querySelector('h2').textContent=r.headline;
+ answer.querySelector('p').textContent=r.plain;
+ answer.querySelectorAll('.advice').forEach((el,i)=>{if(r.advice[i])el.lastChild.textContent=r.advice[i]})
+ }
+ $('pastMood').textContent=r.mood?'當時的心情　'+r.mood:'';
+ $('noteForm').hidden=true;$('addNote').hidden=false;renderEvents()
+}
+function renderEvents(){
+ const box=$('events');box.replaceChildren();
+ for(const n of activeRecord.notes){
+ const el=node('article','');el.append(node('small',letterDate(n.time)),node('h3',n.status),node('p',n.text));box.append(el)
+ }
+ if(!activeRecord.notes.length)box.textContent='還沒有後續。事情有了進展，隨時可以回來寫下來。'
+}
+$('returnPage').onclick=()=>history.back();
+$('askNew').onclick=()=>{history.go(document.body.dataset.step==='6'?-2:-1);stop();$('question').value='';originStep='1'};
+window.addEventListener('popstate',async e=>{
+ if(e.state?.cloudView==='list')return listLetters();
+ if(e.state?.cloudView==='detail'){try{return showLetter(await records(e.state.id))}catch{return listLetters()}}
+ if(!$('letters').hidden){$('letters').hidden=true;document.querySelector('main').hidden=false;page(Number(originStep)||1)}
+});
+$('addNote').onclick=()=>{$('noteForm').reset();$('noteError').textContent='';$('addNote').hidden=true;$('noteForm').hidden=false;$('noteForm').scrollIntoView({block:'center'})};
+$('cancelNote').onclick=()=>{$('noteForm').hidden=true;$('addNote').hidden=false};
+$('noteForm').onsubmit=async e=>{
+ e.preventDefault();const id=activeRecord.id,n={time:Date.now(),status:$('progress').value,text:$('note').value.trim()};
+ $('saveNote').disabled=true;
+ try{
+ const updated=await records(id,r=>({...r,notes:[...r.notes,n]}));
+ if(id===activeRecord.id){activeRecord=updated;renderEvents();$('cancelNote').onclick();$('addNote').scrollIntoView({block:'end'})}
+ }catch{$('noteError').textContent='尚未儲存，請檢查儲存空間後再試。'}
+ finally{$('saveNote').disabled=false}
 };
 setInterval(draw,200);draw()
 </script></html>
