@@ -138,6 +138,21 @@ body:not([data-step="1"]):not([data-step="3"]) main,#letters,#intro{padding-top:
 #letters nav.row button{padding:8px 0;white-space:nowrap;font-size:clamp(14px,4vw,16px);min-height:44px}
 #returnPage{text-align:left}#askNew{text-align:right}
 body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:transparent}
+
+#homeSky{display:flex;align-items:center;min-height:44px;background:none;padding:0;border-radius:8px}
+#camera section{height:clamp(195px,min(46svh,calc(100svh - 364px)),560px);margin-bottom:8px}
+#camera:has(#start[hidden]) section{height:clamp(210px,min(52svh,calc(100svh - 306px)),620px)}
+#camera .row{margin:8px 0}
+#camera button{padding-block:9px;min-height:44px}
+#camera #prompt{margin-bottom:8px;line-height:1.4}
+#prompt:empty{display:none}
+#camera .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:2px 0 4px;font-variant-numeric:tabular-nums}
+#camera .grid div{padding:0;background:none;line-height:1.25}
+#camera .grid label{display:block;font-size:12px;margin-bottom:1px}
+#camera .grid b{font-size:clamp(15px,4.2vw,17px);white-space:nowrap}
+#camera #state{margin-top:4px}
+#camera #demo{margin-top:6px}
+@media(max-height:680px){#camera .grid{row-gap:4px}#camera .row{margin:6px 0}#camera #hint{padding:7px}}
 </style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
@@ -182,19 +197,18 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 </svg>
 <i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
 </div>
-<div id="wordmark"><img src="letters.png" alt="雲間來信"></div></div><div id="topbar"><img class="signature" src="letters.png" alt="雲間來信"><button id="openLetters">問事歷程</button></div><main inert>
+<div id="wordmark"><img src="letters.png" alt="雲間來信"></div></div><div id="topbar"><button id="homeSky" aria-label="雲間來信，返回首頁大圖"><img class="signature" src="letters.png" alt=""></button><button id="openLetters">問事歷程</button></div><main inert>
 <div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
 <p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div><button id="preview">跳過觀天 →</button></div>
 <div id="camera" hidden><p id="prompt"></p><section><video id="v" autoplay muted playsinline></video><canvas id="pic" hidden></canvas><div id="scale">方位待測</div><div id="middle">尚未啟用相機</div><div id="hint" role="status">請用 Safari 或 Chrome 開啟</div></section>
 <button id="start">啟動相機與方向感測</button>
-<button id="demo">跳過觀天</button>
-
-<details><summary>查看即時讀值</summary><div class="grid">
+<div class="row"><button id="snap" disabled>拍攝取象</button><button id="stop" disabled>停止</button></div>
+<div class="grid">
 <div><label>鏡頭方位</label><b id="az">—</b></div><div><label>後天八卦</label><b id="gua">—</b></div>
 <div><label>鏡頭仰角</label><b id="pitch">—</b></div><div><label id="clock">裝置時間</label><b id="time">—</b></div>
 </div>
-</details><div class="row"><button id="snap" disabled>拍攝取象</button><button id="stop" disabled>停止</button></div>
+<button id="demo">跳過觀天</button>
 <button id="back">‹ 回去修改問題</button><p id="msg"></p><div id="state"></div>
 
 </div><figure id="memory" hidden><canvas id="skyPrint" role="img" aria-label="本次觀天照片"></canvas>
@@ -216,16 +230,31 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 <div class="row"><button type="button" id="cancelNote">取消</button><button id="saveNote">儲存後續</button></div><p id="noteError" role="alert"></p></form></div></div>
 <script>
 const opening=document.getElementById('opening');
+let openingTimer;
 function enter(){
+ clearTimeout(openingTimer);
  if(opening.id==='askSky')return;
  opening.id='askSky';opening.onclick=opening.onkeydown=null;
  opening.removeAttribute('role');opening.removeAttribute('tabindex');opening.setAttribute('aria-hidden','true');
  document.querySelector('main').removeAttribute('inert')
 }
 opening.addEventListener('animationend',e=>{if(e.target===opening)enter()});
-opening.onclick=enter;
+function playOpening(){
+ opening.id="opening";opening.removeAttribute("aria-hidden");opening.setAttribute("role","button");opening.setAttribute("tabindex","0");
+ opening.onclick=enter;
 opening.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}};
-setTimeout(enter,5000);
+openingTimer=setTimeout(enter,5000);
+}
+playOpening();
+document.getElementById('homeSky').onclick=()=>{
+ stop();
+ const main=document.querySelector('main');
+ main.hidden=false;main.setAttribute('inert','');
+ $('letters').hidden=true;$('warn').textContent='';
+ originStep='1';
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ page(1);playOpening();opening.focus({preventScroll:true})
+};
 
 const $=id=>document.getElementById(id),v=$('v'),pic=$('pic');
 const dirs='北 東北 東 東南 南 西南 西 西北'.split(' '),guas='坎艮震巽離坤兌乾',sign='☵☶☳☴☲☷☱☰';
@@ -625,6 +654,7 @@ function renderEvents(){
 $('returnPage').onclick=()=>history.back();
 $('askNew').onclick=()=>{history.go(document.body.dataset.step==='6'?-2:-1);stop();$('question').value='';originStep='1'};
 window.addEventListener('popstate',async e=>{
+ if(opening.id==='opening')enter();
  if(e.state?.cloudView==='list')return listLetters();
  if(e.state?.cloudView==='detail'){try{return showLetter(await records(e.state.id))}catch{return listLetters()}}
  if(!$('letters').hidden){$('letters').hidden=true;document.querySelector('main').hidden=false;page(Number(originStep)||1)}
