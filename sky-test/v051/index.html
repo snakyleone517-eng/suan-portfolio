@@ -153,6 +153,47 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 #camera #state{margin-top:4px}
 #camera #demo{margin-top:6px}
 @media(max-height:680px){#camera .grid{row-gap:4px}#camera .row{margin:6px 0}#camera #hint{padding:7px}}
+
+/* 解卦頁的四個色區 */
+#finish #result,#finish .hexZone,#finish #basis,#finish .after{
+ margin:0 calc(-1 * var(--edge));padding:26px var(--edge);border:0
+}
+#finish #result{background:#fff;padding-block:0}
+#finish #mode{margin:0;padding:10px 0 23px;letter-spacing:.04em}
+#finish .zone,#finish .core small,#finish .after>small{
+ display:flex;align-items:center;gap:9px;color:#30578c;
+ font:650 15px/1.6 system-ui,"PingFang TC",sans-serif;letter-spacing:.1em
+}
+#finish .zone:before,#finish .core small:before,#finish .after>small:before{
+ content:"";width:9px;height:9px;background:#5789d7;transform:rotate(45deg);border-radius:2px;flex:none
+}
+#finish #asked{margin:10px 0 0;color:#455d7c;font-size:16px;white-space:pre-wrap}
+#finish .answer{padding:0}
+#finish #headline{margin:15px 0 10px;line-height:1.5;color:#173e7b}
+#finish .guide{margin:21px 0 0;padding:17px 0 29px}
+#finish .guide p{line-height:1.75}
+#finish .hexZone,#finish #basis{background:#e1edff;padding-bottom:0}
+#finish .core{padding:0;gap:5px}
+#finish .core small{font-size:14px;letter-spacing:.05em}
+#finish .core b{margin-top:6px}
+#finish .core .lines{flex:none}
+#finish .hexZone blockquote{background:#ffffffa8;border-radius:0;border-left:3px solid #82a9e3;padding:12px 16px}
+#finish .hexZone>details,#finish #basis{margin-top:0;border-top:0;padding-top:0}
+#finish .hexZone>details{margin-top:18px;padding-bottom:0}
+#finish .hexZone>details>summary,#finish #basis>summary{padding:14px 0;border-top:1px solid #b8cfee}
+#finish #basis{padding-bottom:12px;display:flow-root}
+#finish .after{background:linear-gradient(165deg,#fff9e8,#ffefd9);padding-block:30px 22px}
+#finish .after>small{justify-content:center;color:#845124}
+#finish .after>small:before{background:#e8a541}
+#finish .after h3{margin:10px 0 18px}
+#finish .after h3:after{display:none}
+#finish #moods button{background:#ffffffda;border:1px solid #ebd9bc;min-height:40px}
+#finish #moods button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:white}
+#finish #keep{margin-top:23px}
+#finish .extra{margin:26px 0 14px}
+#finish .extra:before{background:#8da3c0}
+#finish>.row{margin-bottom:23px}
+#finish>details{margin:0;padding:16px 0}
 </style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
@@ -213,9 +254,9 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 
 </div><figure id="memory" hidden><canvas id="skyPrint" role="img" aria-label="本次觀天照片"></canvas>
 <div id="waiting" hidden><div id="orbit" aria-hidden="true">✦</div><h2 role="status">觀象起卦中</h2><p>留一口呼吸的時間</p><button id="skip">直接看卦象 →</button></div></figure>
-<div id="finish" hidden><p id="mode"></p><article id="result" hidden><p id="asked"></p><div id="reading"></div><details id="basis"><summary>查看本次起卦依據</summary><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></details></article>
+<div id="finish" hidden><article id="result" hidden><p id="mode"></p><h2 class="zone">問題與解卦</h2><p id="asked"></p><div id="reading"></div><details id="basis"><summary>查看本次起卦依據</summary><small>觀象結果　/　色彩估算</small><b id="label"></b><p id="why"></p><label id="stats"></label><pre id="out"></pre></details></article>
 <div class="after"><small>命運售後服務</small><h3>這個答案，和你想的一樣嗎？</h3><div id="moods"><button aria-pressed="false">鬆了一口氣</button><button aria-pressed="false">有點失望</button><button aria-pressed="false">出乎意料</button><button aria-pressed="false">若有所思</button><button aria-pressed="false">還是很迷惘</button></div>
-<button id="keep">收下這片天空　→</button><p>儲存至此瀏覽器的問事歷程，日後可回來紀錄後續。</p><button id="download">下載圖卡 ↓</button><div id="saved" role="status"></div></div><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
+<button id="keep">收下這片天空　→</button><p>儲存至此瀏覽器的問事歷程，日後可回來紀錄後續。</p><button id="download">下載圖卡 ↓</button><div id="saved" role="status"></div></div><h2 class="zone extra">其他選項</h2><div class="row"><button id="retry">重新觀天</button><button id="again">問下一件事</button></div><details><summary>六十四卦查閱 · 卦辭與六爻</summary><select id="browse" aria-label="選卦"></select><div id="entry"></div></details><details><summary>解讀方式與出處</summary><p>古籍原文取自維基文庫《周易》各卦，省略部分異文，調整排版。<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。起卦與體用參考《梅花易數》<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷一">卷一</a>、<a href="https://zh.wikisource.org/zh-hant/梅花易數/卷二">卷二</a>。</p></details></div><footer>依卦象提供自我探索提示，問題不參與運算。無需定位，影像與感測資料不會上傳。切換分頁時會停止相機。</footer>
 </main><div id="letters" hidden>
 <nav class="row"><button id="returnPage">‹ 返回</button><button id="askNew">再問一件事 →</button></nav>
 <div id="collection"><h2>問事歷程</h2><p>回顧占卜後續，看看當時的問題走到了哪裡。</p>
@@ -480,7 +521,9 @@ function readHex(c,m){
 }
 function cast(u,h,hour){
  const l=nums[sector(h)],t=Math.floor((hour+1)/2)%12+1,m=(u+l+t-1)%6+1,c=bits[u]*8+bits[l];
- currentCast={c,m,id:crypto.randomUUID(),time:Date.now()};$('reading').innerHTML=readHex(c,m);
+ currentCast={c,m,id:crypto.randomUUID(),time:Date.now()};const reading=readHex(c,m);
+ const split=reading.indexOf('<div class="core">');
+ $('reading').innerHTML=reading.slice(0,split)+'<div class="hexZone">'+reading.slice(split)+'</div>';
  $('asked').textContent=$('question').value.trim();
  return title(c)+' → '+title(c^(1<<(m-1)))+'\n上卦 '+tri[u]+u+' ＋ 下卦 '+tri[l]+l+' ＋ '+branch(hour)+t+'\n合計 '+(u+l+t)+'，除六取餘（零取六），第 '+m+' 爻動'
 }
