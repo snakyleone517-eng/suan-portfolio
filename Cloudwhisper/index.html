@@ -53,7 +53,9 @@ h3{font-size:18px;margin:12px 0}.after{margin:16px 0;text-align:center;backgroun
 @media(max-height:735px){#story{height:180px;background:#dcecff}#sheet{padding:15px}#question{height:72px}}#opening{position:fixed;inset:0;z-index:100;overflow:hidden;isolation:isolate;background:#417df7;cursor:pointer;animation:leave 4.6s ease-in-out forwards;touch-action:manipulation}
 html:has(#opening){overflow:hidden}
 #pan{position:absolute;inset:0 0 auto;width:100%;height:117%;height:max(117%,217vw);animation:rise 4.6s cubic-bezier(.34,.08,.28,1) forwards}
-#heaven{display:block;width:100%;height:100%}
+#heaven{display:block;position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px)}
+#pan{will-change:transform}
+#opening,#askSky{overflow:hidden}
 #wordmark{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);color:#fffdec;font:500 clamp(34px,10vw,66px)/1.4 'Songti TC','Noto Serif TC','PMingLiU',serif;text-align:center;letter-spacing:.22em;padding-left:.22em;text-shadow:0 3px 22px #11439577,0 1px 4px #2a509c55;animation:letter 4.6s both}
 #pan:after{content:"";position:absolute;left:26.76%;top:23.27%;width:min(8.3vw,6vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#fff9ce;box-shadow:0 0 3vh 1vh #ffdc7980}
 .wisp{animation:breeze 6s ease-in-out both}.bank{animation:breeze 8s ease-in-out reverse both}.near{animation:breeze 5s ease-in-out both}
@@ -203,7 +205,7 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 @media(prefers-reduced-motion:reduce){
  #opening #wordmark{animation:letter 1.8s both}
  #skyVeil{mask:none}
- #skyMist,#skyFlashes,#skyGleam,#skyRay{display:none}
+ #skyMist,#skyFlashes{display:none}
 }
 </style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
@@ -220,8 +222,7 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 <rect width="841" height="1870" fill="url(#air)"/>
 <ellipse cx="222" cy="435" rx="277" ry="305" fill="url(#halo)"/>
 
-<g class="wisp"><path d="M452 348C600 248 648 330 755 243Q810 208 930 181Q830 349 606 311Q642 310 689 293Q546 294 452 348" fill="url(#veil)"/>
-<path d="M612 316Q746 296 824 215Q784 265 738 297Q817 275 912 202Q805 327 612 316" fill="url(#veil)"/></g>
+
 <g class="bank">
 <path fill="url(#milk)" d="M920 591Q761 597 729 731C657 773 667 828 711 858Q608 1009 921 1086Z"/>
 <ellipse fill="url(#milk)" cx="883" cy="729" rx="163" ry="138"/>
@@ -247,7 +248,7 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 </g>
 <rect width="841" height="1870" filter="url(#grain)" opacity=".21" style="mix-blend-mode:soft-light"/>
 </svg>
-<i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
+<i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i>
 </div>
 <div id="wordmark" aria-hidden="true">
 <svg id="letterSky" viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
@@ -265,7 +266,7 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
   </g>
  </mask>
  <linearGradient id="silkSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#fffef6"/><stop offset="1" stop-color="#d4eaff"/></linearGradient>
- <linearGradient id="raySky"><stop stop-color="#ffda88" stop-opacity="0"/><stop offset=".36" stop-color="#ffdd95" stop-opacity=".69"/><stop offset=".53" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+
  <radialGradient id="pearlSky"><stop stop-color="#fffdeb"/><stop offset=".2" stop-color="#ffdf96" stop-opacity=".78"/><stop offset="1" stop-color="#ffe6bd" stop-opacity="0"/></radialGradient>
  <radialGradient id="mistSky"><stop stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="#cde8ff" stop-opacity="0"/></radialGradient>
  <g id="sparkSky"><circle r="95" fill="url(#pearlSky)"/><path fill="#fffef2" d="M0 -76 Q3 -4 58 0 Q3 4 0 76 Q-3 4 -58 0 Q-3 -4 0 -76"/></g>
@@ -281,12 +282,12 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
  <g id="skyVeil" mask="url(#lifting)">
   <g mask="url(#inkSky)">
    <rect width="2172" height="724" fill="url(#silkSky)"/>
-   <rect id="skyRay" width="490" height="724" fill="url(#raySky)" x="-600"/>
+
   </g>
  </g>
  <g id="skyMist"><use href="#cloudSky"/><use href="#cloudSky"/><use href="#cloudSky"/></g>
  <g id="skyFlashes"><use href="#sparkSky"/><use href="#sparkSky"/><use href="#sparkSky"/><use href="#sparkSky"/></g>
- <use id="skyGleam" href="#sparkSky"/>
+
 </g>
 </svg></div></div><div id="topbar"><button id="homeSky" aria-label="雲間來信，返回首頁大圖"><img class="signature" src="letters.png" alt=""></button><button id="openLetters">問事歷程</button></div><main inert>
 <div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
@@ -333,7 +334,7 @@ let skyFrame=0;
 function animateLetters(){
  const svg=document.getElementById('letterSky'),find=s=>svg.querySelector(s);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const veil=find('#skyVeil'),type=find('#skyType'),ray=find('#skyRay'),gleam=find('#skyGleam');
+ const veil=find('#skyVeil'),type=find('#skyType');
  const paths=[...svg.querySelectorAll('#lifting path')],tracks=[...svg.querySelectorAll('#skyTracks path')];
  const clouds=[...svg.querySelectorAll('#skyMist use')],lights=[...svg.querySelectorAll('#skyFlashes use')];
  const set=(el,k,v)=>el.setAttribute(k,v),opacity=(el,v)=>set(el,'opacity',v.toFixed(3));
@@ -370,14 +371,14 @@ function animateLetters(){
     place(el,pt.x,pt.y,.46+.23*pulse(u,.52,.15));opacity(el,Math.sin(Math.PI*u))
    }else{
     const a=[200,845,1320,2010][i],y=[477,171,222,498][i];
-    const breath=pulse(t,4.22+i*.315,.16)+.56*pulse(t,5.88+i*.29,.34);
+    const breath=.46*pulse(t,[5.83,4.48,6.2,5.12][i],.48);
     place(el,a,y,.32+.27*breath);opacity(el,Math.min(1,breath))
    }
   });
-  const sweep=ease((t-3.78)/1.82),x=-540+sweep*3120;
-  set(ray,'transform','translate('+x+' 0) skewX(-18)');
-  place(gleam,x+149,305+63*Math.cos(3.14*sweep),.68);
-  opacity(gleam,.58*Math.sin(Math.PI*sweep));
+
+
+
+
   if(t<7.6)skyFrame=requestAnimationFrame(tick);else enter()
  }
  if(!reduced)tick(began);else veil.removeAttribute("mask");
