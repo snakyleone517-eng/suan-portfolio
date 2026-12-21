@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="image" href="moon.png"><title>雲間來信</title>
+<link rel="preload" as="image" href="moon.png"><link rel="canonical" href="https://snakyleone517-eng.github.io/suan-portfolio/Cloudwhisper/"><title>雲間來信</title>
 <style>*{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#173764;--blue:#2859ae;--sky:#e6f1ff;--muted:#49668c;--sun:#ffe387;--rule:#cfe0f6}
 body{margin:0;color:var(--ink);background:#cedff5 radial-gradient(ellipse at top,#f3f8ff,transparent 70%);font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
@@ -271,6 +271,13 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 <label for="note">回頭看，當時的指引對你有什麼幫助？</label><textarea id="note" maxlength="1500" placeholder="寫下發生的事，或現在的心情…"></textarea>
 <div class="row"><button type="button" id="cancelNote">取消</button><button id="saveNote">儲存後續</button></div><p id="noteError" role="alert"></p></form></div></div>
 <script>
+const publicPage=new URL(location.href);
+if(publicPage.searchParams.has('v')||publicPage.pathname.endsWith('/index.html')){
+ publicPage.searchParams.delete('v');
+ publicPage.pathname=publicPage.pathname.replace(/index\.html$/,'');
+ history.replaceState(history.state,'',publicPage.href)
+}
+
 const opening=document.getElementById('opening');
 let openingTimer;
 function enter(){
