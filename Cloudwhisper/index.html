@@ -195,6 +195,16 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 #finish .extra:before{background:#8da3c0}
 #finish>.row{margin-bottom:23px}
 #finish>details{margin:0;padding:16px 0}
+
+#opening{animation:none}
+#opening #wordmark{animation:none;pointer-events:none}
+#letterSky{width:min(86vw,510px);height:auto;overflow:visible;display:block;margin:auto;filter:drop-shadow(0 3px 10px #0d419955)}
+#opening #pan{animation-duration:7.6s}
+@media(prefers-reduced-motion:reduce){
+ #opening #wordmark{animation:letter 1.8s both}
+ #skyVeil{mask:none}
+ #skyMist,#skyFlashes,#skyGleam,#skyRay{display:none}
+}
 </style><body data-step="1">
 <div id="opening" role="button" tabindex="0" aria-label="雲間來信，點一下進入問事">
 <div id="pan">
@@ -239,7 +249,46 @@ body[data-step="5"] #openLetters{background:#224e96;color:white;border-color:tra
 </svg>
 <i class="glint" style="left:72%;top:9.9%;--delay:-0s;--size:22px"></i><i class="glint" style="left:10.7%;top:32.9%;--delay:-1s;--size:22px"></i><i class="glint" style="left:72.8%;top:38%;--delay:-0.6s;--size:22px"></i><i class="glint" style="left:40%;top:15%;--delay:-1.4s;--size:10px"></i><i class="glint" style="left:26%;top:43%;--delay:-0.2s;--size:10px"></i><i class="glint" style="left:86%;top:25%;--delay:-1.8s;--size:10px"></i>
 </div>
-<div id="wordmark"><img src="letters.png" alt="雲間來信"></div></div><div id="topbar"><button id="homeSky" aria-label="雲間來信，返回首頁大圖"><img class="signature" src="letters.png" alt=""></button><button id="openLetters">問事歷程</button></div><main inert>
+<div id="wordmark" aria-hidden="true">
+<svg id="letterSky" viewBox="0 0 2172 724" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <mask id="inkSky" maskUnits="userSpaceOnUse" x="0" y="0" width="2172" height="724" style="mask-type:alpha">
+  <image href="letters.png" width="2172" height="724"/>
+ </mask>
+ <filter id="fogEdge" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="54"/></filter>
+ <mask id="lifting" maskUnits="userSpaceOnUse" x="-80" y="-100" width="2332" height="924">
+  <g filter="url(#fogEdge)" fill="none" stroke="white" stroke-width="460" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 562 Q340 570 568 476 L360 362 598 296 314 150 636 97"/>
+  <path d="M690 111 L1000 200 745 298 1000 375 717 509 1015 547"/>
+  <path d="M1080 558 L1410 456 1150 370 1435 237 1180 128 1460 100"/>
+  <path d="M1504 100 L1824 212 1480 301 1820 390 1520 545 Q1840 498 2130 533"/>
+  </g>
+ </mask>
+ <linearGradient id="silkSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".54" stop-color="#fffef6"/><stop offset="1" stop-color="#d4eaff"/></linearGradient>
+ <linearGradient id="raySky"><stop stop-color="#ffda88" stop-opacity="0"/><stop offset=".36" stop-color="#ffdd95" stop-opacity=".69"/><stop offset=".53" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <radialGradient id="pearlSky"><stop stop-color="#fffdeb"/><stop offset=".2" stop-color="#ffdf96" stop-opacity=".78"/><stop offset="1" stop-color="#ffe6bd" stop-opacity="0"/></radialGradient>
+ <radialGradient id="mistSky"><stop stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="#cde8ff" stop-opacity="0"/></radialGradient>
+ <g id="sparkSky"><circle r="95" fill="url(#pearlSky)"/><path fill="#fffef2" d="M0 -76 Q3 -4 58 0 Q3 4 0 76 Q-3 4 -58 0 Q-3 -4 0 -76"/></g>
+ <g id="cloudSky" fill="url(#mistSky)"><ellipse rx="539" ry="94"/><ellipse cx="-72" cy="-51" rx="216" ry="110"/><ellipse cx="104" cy="-25" rx="211" ry="76"/></g>
+ <g id="skyTracks" fill="none">
+  <path d="M124 523 C140 473 186 466 208 473 Q264 366 332 484 Q431 467 494 431 L660 427 Q632 386 596 372 L340 372"/>
+  <path d="M699 168 Q735 198 836 164 L881 198 Q862 199 861 280 L860 324 Q900 335 910 288 L910 189 1030 165 1078 200"/>
+  <path d="M1073 556 Q1220 508 1265 350 L1265 216 Q1266 166 1246 148 L1321 188 1307 232 1423 202 1464 242"/>
+  <path d="M1560 153 Q1578 205 1512 317 L1546 305 1546 541 Q1665 484 1830 525 T2024 491"/>
+ </g>
+</defs>
+<g id="skyType">
+ <g id="skyVeil" mask="url(#lifting)">
+  <g mask="url(#inkSky)">
+   <rect width="2172" height="724" fill="url(#silkSky)"/>
+   <rect id="skyRay" width="490" height="724" fill="url(#raySky)" x="-600"/>
+  </g>
+ </g>
+ <g id="skyMist"><use href="#cloudSky"/><use href="#cloudSky"/><use href="#cloudSky"/></g>
+ <g id="skyFlashes"><use href="#sparkSky"/><use href="#sparkSky"/><use href="#sparkSky"/><use href="#sparkSky"/></g>
+ <use id="skyGleam" href="#sparkSky"/>
+</g>
+</svg></div></div><div id="topbar"><button id="homeSky" aria-label="雲間來信，返回首頁大圖"><img class="signature" src="letters.png" alt=""></button><button id="openLetters">問事歷程</button></div><main inert>
 <div id="intro"><div id="sheet"><h2>此刻，想問什麼？</h2>
 <textarea id="question" maxlength="100" placeholder="例如，我該主動爭取這次機會嗎？" aria-label="問事內容"></textarea>
 <p id="warn" role="alert"></p><button id="next">帶著問題去看天空　→</button></div></div>
@@ -280,8 +329,63 @@ if(publicPage.searchParams.has('v')||publicPage.pathname.endsWith('/index.html')
 
 const opening=document.getElementById('opening');
 let openingTimer;
+let skyFrame=0;
+function animateLetters(){
+ const svg=document.getElementById('letterSky'),find=s=>svg.querySelector(s);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const veil=find('#skyVeil'),type=find('#skyType'),ray=find('#skyRay'),gleam=find('#skyGleam');
+ const paths=[...svg.querySelectorAll('#lifting path')],tracks=[...svg.querySelectorAll('#skyTracks path')];
+ const clouds=[...svg.querySelectorAll('#skyMist use')],lights=[...svg.querySelectorAll('#skyFlashes use')];
+ const set=(el,k,v)=>el.setAttribute(k,v),opacity=(el,v)=>set(el,'opacity',v.toFixed(3));
+ const place=(el,x,y,k=1)=>set(el,'transform','translate('+x+' '+y+') scale('+k+')');
+ const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+ const pulse=(t,mid,w)=>Math.exp(-(((t-mid)/w)**2));
+ const lengths=paths.map(p=>p.getTotalLength()),runs=tracks.map(p=>p.getTotalLength());
+ const starts=[.38,1.01,1.66,2.29];
+ const began=performance.now();
+ type.removeAttribute("opacity");type.removeAttribute("transform");
+ veil.setAttribute('mask','url(#lifting)');
+ paths.forEach((p,i)=>set(p,'stroke-dasharray',lengths[i]+' '+(lengths[i]+5)));
+ function tick(now){
+  if(opening.id!=='opening')return;
+  const t=(now-began)/1000;
+  const b=Math.sin((t-4.7)*1.96);
+  opacity(type,ease(t/.85)*(1-ease((t-6.65)/.92))*(.977+.023*b));
+  place(type,0,29*(1-ease(t/3.7))-7*b-5*pulse(t,3.5,.52));
+  if(t<4.1){
+   
+   paths.forEach((p,i)=>{const u=ease((t-starts[i])/1.62);
+    set(p,'stroke-dashoffset',lengths[i]*(1-u));opacity(p,ease((t-starts[i])/.43))});
+  }else veil.removeAttribute('mask');
+  clouds.forEach((el,i)=>{
+   const u=ease((t-[.24,1.17,2.04][i])/2.7),sign=i===1?1:-1;
+   const kick=pulse(t,starts[i]+.88,.33);
+   place(el,[480,1120,1780][i]+sign*(u*710+kick*34),[495,230,468][i]-u*100+kick*18,[1.24,.92,1.14][i]);
+   opacity(el,.56*(1-u))
+  });
+  lights.forEach((el,i)=>{
+   const u=(t-starts[i]-.18)/1.22;
+   if(u>=0&&u<1){
+    const pt=tracks[i].getPointAtLength(runs[i]*ease(u));
+    place(el,pt.x,pt.y,.46+.23*pulse(u,.52,.15));opacity(el,Math.sin(Math.PI*u))
+   }else{
+    const a=[200,845,1320,2010][i],y=[477,171,222,498][i];
+    const breath=pulse(t,4.22+i*.315,.16)+.56*pulse(t,5.88+i*.29,.34);
+    place(el,a,y,.32+.27*breath);opacity(el,Math.min(1,breath))
+   }
+  });
+  const sweep=ease((t-3.78)/1.82),x=-540+sweep*3120;
+  set(ray,'transform','translate('+x+' 0) skewX(-18)');
+  place(gleam,x+149,305+63*Math.cos(3.14*sweep),.68);
+  opacity(gleam,.58*Math.sin(Math.PI*sweep));
+  if(t<7.6)skyFrame=requestAnimationFrame(tick);else enter()
+ }
+ if(!reduced)tick(began);else veil.removeAttribute("mask");
+ openingTimer=setTimeout(enter,reduced?1800:8100)
+}
+
 function enter(){
- clearTimeout(openingTimer);
+ clearTimeout(openingTimer);cancelAnimationFrame(skyFrame);
  if(opening.id==='askSky')return;
  opening.id='askSky';opening.onclick=opening.onkeydown=null;
  opening.removeAttribute('role');opening.removeAttribute('tabindex');opening.setAttribute('aria-hidden','true');
@@ -292,7 +396,7 @@ function playOpening(){
  opening.id="opening";opening.removeAttribute("aria-hidden");opening.setAttribute("role","button");opening.setAttribute("tabindex","0");
  opening.onclick=enter;
 opening.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}};
-openingTimer=setTimeout(enter,5000);
+try{animateLetters()}catch{openingTimer=setTimeout(enter,1800);document.getElementById("skyVeil").removeAttribute("mask")}
 }
 playOpening();
 document.getElementById('homeSky').onclick=()=>{
