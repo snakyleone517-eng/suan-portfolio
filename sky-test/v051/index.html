@@ -88,9 +88,10 @@ body:is([data-step="1"],[data-step="3"]) header,main[inert] #intro{display:none}
 @media(min-width:540px){#intro{padding-inline:32px}}
 #sheet{padding:0;background:none;box-shadow:none;border-radius:0}
 #sheet h2{text-align:center;font:500 clamp(25px,6.8vw,34px)/1.6 "Songti TC","Noto Serif TC","PMingLiU",serif;letter-spacing:.1em;text-shadow:0 2px 12px #07339288}
-#question{background:none;color:white;caret-color:#ffe387;border:none;border-radius:0;outline:none;border-bottom:1px solid #ffffffaa;resize:none;margin:4vh 0 0;padding:6px 0;height:clamp(114px,19dvh,195px);font-size:17px;line-height:1.85;letter-spacing:.04em;text-shadow:0 1px 6px #073392aa}
+#question{background:none;color:white;caret-color:#ffe387;border:1px solid rgba(255,255,255,.48);border-radius:16px;outline:none;resize:none;margin:4vh 0 0;padding:12px 15px;height:clamp(114px,19dvh,195px);font-size:17px;line-height:1.85;letter-spacing:.04em;text-shadow:0 1px 6px #073392aa}
 #question::placeholder{color:#f1f7ff;opacity:1;font-size:16px}
-#question:focus{border-color:#ffecad;box-shadow:0 1px #ffecad}
+@media(min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){#question{border-width:.5px}}
+#question:focus{border-color:#ffecad;box-shadow:none}
 #warn,#warn:not(:empty){min-height:3em;margin:5px 0 1vh;color:#fff3bb;text-shadow:0 1px 5px #173764}
 #next{background:#fff9e7;color:#153d86;box-shadow:0 5px 24px #14429722}
 #preview{color:#102f68;width:auto;display:block;margin:10px auto 0;text-shadow:0 0 7px white;font-size:15px}
