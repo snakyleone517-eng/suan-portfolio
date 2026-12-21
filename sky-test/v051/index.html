@@ -521,7 +521,7 @@ function readHex(c,m){
 }
 function cast(u,h,hour){
  const l=nums[sector(h)],t=Math.floor((hour+1)/2)%12+1,m=(u+l+t-1)%6+1,c=bits[u]*8+bits[l];
- currentCast={c,m,id:crypto.randomUUID(),time:Date.now()};const reading=readHex(c,m);
+ currentCast={c,m,hour,id:crypto.randomUUID(),time:Date.now()};const reading=readHex(c,m);
  const split=reading.indexOf('<div class="core">');
  $('reading').innerHTML=reading.slice(0,split)+'<div class="hexZone">'+reading.slice(split)+'</div>';
  $('asked').textContent=$('question').value.trim();
@@ -585,30 +585,89 @@ function drawStars(c,w,top){
  }
  c.restore()
 }
-$('download').onclick=()=>{
- const c=document.createElement('canvas'),x=c.getContext('2d'),p=$('skyPrint');
- c.width=1080;c.height=2300;
- const mood=$('moods').querySelector('[aria-pressed=true]')?.textContent;
- x.fillStyle='#eff6ff';x.fillRect(0,0,1080,2300);
- const ratio=Math.min(1080/p.width,860/p.height);
- x.drawImage(p,(1080-p.width*ratio)/2,0,p.width*ratio,p.height*ratio);
- drawStars(x,1080,p.height*ratio-480);let y=p.height*ratio+114;
- function put(s,size,color='#173764'){
- x.fillStyle=color;x.font=size+'px sans-serif';let t='';
- for(const ch of s){if(x.measureText(t+ch).width>940){x.fillText(t,70,y);y+=size*1.48;t=''}t+=ch}
- x.fillText(t,70,y);y+=size*1.5+17
+function postcard(x,p,logo,cast,words){
+ const navy='#102958',blue='#154581',paper='#fff6e9';
+ const serif='"Songti TC","Noto Serif TC","PMingLiU","Microsoft JhengHei",serif';
+ function font(size,weight=500,family=serif){x.font=weight+' '+size+'px '+family}
+ function write(str,left,y,max,size,color=navy,weight=500,family=serif){
+  font(size,weight,family);
+  while(size>26&&x.measureText(str).width>max)font(--size,weight,family);
+  x.fillStyle=color;x.fillText(str,left,y,max)
  }
- put('雲間來信　／　'+$('readingName').textContent,36);
- put($('mode').textContent,27);put($('asked').textContent,34);
- put($('headline').textContent,55,'#2859ae');put($('plain').textContent,37);
- for(const el of document.querySelectorAll('.advice'))put(el.textContent.slice(0,1)+'　'+el.textContent.slice(1),32);
- if(mood)put('此刻的心情　'+mood,32);
- const out=document.createElement('canvas');out.width=c.width;out.height=Math.min(c.height,Math.ceil(y));out.getContext('2d').drawImage(c,0,0);
- const link=document.createElement('a');link.href=out.toDataURL('image/jpeg',.92);link.download='雲間來信-'+Date.now()+'.jpg';link.click();
- $('saved').textContent='若沒有自動下載，請長按下圖儲存。';
- const thumb=document.createElement('img');thumb.src=link.href;thumb.style.width='100%';thumb.alt='本次觀天圖卡';$('saved').append(thumb)
+ function star(u,v,r,color){
+  x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,d=i%2?r*.26:r;x.lineTo(u+d*Math.cos(a),v+1.25*d*Math.sin(a))}
+  x.closePath();x.fillStyle=color;x.fill()
+ }
+ function wash(y,end,stops){
+  const g=x.createLinearGradient(0,y,0,end);
+  stops.forEach(([t,c])=>g.addColorStop(t,c));x.fillStyle=g;x.fillRect(0,y,1080,end-y)
+ }
+ x.fillStyle=paper;x.fillRect(0,0,1080,1920);
+ const k=Math.max(1080/p.width,924/p.height);
+ x.save();x.beginPath();x.rect(0,0,1080,924);x.clip();
+ x.drawImage(p,(1080-p.width*k)/2,(924-p.height*k)/2,p.width*k,p.height*k);x.restore();
+ wash(0,380,[[0,'#061e50a8'],[.36,'#10285868'],[1,'#14295500']]);
+ wash(630,925,[[0,'#fff6e900'],[.38,'#fff6e92b'],[.76,'#fff6e9dd'],[1,paper]]);
+ const grain=x.getImageData(0,660,1080,1260);let seed=51;
+ for(let i=0;i<grain.data.length;i+=4){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const n=((seed>>>24)-128)*.055*Math.min(1,i/900000);
+  for(let j=0;j<3;j++)grain.data[i+j]+=n
+ }
+ x.putImageData(grain,0,660);
+ x.save();x.shadowColor='#15305766';x.shadowBlur=10;
+ if(logo?.naturalWidth){
+  const mark=document.createElement('canvas');mark.width=800;mark.height=Math.round(800*logo.naturalHeight/logo.naturalWidth);
+  const m=mark.getContext('2d');m.drawImage(logo,0,0,800,mark.height);m.globalCompositeOperation='source-in';m.fillStyle='white';m.fillRect(0,0,800,mark.height);
+  x.drawImage(mark,36,44,424,mark.height*.53)
+ }else write('雲間來信',64,145,414,78,'white');
+ const d=new Date(cast.time),date=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('.');
+ x.textAlign='right';write(date,1012,113,420,42,'white',400,'Georgia,serif');x.restore();
+ x.save();x.setLineDash([1,11]);x.lineCap='round';x.lineWidth=3;x.strokeStyle='#fffdf4ed';
+ x.beginPath();x.moveTo(-20,819);x.bezierCurveTo(200,633,370,804,550,804);x.bezierCurveTo(796,804,870,695,1100,687);x.stroke();
+ x.shadowColor='#ffb32e';x.shadowBlur=16;
+ for(const [u,v,r] of [[190,737,12],[550,804,16],[908,716,12]])star(u,v,r,'#fff7c0');x.restore();
+ write(words.name+'　✦　'+branch(cast.hour)+'時',80,965,920,42,blue,600);
+ write(words.heading,76,1100,928,91,'#0a204d',700);
+ let size=41,lines;
+ do{
+  font(size);lines=[];let line='';
+  for(const ch of words.body){
+   if(line&&x.measureText(line+ch).width>918){
+    if('。，、！？：；）」'.includes(ch)){lines.push(line.slice(0,-1));line=line.slice(-1)}
+    else{lines.push(line);line=''}
+   }line+=ch
+  }
+  if(line)lines.push(line);
+  if(lines.length<=3||size<=34)break;size--
+ }while(true);
+ x.fillStyle=navy;lines.forEach((line,i)=>x.fillText(line,80,1190+i*(lines.length>3?49:63),920));
+ for(let i=0;i<2;i++){
+  const cy=1430+i*124;
+  x.beginPath();x.arc(129,cy,48,0,2*Math.PI);x.fillStyle=i?'#c6e6fa':'#ffe39c';x.fill();
+  x.save();x.textAlign='center';x.textBaseline='middle';write(i?'忌':'宜',129,cy,80,47,navy,600);
+  x.textAlign='left';write(words.tips[i],211,cy,788,46);x.restore()
+ }
+ x.fillStyle='#d8a450';x.fillRect(80,1670,427,1.6);x.fillRect(573,1670,427,1.6);star(540,1671,13,'#d8a450');
+ x.textAlign='center';write('願你在下一次抬頭時，已有自己的答案。',540,1790,926,42,blue,400,'"Kaiti TC","BiauKai","DFKai-SB",'+serif)
+}
+$('download').onclick=async()=>{
+ const cast=currentCast,btn=$('download'),saved=$('saved'),logo=document.querySelector('.signature');
+ btn.disabled=true;
+ try{
+  if(!logo.complete)await logo.decode().catch(()=>{});
+  if(currentCast!==cast||!$('skyPrint').width)return;
+  const card=document.createElement('canvas');card.width=1080;card.height=1920;
+  postcard(card.getContext('2d'),$('skyPrint'),logo,cast,{
+   name:$('readingName').textContent,heading:$('headline').textContent,body:$('plain').textContent,
+   tips:Array.from($('reading').querySelectorAll('.advice'),a=>a.textContent.slice(1))
+  });
+  const link=document.createElement('a');link.href=card.toDataURL('image/jpeg',.95);link.download='雲間來信-'+cast.time+'.jpg';
+  const img=document.createElement('img');img.src=link.href;img.alt='雲間來信天空明信片';img.style.width='100%';
+  saved.textContent='若未自動下載，可長按下圖儲存。';saved.append(img);link.click()
+ }catch{saved.textContent='圖卡產生失敗，請再試一次。'}
+ finally{btn.disabled=false}
 };
-
 let currentCast,activeRecord,filterIndex=0,originStep,dbReady;
 function archiveDB(){
  if(!dbReady)dbReady=new Promise((resolve,reject)=>{
